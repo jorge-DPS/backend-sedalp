@@ -1,3 +1,12 @@
+# SIMRED — backend
+
+- Inspecciona el código y los contratos REST antes de modificar. Reutiliza la arquitectura y las convenciones de Laravel 13.
+- Mantén validaciones, políticas y permisos. Confirma el impacto en `admin-sedalp` y `public-sedalp` al cambiar un contrato.
+- Basa los cambios en rutas, tablas y reglas de negocio verificadas. Identifica por separado las propuestas y las funciones ya implementadas.
+- Justifica cada cambio de esquema y dependencias. Las migraciones destructivas y las operaciones sobre datos reales requieren autorización específica. Para consultar una base real, utiliza una conexión de solo lectura autorizada.
+- Usa Boost para documentación y metadatos de la aplicación cuando esté disponible. Recurre al código y las migraciones para inspeccionar el esquema sin conexión.
+- Ejecuta las pruebas pertinentes en un entorno de pruebas aislado. Documenta los cambios relevantes y lo verificado.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

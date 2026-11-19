@@ -76,11 +76,18 @@ it('creates updates and deletes institutional items with scoped ownership', func
         'key' => 'valores', 'title' => 'Valores', 'description' => 'Transparencia y servicio.', 'position' => 3,
     ])->assertCreated();
     $id = $response->json('data.id');
+    $section = SitePage::where('key', 'inicio')->firstOrFail()->sections()->where('key', 'pilares')->firstOrFail();
+    $this->travel(1)->minutes();
     $this->patchJson("$base/$id", ['title' => 'Nuestros valores'])->assertOk()->assertJsonPath('data.title', 'Nuestros valores');
+    expect($section->fresh()->updated_at->equalTo(now()->startOfSecond()))->toBeTrue();
     $this->patchJson("/api/admin/content/pages/simred/sections/hero/items/$id", ['title' => 'Ajeno'])->assertNotFound();
     $this->postJson($base, ['key' => 'valores', 'title' => 'Duplicado', 'description' => 'Texto'])->assertUnprocessable();
+    $this->travel(1)->minutes();
     $this->deleteJson("$base/$id")->assertNoContent();
     $this->assertDatabaseMissing('site_section_items', ['id' => $id]);
+    $updatedSection = $section->fresh();
+    expect($updatedSection->updated_at->equalTo(now()->startOfSecond()))->toBeTrue()
+        ->and($updatedSection->updated_by)->toBe($this->editor->id);
 });
 
 it('does not create pillar items in hero blocks', function (): void {

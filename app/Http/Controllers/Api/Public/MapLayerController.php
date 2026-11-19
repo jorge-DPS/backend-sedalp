@@ -40,9 +40,17 @@ class MapLayerController extends Controller
 
     public function boundaries(): JsonResponse
     {
+        $layers = MapLayer::query()->publiclyVisible()->where('kind', 'boundary')
+            ->select(['id', 'published_version_id', 'name', 'category', 'region_id']);
+        $rows = MapFeature::query()
+            ->joinSub($layers, 'layers', 'layers.published_version_id', '=', 'map_features.map_layer_version_id')
+            ->select(['map_features.id', 'layers.id as layer_id', 'layers.name', 'layers.category', 'layers.region_id'])
+            ->selectRaw('ST_AsGeoJSON(map_features.geom, 15, 0) AS geometry')
+            ->orderBy('layers.id')->orderBy('map_features.position')->cursor();
+
         $features = [];
-        foreach (MapLayer::query()->publiclyVisible()->where('kind', 'boundary')->orderBy('id')->cursor() as $layer) {
-            array_push($features, ...$this->features($layer));
+        foreach ($rows as $feature) {
+            $features[] = $this->featurePayload($feature, $feature->only(['layer_id', 'name', 'category', 'region_id']));
         }
 
         return $this->geometryResponse($features);
@@ -51,17 +59,27 @@ class MapLayerController extends Controller
     /** @return list<array<string, mixed>> */
     private function features(MapLayer $layer): array
     {
+        $properties = [
+            'layer_id' => $layer->id, 'name' => $layer->name,
+            'category' => $layer->category, 'region_id' => $layer->region_id,
+        ];
+
         return MapFeature::query()->where('map_layer_version_id', $layer->published_version_id)
             ->select(['id', 'position'])->selectRaw('ST_AsGeoJSON(geom, 15, 0) AS geometry')
-            ->orderBy('position')->get()->map(fn (MapFeature $feature): array => [
-                'type' => 'Feature',
-                'id' => $feature->id,
-                'properties' => [
-                    'layer_id' => $layer->id, 'name' => $layer->name,
-                    'category' => $layer->category, 'region_id' => $layer->region_id,
-                ],
-                'geometry' => $feature->geometry,
-            ])->all();
+            ->orderBy('position')->get()->map(fn (MapFeature $feature): array => $this->featurePayload($feature, $properties))->all();
+    }
+
+    /** @param array<string, mixed> $properties
+     * @return array<string, mixed>
+     */
+    private function featurePayload(MapFeature $feature, array $properties): array
+    {
+        return [
+            'type' => 'Feature',
+            'id' => $feature->id,
+            'properties' => $properties,
+            'geometry' => $feature->geometry,
+        ];
     }
 
     /** @param list<array<string, mixed>> $features */

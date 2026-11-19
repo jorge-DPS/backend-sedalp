@@ -52,7 +52,7 @@ class SiteContentService
             $item->updated_by = $userId;
             $item->save();
             $section->updated_by = $userId;
-            $section->save();
+            $section->touch();
 
             return $item;
         });
@@ -65,7 +65,7 @@ class SiteContentService
             abort_unless($section->type === 'pillars', 422, 'Este bloque no admite elementos institucionales.');
             $section->items()->findOrFail($item->id)->delete();
             $section->updated_by = $userId;
-            $section->save();
+            $section->touch();
         });
     }
 }

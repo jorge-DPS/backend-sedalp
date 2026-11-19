@@ -3,6 +3,7 @@
 use App\Models\Territory\MapFeature;
 use App\Models\Territory\MapLayer;
 use App\Models\Territory\MapLayerVersion;
+use App\Models\Territory\Region;
 use App\Models\Territory\RegionBoundary;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -118,4 +119,48 @@ it('no publica capas sin geometría y no permite importar con un usuario sin per
     $this->putJson($this->publicationUrl, $this->publishPayload)->assertUnprocessable();
     $user = User::factory()->create();
     $this->artisan('maps:import-legacy', ['--user' => $user->id])->assertFailed();
+});
+
+it('consulta juntas las geometrías de límites publicados en orden de capa y posición', function (): void {
+    $publishBoundary = function (): MapLayerVersion {
+        $layer = MapLayer::factory()->create([
+            'kind' => 'boundary',
+            'category' => 'boundaries',
+            'region_id' => Region::factory(),
+        ]);
+        $version = MapLayerVersion::factory()->for($layer)->create();
+        $layer->forceFill([
+            'published_version_id' => $version->id,
+            'published_by' => $this->publisher->id,
+            'published_at' => now(),
+        ])->save();
+
+        return $version;
+    };
+
+    $first = $publishBoundary();
+    $second = $publishBoundary();
+    $lastPosition = MapFeature::factory()->for($first)->create(['position' => 2]);
+    $firstPosition = MapFeature::factory()->for($first)->create();
+    $otherLayer = MapFeature::factory()->for($second)->create();
+    $draft = MapLayerVersion::factory()->create(['map_layer_id' => $first->map_layer_id, 'number' => 2]);
+    MapFeature::factory()->for($draft)->create();
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    try {
+        $response = $this->getJson('/api/public/region-boundaries')
+            ->assertOk()
+            ->assertJsonCount(3, 'features')
+            ->assertJsonCount(4, 'features.0.properties')
+            ->assertJsonPath('features.0.geometry.type', 'Point')
+            ->assertHeader('Content-Type', 'application/geo+json');
+        $geometryQueries = collect(DB::getQueryLog())->filter(fn (array $query): bool => str_contains($query['query'], '"map_features"'));
+    } finally {
+        DB::disableQueryLog();
+        DB::flushQueryLog();
+    }
+
+    expect(array_column($response->json('features'), 'id'))->toBe([$firstPosition->id, $lastPosition->id, $otherLayer->id])
+        ->and($geometryQueries)->toHaveCount(1);
 });
