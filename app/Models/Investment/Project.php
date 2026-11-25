@@ -64,31 +64,31 @@ class Project extends Model
     /** @return BelongsTo<Institution, $this> */
     public function institution(): BelongsTo
     {
-        return $this->belongsTo(Institution::class);
+        return $this->belongsTo(Institution::class)->withTrashed();
     }
 
     /** @return BelongsTo<Sector, $this> */
     public function sector(): BelongsTo
     {
-        return $this->belongsTo(Sector::class);
+        return $this->belongsTo(Sector::class)->withTrashed();
     }
 
     /** @return BelongsTo<StrategicAxis, $this> */
     public function strategicAxis(): BelongsTo
     {
-        return $this->belongsTo(StrategicAxis::class);
+        return $this->belongsTo(StrategicAxis::class)->withTrashed();
     }
 
     /** @return BelongsTo<InterventionType, $this> */
     public function interventionType(): BelongsTo
     {
-        return $this->belongsTo(InterventionType::class);
+        return $this->belongsTo(InterventionType::class)->withTrashed();
     }
 
     /** @return BelongsTo<ProjectStatus, $this> */
     public function projectStatus(): BelongsTo
     {
-        return $this->belongsTo(ProjectStatus::class);
+        return $this->belongsTo(ProjectStatus::class)->withTrashed();
     }
 
     /** @return BelongsTo<Province, $this> */

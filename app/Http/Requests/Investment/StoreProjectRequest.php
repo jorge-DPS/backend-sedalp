@@ -14,6 +14,7 @@ use App\Models\Territory\Municipality;
 use App\Models\Territory\Province;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 
 class StoreProjectRequest extends FormRequest
 {
@@ -26,11 +27,11 @@ class StoreProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'institution_id' => ['required', 'integer', Rule::exists(Institution::class, 'id')->withoutTrashed()->where('active', true)],
-            'sector_id' => ['sometimes', 'nullable', 'integer', Rule::exists(Sector::class, 'id')->withoutTrashed()->where('active', true)],
-            'strategic_axis_id' => ['sometimes', 'nullable', 'integer', Rule::exists(StrategicAxis::class, 'id')->withoutTrashed()->where('active', true)],
-            'intervention_type_id' => ['sometimes', 'nullable', 'integer', Rule::exists(InterventionType::class, 'id')->withoutTrashed()->where('active', true)],
-            'project_status_id' => ['sometimes', 'nullable', 'integer', Rule::exists(ProjectStatus::class, 'id')->withoutTrashed()->where('active', true)],
+            'institution_id' => ['required', 'integer', $this->catalogExists(Institution::class)],
+            'sector_id' => ['sometimes', 'nullable', 'integer', $this->catalogExists(Sector::class)],
+            'strategic_axis_id' => ['sometimes', 'nullable', 'integer', $this->catalogExists(StrategicAxis::class)],
+            'intervention_type_id' => ['sometimes', 'nullable', 'integer', $this->catalogExists(InterventionType::class)],
+            'project_status_id' => ['sometimes', 'nullable', 'integer', $this->catalogExists(ProjectStatus::class)],
             'main_province_id' => ['sometimes', 'nullable', 'integer', Rule::exists(Province::class, 'id')->withoutTrashed()->where('active', true)],
             'primary_investment_source_id' => ['sometimes', 'nullable', 'integer', Rule::exists(InvestmentSource::class, 'id')],
             'name' => ['required', 'string'],
@@ -54,6 +55,11 @@ class StoreProjectRequest extends FormRequest
             'published_at' => ['missing'],
             'is_published' => ['missing'],
         ];
+    }
+
+    protected function catalogExists(string $model): Exists
+    {
+        return Rule::exists($model, 'id')->withoutTrashed()->where('active', true);
     }
 
     protected function prepareForValidation(): void

@@ -83,7 +83,7 @@ class ProjectService
     {
         return DB::transaction(function () use ($project, $data): Project {
             $project = Project::query()->lockForUpdate()->findOrFail($project->getKey());
-            $this->lockSelections($data);
+            $this->lockSelections($data, $project);
             $sourceId = array_key_exists('primary_investment_source_id', $data)
                 ? $data['primary_investment_source_id'] : $project->primary_investment_source_id;
             $this->validateSources($project, (int) ($data['institution_id'] ?? $project->institution_id), $sourceId);
@@ -115,7 +115,7 @@ class ProjectService
     }
 
     /** @param array<string, mixed> $data */
-    private function lockSelections(array $data): void
+    private function lockSelections(array $data, ?Project $project = null): void
     {
         foreach ([
             'institution_id' => Institution::class,
@@ -125,7 +125,16 @@ class ProjectService
             'project_status_id' => ProjectStatus::class,
             'main_province_id' => Province::class,
         ] as $field => $model) {
-            if (isset($data[$field]) && $model::query()->where('active', true)->sharedLock()->find($data[$field]) === null) {
+            if (! isset($data[$field])) {
+                continue;
+            }
+
+            $currentId = $project?->{$field};
+            if ($field !== 'main_province_id' && $currentId !== null && (int) $data[$field] === (int) $currentId) {
+                continue;
+            }
+
+            if ($model::query()->where('active', true)->sharedLock()->find($data[$field]) === null) {
                 throw ValidationException::withMessages([$field => 'La opción seleccionada no está disponible.']);
             }
         }

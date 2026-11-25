@@ -113,6 +113,12 @@ it('elimina las funciones y triggers propios al revertir y los restaura al migra
     $normalization = require database_path('migrations/2026_11_13_160924_normalize_municipal_poa_versions.php');
     $uploads = require database_path('migrations/2026_11_13_160926_create_municipal_poa_uploads_table.php');
     $isPoa = in_array('simred_guard_poa_document_history', $functionNames, true);
+    $schema = DB::scalar('SELECT current_schema()');
+    $triggers = DB::table('pg_trigger')
+        ->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')
+        ->whereRaw('pg_class.relnamespace = current_schema()::regnamespace')
+        ->whereIn('pg_trigger.tgname', $triggerNames);
+
     if ($isPoa) {
         $uploads->down();
         $normalization->down();
@@ -125,10 +131,10 @@ it('elimina las funciones y triggers propios al revertir y los restaura al migra
     $migration->down();
 
     foreach ($functionNames as $name) {
-        expect(DB::selectOne('SELECT to_regprocedure(?) IS NULL AS missing', [$name.'()'])->missing)->toBeTrue();
+        expect(DB::scalar('SELECT to_regprocedure(?) IS NULL', [$schema.'.'.$name.'()']))->toBeTrue();
     }
 
-    expect(DB::table('pg_trigger')->whereIn('tgname', $triggerNames)->exists())->toBeFalse();
+    expect($triggers->exists())->toBeFalse();
 
     $migration->up();
     if ($isPoa) {
@@ -141,10 +147,10 @@ it('elimina las funciones y triggers propios al revertir y los restaura al migra
     }
 
     foreach ($functionNames as $name) {
-        expect(DB::selectOne('SELECT to_regprocedure(?) IS NOT NULL AS present', [$name.'()'])->present)->toBeTrue();
+        expect(DB::scalar('SELECT to_regprocedure(?) IS NOT NULL', [$schema.'.'.$name.'()']))->toBeTrue();
     }
 
-    expect(DB::table('pg_trigger')->whereIn('tgname', $triggerNames)->where('tgenabled', 'O')->count())->toBe(count($triggerNames));
+    expect($triggers->where('tgenabled', 'O')->count())->toBe(count($triggerNames));
 })->with([
     'documentos POA' => [
         'migrations/2026_11_04_180313_create_municipal_poa_documents_table.php',

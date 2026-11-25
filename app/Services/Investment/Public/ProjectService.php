@@ -64,12 +64,13 @@ class ProjectService
      */
     private function withRelations(Builder $query, array $filters): Builder
     {
-        foreach (['institution', 'sector', 'strategicAxis', 'interventionType', 'projectStatus', 'mainProvince'] as $relation) {
-            $query->with([$relation => function (Relation $relation): void {
+        $query->with([
+            'institution', 'sector', 'strategicAxis', 'interventionType', 'projectStatus',
+            'mainProvince' => function (Relation $relation): void {
                 $relation->withTrashed();
-            }]);
-        }
-        $query->with(['provinces', 'municipalities.region', 'municipalities.province']);
+            },
+            'provinces', 'municipalities.region', 'municipalities.province',
+        ]);
         if (isset($filters['fiscal_year'])) {
             $query->with(['budgets' => function (Relation $relation) use ($filters): void {
                 $relation->where('fiscal_year', $filters['fiscal_year']);

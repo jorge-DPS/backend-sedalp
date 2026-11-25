@@ -13,12 +13,14 @@ use App\Models\Territory\Province;
 use App\Models\Territory\Region;
 use App\Models\User;
 use App\Services\Investment\ProjectBudgetService;
+use App\Services\Investment\ProjectService;
 use App\Services\Territory\MunicipalityRegionMembershipService;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Validation\ValidationException;
 
 beforeEach(function (): void {
     $this->seed(RolesAndPermissionsSeeder::class);
@@ -108,16 +110,109 @@ it('valida los campos y evita territorios duplicados o inexistentes', function (
     ['negative', 'total_cost_bob'], ['precision', 'total_cost_bob'], ['overflow', 'total_cost_bob'], ['nested_budget', 'budgets'],
 ]);
 
+it('conserva el costo cero y acepta un año de la fuente en los límites o sin informar', function (): void {
+    $id = $this->postJson('/api/admin/investment/projects', [...$this->payload, 'source_year' => 1900, 'total_cost_bob' => 0])
+        ->assertCreated()->assertJsonPath('data.source_year', 1900)->assertJsonPath('data.total_cost_bob', '0.00')->json('data.id');
+
+    $this->patchJson("/api/admin/investment/projects/{$id}", ['source_year' => 2100, 'total_cost_bob' => null])
+        ->assertOk()->assertJsonPath('data.source_year', 2100)->assertJsonPath('data.total_cost_bob', null);
+    $this->patchJson("/api/admin/investment/projects/{$id}", ['source_year' => null])
+        ->assertOk()->assertJsonPath('data.source_year', null);
+});
+
+it('rechaza montos no finitos y años de fuente fuera del rango sin modificar el proyecto', function (string $field, int|string $invalid): void {
+    $this->postJson('/api/admin/investment/projects', [...$this->payload, $field => $invalid])
+        ->assertUnprocessable()->assertJsonValidationErrors($field);
+    expect(Project::count())->toBe(0);
+
+    $id = $this->postJson('/api/admin/investment/projects', $this->payload)->assertCreated()->json('data.id');
+    $this->patchJson("/api/admin/investment/projects/{$id}", [$field => $invalid, 'name' => 'Cambio rechazado', 'province_ids' => []])
+        ->assertUnprocessable()->assertJsonValidationErrors($field);
+
+    $project = Project::findOrFail($id);
+    expect($project->only(['name', 'source_year', 'total_cost_bob']))->toBe(Arr::only($this->payload, ['name', 'source_year', 'total_cost_bob']))
+        ->and($project->provinces()->count())->toBe(1);
+})->with([
+    'NaN' => ['total_cost_bob', 'NaN'],
+    'infinito positivo' => ['total_cost_bob', 'Infinity'],
+    'infinito negativo' => ['total_cost_bob', '-Infinity'],
+    'año anterior al mínimo' => ['source_year', 1899],
+    'año posterior al máximo' => ['source_year', 2101],
+]);
+
 it('rechaza asignaciones a catálogos y territorios inactivos o eliminados', function (string $field, bool $deleted): void {
     $record = match ($field) {
         'institution_id' => $this->institution,
         'sector_id' => Sector::findOrFail($this->payload['sector_id']),
+        'strategic_axis_id' => StrategicAxis::findOrFail($this->payload['strategic_axis_id']),
+        'intervention_type_id' => InterventionType::findOrFail($this->payload['intervention_type_id']),
+        'project_status_id' => ProjectStatus::findOrFail($this->payload['project_status_id']),
         'province_ids' => $this->province,
         'municipality_ids' => $this->otherMunicipality,
     };
     $deleted ? $record->delete() : $record->update(['active' => false]);
     $this->postJson('/api/admin/investment/projects', $this->payload)->assertUnprocessable();
-})->with(['institution_id', 'sector_id', 'province_ids', 'municipality_ids'])->with([false, true]);
+})->with([
+    'institution_id', 'sector_id', 'strategic_axis_id', 'intervention_type_id', 'project_status_id', 'province_ids', 'municipality_ids',
+])->with([false, true]);
+
+it('muestra y conserva los catálogos retirados del proyecto y rechaza su asignación a otro', function (bool $deleted): void {
+    $url = '/api/admin/investment/projects';
+    $id = $this->postJson($url, $this->payload)->assertCreated()->json('data.id');
+    $project = Project::findOrFail($id);
+    $other = Project::factory()->classified()->create();
+    $catalogs = [
+        'institution' => $project->institution,
+        'sector' => $project->sector,
+        'strategic_axis' => $project->strategicAxis,
+        'intervention_type' => $project->interventionType,
+        'project_status' => $project->projectStatus,
+    ];
+    $selections = [];
+    foreach ($catalogs as $key => $catalog) {
+        $deleted ? $catalog->delete() : $catalog->update(['active' => false]);
+        $selections[$key.'_id'] = (string) $catalog->id;
+    }
+
+    $detail = $this->getJson("{$url}/{$id}")->assertOk();
+    $omitted = $this->patchJson("{$url}/{$id}", ['short_name' => 'Acceso'])->assertOk()->assertJsonPath('data.short_name', 'Acceso');
+    $edited = $this->patchJson("{$url}/{$id}", [...$selections, 'name' => 'Acceso actualizado'])
+        ->assertOk()->assertJsonPath('data.name', 'Acceso actualizado');
+
+    foreach ($catalogs as $key => $catalog) {
+        $field = $key.'_id';
+        $detail->assertJsonPath("data.{$key}.name", $catalog->name);
+        $omitted->assertJsonPath("data.{$field}", $catalog->id);
+        $edited->assertJsonPath("data.{$field}", $catalog->id);
+        $this->patchJson("{$url}/{$other->id}", [$field => $catalog->id, 'name' => 'Cambio rechazado'])
+            ->assertUnprocessable()->assertJsonValidationErrors($field);
+    }
+
+    $fields = array_keys($selections);
+    expect($project->refresh()->only($fields))->toBe(Arr::only($this->payload, $fields))
+        ->and($other->fresh()->only([...$fields, 'name']))->toBe($other->only([...$fields, 'name']));
+
+    $this->patchJson("{$url}/{$id}", ['institution_id' => null])->assertUnprocessable()->assertJsonValidationErrors('institution_id');
+    $this->patchJson("{$url}/{$id}", ['sector_id' => null])
+        ->assertOk()->assertJsonPath('data.sector_id', null)->assertJsonPath('data.sector', null);
+    expect($project->fresh()->sector_id)->toBeNull();
+
+    $this->patchJson("{$url}/{$id}", ['sector_id' => $other->sector_id])
+        ->assertOk()->assertJsonPath('data.sector_id', $other->sector_id);
+})->with(['inactivos' => false, 'archivados' => true]);
+
+it('comprueba la clasificación vigente aunque reciba una instancia anterior del proyecto', function (): void {
+    $sector = Sector::findOrFail($this->payload['sector_id']);
+    $project = Project::factory()->for($sector)->create();
+    $replacement = Sector::factory()->create();
+
+    $project->fresh()->update(['sector_id' => $replacement->id]);
+    $sector->delete();
+
+    expect(fn () => app(ProjectService::class)->update($project, ['sector_id' => $sector->id]))
+        ->toThrow(ValidationException::class)
+        ->and($project->fresh()->sector_id)->toBe($replacement->id);
+});
 
 it('filtra por territorios sin duplicar y sin inferir beneficiarios de la provincia principal', function (): void {
     $id = $this->postJson('/api/admin/investment/projects', $this->payload)->assertCreated()->json('data.id');
@@ -178,6 +273,7 @@ it('valida paginación filtros y ordenamiento seguro', function (array $query, s
     [['sort_by' => 'name;DROP TABLE projects'], 'sort_by'], [['sort_direction' => 'random()'], 'sort_direction'],
     [['region_date' => '2025-01-01'], 'region_id'], [['region_date' => '2025-02-30'], 'region_date'],
     [['province_id' => 999999999], 'province_id'], [['municipality_id' => 999999999], 'municipality_id'],
+    [['source_year' => 1899], 'source_year'], [['source_year' => 2101], 'source_year'],
 ]);
 
 it('pagina proyectos con orden estable y relaciones cargadas', function (): void {
@@ -201,11 +297,19 @@ it('protege la coherencia de las fuentes actuales e históricas al editar el pro
     $project = Project::findOrFail($id);
     $budget = ProjectBudget::factory()->for($project)->reported('100.00')->create(['investment_source_id' => $source->id]);
     app(ProjectBudgetService::class)->revise($budget, ['amount_bob' => '100.00', 'availability_status' => 'reported', 'investment_source_id' => null]);
+
+    $this->institution->delete();
+    $this->patchJson("/api/admin/investment/projects/{$id}", ['institution_id' => $this->institution->id, 'short_name' => 'Acceso'])
+        ->assertOk()->assertJsonPath('data.institution.name', $this->institution->name)
+        ->assertJsonPath('data.primary_investment_source_id', $source->id)->assertJsonPath('data.short_name', 'Acceso');
+
     $this->patchJson("/api/admin/investment/projects/{$id}", [
         'primary_investment_source_id' => null, 'institution_id' => $foreign->institution_id, 'province_ids' => [],
     ])->assertUnprocessable()->assertJsonValidationErrors('institution_id');
 
     expect($project->fresh()->institution_id)->toBe($this->institution->id)
+        ->and($project->fresh()->primary_investment_source_id)->toBe($source->id)
+        ->and($budget->revisions()->sole()->previous_investment_source_id)->toBe($source->id)
         ->and($project->provinces()->count())->toBe(1);
 });
 

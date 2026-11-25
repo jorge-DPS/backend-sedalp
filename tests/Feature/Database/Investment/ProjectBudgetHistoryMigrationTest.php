@@ -97,10 +97,13 @@ it('revierte el esquema completo conservando registros legados y restaura las fu
         expect(($this->functionDefinitions)())->toEqual($definitions)
             ->and(Schema::getIndexes('project_budget_revisions'))->toBe($indexes)
             ->and($budget->revisions()->sole()->getAttributes())->toBe($beforeHistory)
-            ->and(DB::table('pg_trigger')->whereIn('tgname', [
-                'projects_source_institution_guard', 'investment_sources_owner_guard', 'project_budgets_update_guard',
-                'project_budget_revisions_history_guard', 'project_budget_revision_applied_check',
-            ])->where('tgenabled', 'O')->count())->toBe(5);
+            ->and(DB::table('pg_trigger')
+                ->join('pg_class', 'pg_class.oid', '=', 'pg_trigger.tgrelid')
+                ->whereRaw('pg_class.relnamespace = current_schema()::regnamespace')
+                ->whereIn('pg_trigger.tgname', [
+                    'projects_source_institution_guard', 'investment_sources_owner_guard', 'project_budgets_update_guard',
+                    'project_budget_revisions_history_guard', 'project_budget_revision_applied_check',
+                ])->where('tgenabled', 'O')->count())->toBe(5);
 
         expect(fn () => DB::transaction(fn () => $budget->fresh()->update(['funding_source' => 'Sin auditoría'])))
             ->toThrow(QueryException::class);

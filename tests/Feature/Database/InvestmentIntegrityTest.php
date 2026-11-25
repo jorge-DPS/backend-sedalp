@@ -178,6 +178,37 @@ it('conserva exactamente los importes decimales y los serializa como cadenas', f
         ->and(DB::table($project->getTable())->where('id', $project->id)->value('total_cost_bob'))->toBe($cost);
 })->with(['0.00', '0.10', '1234567890123456.78', '9999999999999999.99']);
 
+it('acepta costos exactos y años límite o desconocidos en escrituras directas', function (?string $cost, ?int $year): void {
+    $project = Project::factory()->create(['total_cost_bob' => '12.50', 'source_year' => 2027]);
+
+    DB::table('projects')->where('id', $project->id)->update(['total_cost_bob' => $cost, 'source_year' => $year]);
+
+    $project->refresh();
+    expect($project->total_cost_bob)->toBe($cost)
+        ->and($project->source_year)->toBe($year);
+})->with([
+    'cero y año mínimo' => ['0.00', 1900],
+    'costo máximo y año máximo' => ['9999999999999999.99', 2100],
+    'costo y año desconocidos' => [null, null],
+]);
+
+it('rechaza costos no finitos y años fuera de rango sin alterar el proyecto', function (array $changes): void {
+    $project = Project::factory()->create(['total_cost_bob' => '12.50', 'source_year' => 2027]);
+    $query = DB::table('projects')->where('id', $project->id);
+
+    expect(fn () => DB::transaction(fn () => $query->update($changes)))->toThrow(QueryException::class);
+
+    $project->refresh();
+    expect($project->total_cost_bob)->toBe('12.50')
+        ->and($project->source_year)->toBe(2027);
+})->with([
+    'NaN' => [['total_cost_bob' => 'NaN']],
+    'infinito positivo' => [['total_cost_bob' => 'Infinity']],
+    'infinito negativo' => [['total_cost_bob' => '-Infinity']],
+    'año anterior al mínimo' => [['source_year' => 1899]],
+    'año posterior al máximo' => [['source_year' => 2101]],
+]);
+
 it('mantiene nulos los datos que la fuente no informa', function (): void {
     $project = Project::factory()->create()->fresh();
 

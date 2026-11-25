@@ -159,7 +159,8 @@ it('aplica filtros combinados clasificaciones y búsqueda sin revelar referencia
         'id' => $project->institution_id, 'code' => $project->institution->code,
         'name' => $project->institution->name, 'projects_count' => 1,
     ]);
-    $this->getJson('/api/public/investment/projects?'.$query)->assertOk()->assertJsonCount(1, 'data');
+    $this->getJson('/api/public/investment/projects?'.$query)->assertOk()->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.institution.name', $project->institution->name);
 });
 
 it('excluye proyectos privados futuros y eliminados de todos los resultados', function (): void {

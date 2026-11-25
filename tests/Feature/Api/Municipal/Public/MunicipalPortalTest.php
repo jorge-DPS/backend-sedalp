@@ -66,7 +66,7 @@ it('publica autoridades independientemente de su cargo actual sin exponer notas 
 });
 
 it('sirve fotografías autorizadas con validación del almacenamiento privado', function (): void {
-    $authority = MunicipalAuthority::factory()->for($this->municipality)->published()->create();
+    $authority = MunicipalAuthority::factory()->for($this->municipality)->mayor()->published()->create();
     app(MunicipalAuthorityPhotoService::class)->store($authority, UploadedFile::fake()->image('portrait.jpg'));
     $path = $authority->fresh()->photo_path;
     $bytes = Storage::disk('local')->get($path);

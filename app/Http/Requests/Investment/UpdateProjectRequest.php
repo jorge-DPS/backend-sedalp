@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Investment;
 
 use App\Enums\Auth\PermissionName;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 
 class UpdateProjectRequest extends StoreProjectRequest
 {
@@ -19,5 +21,11 @@ class UpdateProjectRequest extends StoreProjectRequest
         array_unshift($rules['name'], 'sometimes');
 
         return $rules;
+    }
+
+    protected function catalogExists(string $model): Exists
+    {
+        // ProjectService checks availability against the project locked for update.
+        return Rule::exists($model, 'id');
     }
 }

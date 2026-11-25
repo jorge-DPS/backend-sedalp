@@ -12,6 +12,8 @@ class MunicipalAuthorityResource extends JsonResource
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
+        $hasPhoto = $this->canHavePhoto() && filled($this->photo_path);
+
         return [
             'id' => $this->id,
             'municipality_id' => $this->municipality_id,
@@ -22,8 +24,8 @@ class MunicipalAuthorityResource extends JsonResource
             'role' => $this->role->value,
             'term_start' => $this->term_start?->toDateString(),
             'term_end' => $this->term_end?->toDateString(),
-            'has_photo' => filled($this->photo_path),
-            'photo_url' => filled($this->photo_path) ? route('public.municipal.authorities.photo', [
+            'has_photo' => $hasPhoto,
+            'photo_url' => $hasPhoto ? route('public.municipal.authorities.photo', [
                 'municipality' => $this->municipality_id, 'municipalAuthority' => $this->id,
             ], false) : null,
         ];

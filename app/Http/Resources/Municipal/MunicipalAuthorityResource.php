@@ -25,7 +25,7 @@ class MunicipalAuthorityResource extends JsonResource
             'role' => $this->role->value,
             'term_start' => $this->term_start?->toDateString(),
             'term_end' => $this->term_end?->toDateString(),
-            'has_photo' => filled($this->photo_path),
+            'has_photo' => $this->canHavePhoto() && filled($this->photo_path),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

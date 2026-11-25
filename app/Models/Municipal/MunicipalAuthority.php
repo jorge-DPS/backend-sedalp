@@ -47,6 +47,11 @@ class MunicipalAuthority extends Model
         ];
     }
 
+    public function canHavePhoto(): bool
+    {
+        return $this->role === MunicipalAuthorityRole::MAYOR;
+    }
+
     /** @return BelongsTo<Municipality, $this> */
     public function municipality(): BelongsTo
     {
