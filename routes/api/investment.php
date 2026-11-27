@@ -16,6 +16,17 @@ Route::prefix('investment')->name('investment.')->group(function (): void {
     Route::get('catalogs', InvestmentCatalogController::class)
         ->middleware('can:'.PermissionName::INVESTMENT_CATALOGS_VIEW->value)->name('catalogs');
 
+    Route::prefix('catalogs/{catalog}')->name('catalogs.')->controller(InvestmentCatalogController::class)->group(function (): void {
+        Route::get('/', 'index')
+            ->middleware('can:'.PermissionName::INVESTMENT_CATALOGS_VIEW->value)->name('index');
+        Route::get('{entry}', 'show')->whereNumber('entry')
+            ->middleware('can:'.PermissionName::INVESTMENT_CATALOGS_VIEW->value)->name('show');
+        Route::post('/', 'store')
+            ->middleware('can:'.PermissionName::INVESTMENT_CATALOGS_CREATE->value)->name('store');
+        Route::match(['PUT', 'PATCH'], '{entry}', 'update')->whereNumber('entry')
+            ->middleware('can:'.PermissionName::INVESTMENT_CATALOGS_UPDATE->value)->name('update');
+    });
+
     Route::apiResource('projects', ProjectController::class)
         ->whereNumber('project')
         ->middlewareFor(['index', 'show'], 'can:'.PermissionName::INVESTMENT_PROJECTS_VIEW->value)

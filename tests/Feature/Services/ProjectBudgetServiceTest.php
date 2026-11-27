@@ -6,6 +6,7 @@ use App\Models\Investment\Project;
 use App\Models\Investment\ProjectBudget;
 use App\Models\Investment\ProjectBudgetRevision;
 use App\Services\Investment\ProjectBudgetService;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Validation\ValidationException;
@@ -164,3 +165,14 @@ it('revierte completamente el historial si falla la inserciÃ³n o la actualizaciÃ
     expect($budget->fresh()->amount_bob)->toBeNull()
         ->and($budget->revisions()->exists())->toBeFalse();
 })->with(['revision', 'budget']);
+
+it('impide revisar el presupuesto de un proyecto eliminado entre el enlace y la escritura', function (): void {
+    $budget = ProjectBudget::factory()->for($this->project)->reported('100.00')->create();
+    $this->project->delete();
+
+    expect(fn () => $this->budgets->revise($budget, ['amount_bob' => '200.00', 'availability_status' => 'reported']))
+        ->toThrow(ModelNotFoundException::class);
+
+    expect($budget->fresh()->amount_bob)->toBe('100.00')
+        ->and($budget->revisions()->exists())->toBeFalse();
+});

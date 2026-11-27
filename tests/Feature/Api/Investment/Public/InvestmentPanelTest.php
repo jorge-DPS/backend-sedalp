@@ -116,6 +116,42 @@ it('cuenta cada identidad una vez por conjunto aunque comparta territorios e imp
         ->assertJsonPath('data.institutions.0.metrics.project_count', 1);
 });
 
+it('reporta la cartera completa de Aroma y de cada municipio sin triplicar el total departamental', function (): void {
+    $aroma = Province::factory()->create(['name' => 'Aroma']);
+    $municipalities = collect(['Ayo Ayo', 'Patacamaya', 'Calamarca'])
+        ->map(fn (string $name): Municipality => Municipality::factory()->for($aroma)->create(['name' => $name]));
+    $project = Project::factory()->published()->create(['total_cost_bob' => '10000000.00']);
+    $project->municipalities()->attach($municipalities->pluck('id')->all());
+    $project->provinces()->attach($aroma);
+
+    foreach ($municipalities as $municipality) {
+        $filter = '?municipality_id='.$municipality->id;
+        $this->getJson('/api/public/investment/projects'.$filter)
+            ->assertOk()->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.id', $project->id);
+        $this->getJson('/api/public/investment/dashboard'.$filter)
+            ->assertOk()->assertJsonPath('data.project_count', 1)
+            ->assertJsonPath('data.total_cost.known_amount_bob', '10000000.00');
+    }
+
+    foreach (['?province_id='.$aroma->id, ''] as $filter) {
+        $this->getJson('/api/public/investment/dashboard'.$filter)
+            ->assertOk()->assertJsonPath('data.project_count', 1)
+            ->assertJsonPath('data.total_cost.known_amount_bob', '10000000.00');
+    }
+
+    $this->getJson('/api/public/investment/territories/provinces')
+        ->assertOk()->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.territory.id', $aroma->id)
+        ->assertJsonPath('data.0.metrics.total_cost.known_amount_bob', '10000000.00');
+
+    $response = $this->getJson('/api/public/investment/territories/municipalities')
+        ->assertOk()->assertJsonCount(3, 'data')->assertJsonPath('meta.territorial_totals_are_additive', false);
+    foreach ($response->json('data') as $row) {
+        expect($row['metrics']['project_count'])->toBe(1)
+            ->and($row['metrics']['total_cost']['known_amount_bob'])->toBe('10000000.00');
+    }
+});
+
 it('respeta fechas regionales con límite exclusivo y sin inferir región de provincia', function (): void {
     $municipality = Municipality::factory()->create();
     $oldRegion = $municipality->region_id;
@@ -163,6 +199,21 @@ it('aplica filtros combinados clasificaciones y búsqueda sin revelar referencia
         ->assertJsonPath('data.0.institution.name', $project->institution->name);
 });
 
+it('devuelve la misma validación para catálogos sin proyectos públicos y para identificadores inexistentes', function (): void {
+    $project = Project::factory()->classified()->create();
+    $privateFilters = $project->only(['institution_id', 'sector_id', 'strategic_axis_id', 'intervention_type_id', 'project_status_id']);
+
+    foreach (['projects', 'dashboard', 'distributions', 'territories/municipalities'] as $endpoint) {
+        $url = '/api/public/investment/'.$endpoint;
+        $private = $this->getJson($url.'?'.http_build_query($privateFilters))
+            ->assertUnprocessable()->assertJsonValidationErrors(array_keys($privateFilters));
+        $missing = $this->getJson($url.'?'.http_build_query(array_fill_keys(array_keys($privateFilters), 999999999)))
+            ->assertUnprocessable();
+
+        expect($private->json('errors'))->toBe($missing->json('errors'));
+    }
+});
+
 it('excluye proyectos privados futuros y eliminados de todos los resultados', function (): void {
     $projects = collect([
         Project::factory()->create(),
@@ -171,8 +222,13 @@ it('excluye proyectos privados futuros y eliminados de todos los resultados', fu
     ]);
     $projects[2]->delete();
     foreach ($projects as $project) {
-        $this->getJson('/api/public/investment/projects/'.$project->id)->assertNotFound();
+        $url = '/api/public/investment/projects/'.$project->id;
+        $this->getJson($url)->assertNotFound();
+        $this->getJson($url.'?per_page=51')->assertUnprocessable()->assertJsonValidationErrors('per_page');
     }
+    $this->getJson('/api/public/investment/projects/999999999?per_page=51')
+        ->assertUnprocessable()->assertJsonValidationErrors('per_page');
+    $this->getJson('/api/public/investment/projects/9999999999999999999999')->assertNotFound();
     $this->getJson('/api/public/investment/dashboard?search=%')->assertOk()->assertJsonPath('data.project_count', 0);
     $this->getJson('/api/public/investment/institutions')->assertOk()->assertJsonCount(0, 'data');
 });

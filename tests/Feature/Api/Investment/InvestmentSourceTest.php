@@ -101,3 +101,19 @@ it('no permite instituciones desactivadas al registrar fuentes', function (): vo
     $this->institution->update(['active' => false]);
     $this->postJson('/api/admin/investment/sources', $this->payload)->assertUnprocessable()->assertJsonValidationErrors('institution_id');
 });
+
+it('conserva la institución de una fuente histórica al editar sus metadatos', function (): void {
+    $source = InvestmentSource::factory()->for($this->institution)->create();
+    $this->institution->update(['active' => false]);
+
+    $this->patchJson('/api/admin/investment/sources/'.$source->id, [
+        'institution_id' => $this->institution->id,
+        'title' => 'Informe histórico corregido',
+    ])->assertOk()
+        ->assertJsonPath('data.institution_id', $this->institution->id)
+        ->assertJsonPath('data.title', 'Informe histórico corregido');
+
+    $other = InvestmentSource::factory()->create();
+    $this->patchJson('/api/admin/investment/sources/'.$other->id, ['institution_id' => $this->institution->id])
+        ->assertUnprocessable()->assertJsonValidationErrors('institution_id');
+});

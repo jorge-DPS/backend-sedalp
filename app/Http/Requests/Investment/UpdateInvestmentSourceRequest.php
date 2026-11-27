@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Investment;
 
 use App\Enums\Auth\PermissionName;
+use App\Models\Investment\Institution;
+use Illuminate\Validation\Rule;
 
 class UpdateInvestmentSourceRequest extends StoreInvestmentSourceRequest
 {
@@ -15,8 +17,9 @@ class UpdateInvestmentSourceRequest extends StoreInvestmentSourceRequest
     public function rules(): array
     {
         $rules = parent::rules();
+        $rules['institution_id'] = ['sometimes', 'required', 'integer', Rule::exists(Institution::class, 'id')];
 
-        foreach (['institution_id', 'source_type', 'title'] as $field) {
+        foreach (['source_type', 'title'] as $field) {
             array_unshift($rules[$field], 'sometimes');
         }
 

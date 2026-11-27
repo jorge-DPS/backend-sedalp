@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api\Public\Investment;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Investment\Public\IndexProjectRequest;
 use App\Http\Resources\Investment\Public\ProjectResource;
-use App\Models\Investment\Project;
 use App\Services\Investment\Public\ProjectService;
 use Illuminate\Http\JsonResponse;
 
@@ -19,9 +18,12 @@ class ProjectController extends Controller
             ->response()->header('Cache-Control', 'no-store');
     }
 
-    public function show(IndexProjectRequest $request, Project $project): JsonResponse
+    public function show(IndexProjectRequest $request, string $project): JsonResponse
     {
-        return (new ProjectResource($this->projects->find($project->id, $request->validated())))
+        $id = filter_var(ltrim($project, '0'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        abort_if($id === false, 404);
+
+        return (new ProjectResource($this->projects->find($id, $request->validated())))
             ->response()->header('Cache-Control', 'no-store');
     }
 }

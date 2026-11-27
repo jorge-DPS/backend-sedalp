@@ -16,13 +16,19 @@ beforeEach(function (): void {
 });
 
 it('exige autenticación y permiso para cada operación administrativa de inversión', function (string $method, string $path): void {
-    $path = strtr($path, ['{project}' => $this->project->id, '{source}' => $this->source->id, '{budget}' => $this->budget->id]);
+    $path = strtr($path, [
+        '{project}' => $this->project->id, '{source}' => $this->source->id, '{budget}' => $this->budget->id,
+        '{institution}' => $this->project->institution_id,
+    ]);
     $url = '/api/admin/investment/'.$path;
 
     $this->json($method, $url)->assertUnauthorized();
     $this->actingAs(User::factory()->create(), 'api')->json($method, $url)->assertForbidden();
 })->with([
     ['GET', 'catalogs'],
+    ['GET', 'catalogs/institutions'], ['POST', 'catalogs/institutions'],
+    ['GET', 'catalogs/institutions/{institution}'], ['PATCH', 'catalogs/institutions/{institution}'],
+    ['PUT', 'catalogs/institutions/{institution}'],
     ['GET', 'projects'], ['POST', 'projects'], ['GET', 'projects/{project}'],
     ['PATCH', 'projects/{project}'], ['PUT', 'projects/{project}'], ['DELETE', 'projects/{project}'],
     ['GET', 'sources'], ['POST', 'sources'], ['GET', 'sources/{source}'],

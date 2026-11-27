@@ -55,13 +55,10 @@ class InvestmentSourceService
         return DB::transaction(function () use ($source, $data): InvestmentSource {
             $source = InvestmentSource::query()->lockForUpdate()->findOrFail($source->getKey());
 
-            if (isset($data['institution_id'])) {
+            if (isset($data['institution_id']) && (int) $data['institution_id'] !== $source->institution_id) {
                 $institutionId = (int) $data['institution_id'];
                 $this->lockInstitution($institutionId);
-
-                if ($institutionId !== $source->institution_id) {
-                    $this->validateOwnership($source, $institutionId);
-                }
+                $this->validateOwnership($source, $institutionId);
             }
 
             $source->update($data);

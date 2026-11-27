@@ -16,13 +16,18 @@ it('añade permisos de inversión de forma idempotente y conserva concesiones pr
     $this->seed(InvestmentPermissionsSeeder::class);
     $this->seed(InvestmentPermissionsSeeder::class);
 
-    expect(Permission::where('name', 'like', 'investment.%')->where('guard_name', 'api')->count())->toBe(12);
+    expect(Permission::where('name', 'like', 'investment.%')->where('guard_name', 'api')->count())->toBe(14);
 
     $this->seed(RolesAndPermissionsSeeder::class);
     $this->seed(RolesAndPermissionsSeeder::class);
 
     foreach (RoleName::cases() as $name) {
-        expect(Role::findByName($name->value, 'api')->hasPermissionTo('manual.custom'))->toBeTrue();
+        $role = Role::findByName($name->value, 'api');
+        expect($role->hasPermissionTo('manual.custom'))->toBeTrue();
+        if ($name !== RoleName::SUPER_ADMIN) {
+            expect($role->hasPermissionTo(PermissionName::INVESTMENT_CATALOGS_CREATE->value))->toBeFalse()
+                ->and($role->hasPermissionTo(PermissionName::INVESTMENT_CATALOGS_UPDATE->value))->toBeFalse();
+        }
     }
 
     foreach ([RoleName::DIRECTOR, RoleName::RESPONSABLE, RoleName::TECNICO] as $name) {

@@ -37,8 +37,8 @@ class ProjectBudgetService
     public function revise(ProjectBudget $budget, array $data): ProjectBudget
     {
         return DB::transaction(function () use ($budget, $data): ProjectBudget {
-            $budget = ProjectBudget::query()->lockForUpdate()->findOrFail($budget->getKey());
-            $project = Project::withTrashed()->sharedLock()->findOrFail($budget->project_id);
+            $project = Project::query()->sharedLock()->findOrFail($budget->project_id);
+            $budget = ProjectBudget::query()->whereBelongsTo($project)->lockForUpdate()->findOrFail($budget->getKey());
             $values = $this->validateValues(array_replace([
                 'investment_source_id' => $budget->investment_source_id,
                 'source_reference' => $budget->source_reference,

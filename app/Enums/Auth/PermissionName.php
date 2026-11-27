@@ -17,6 +17,8 @@ enum PermissionName: string
     case MUNICIPAL_AUTHORITY_PHOTOS_UPDATE = 'municipal.authorities.photos.update';
 
     case INVESTMENT_CATALOGS_VIEW = 'investment.catalogs.view';
+    case INVESTMENT_CATALOGS_CREATE = 'investment.catalogs.create';
+    case INVESTMENT_CATALOGS_UPDATE = 'investment.catalogs.update';
     case INVESTMENT_PROJECTS_VIEW = 'investment.projects.view';
     case INVESTMENT_PROJECTS_CREATE = 'investment.projects.create';
     case INVESTMENT_PROJECTS_UPDATE = 'investment.projects.update';
