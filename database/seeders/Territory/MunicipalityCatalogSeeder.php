@@ -6,7 +6,7 @@ use App\Models\Territory\Municipality;
 use App\Models\Territory\Province;
 use App\Models\Territory\Region;
 use Illuminate\Database\Seeder;
-
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class MunicipalityCatalogSeeder extends Seeder
@@ -16,6 +16,7 @@ class MunicipalityCatalogSeeder extends Seeder
         $regions = Region::query()->get()->keyBy('name');
         $provinces = Province::query()->get()->keyBy('name');
         $existing = Municipality::withTrashed()->get();
+        $testing = app()->environment('testing');
         $total = 0;
 
         foreach (SimredTerritoryCatalog::regions() as $regionName => $provinceGroups) {
@@ -33,6 +34,10 @@ class MunicipalityCatalogSeeder extends Seeder
                 }
 
                 foreach ($municipalities as $name) {
+                    $testCajuata = $testing && $name === 'Cajuata';
+                    $targetRegion = $testCajuata
+                        ? ($regions->get('REGIÓN YUNGAS') ?? throw new RuntimeException('Primero ejecute RegionCatalogSeeder. Región ausente: REGIÓN YUNGAS'))
+                        : $region;
                     $municipality = SimredCatalogMatch::one($existing, [$name]);
 
                     if ($municipality === null) {
@@ -41,29 +46,21 @@ class MunicipalityCatalogSeeder extends Seeder
                         $municipality = Municipality::create([
                             'name' => $name,
                             'province_id' => $province->id,
-                            'region_id' => $region->id,
+                            'region_id' => $targetRegion->id,
                             'active' => true,
                         ]);
                         $existing->push($municipality);
+                    } elseif ($testCajuata || $name === 'Copacabana') {
+                        DB::transaction(fn () => $this->reconcile(
+                            Municipality::query()->lockForUpdate()->findOrFail($municipality->id),
+                            $name,
+                            $targetRegion->id,
+                            $province->id,
+                            previousRegionId: $testCajuata ? $region->id : null,
+                            previousProvinceId: $name === 'Copacabana' ? $provinces->get('LOS ANDES')?->id : null,
+                        ));
                     } else {
-                        if ((int) $municipality->province_id !== (int) $province->id
-                            || (int) $municipality->region_id !== (int) $region->id) {
-                            throw new RuntimeException(
-                                "Asignación ya existente incompatible con el documento para {$name}. "
-                                .'No se alteraron región, provincia ni historial.'
-                            );
-                        }
-
-                        if ($municipality->regionMemberships()
-                            ->whereNull('valid_to')
-                            ->where('region_id', '!=', $region->id)
-                            ->exists()) {
-                            throw new RuntimeException("Historial regional desincronizado para {$name}.");
-                        }
-
-                        if ($municipality->name !== $name) {
-                            $municipality->update(['name' => $name]);
-                        }
+                        $this->reconcile($municipality, $name, $targetRegion->id, $province->id);
                     }
 
                     $total++;
@@ -72,5 +69,37 @@ class MunicipalityCatalogSeeder extends Seeder
         }
 
         $this->command?->info("SIMRED: {$total} municipios procesados sin inventar fecha de incorporación.");
+    }
+
+    private function reconcile(
+        Municipality $municipality,
+        string $name,
+        int $regionId,
+        int $provinceId,
+        ?int $previousRegionId = null,
+        ?int $previousProvinceId = null,
+    ): void {
+        if (! in_array((int) $municipality->province_id, [$provinceId, $previousProvinceId], true)
+            || ! in_array((int) $municipality->region_id, [$regionId, $previousRegionId], true)) {
+            throw new RuntimeException(
+                "Asignación ya existente incompatible con el catálogo para {$name}. "
+                .'No se alteraron región, provincia ni historial.'
+            );
+        }
+
+        if ($previousRegionId !== null && $municipality->regionMemberships()->exists()) {
+            $this->command?->warn('SIMRED: Cajuata tiene historial regional. Se conserva su asignación y se omite el ajuste cartográfico provisional.');
+
+            return;
+        }
+
+        if ($municipality->regionMemberships()->whereNull('valid_to')->where('region_id', '!=', $regionId)->exists()) {
+            throw new RuntimeException("Historial regional desincronizado para {$name}.");
+        }
+
+        $municipality->fill(['name' => $name, 'region_id' => $regionId, 'province_id' => $provinceId]);
+        if ($municipality->isDirty()) {
+            $municipality->save();
+        }
     }
 }

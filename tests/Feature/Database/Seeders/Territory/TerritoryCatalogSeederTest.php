@@ -1,16 +1,20 @@
 <?php
 
+use App\Models\Investment\Project;
+use App\Models\Municipal\MunicipalAuthority;
+use App\Models\Municipal\MunicipalPoa;
 use App\Models\Territory\Municipality;
+use App\Models\Territory\MunicipalityRegionMembership;
 use App\Models\Territory\Province;
 use App\Models\Territory\Region;
 use Database\Seeders\RegionBoundarySeeder;
-// use Database\Seeders\SimredTerritoryCatalog;
+use Database\Seeders\Territory\MunicipalityCatalogSeeder;
 use Database\Seeders\Territory\SimredTerritoryCatalog;
-// use Database\Seeders\TerritoryCatalogSeeder;
 use Database\Seeders\Territory\TerritoryCatalogSeeder;
 use Illuminate\Console\Command;
 
-it('carga exactamente las 7 regiones, 20 provincias y 87 municipios del DOCX', function (): void {
+it('carga exactamente las 7 regiones, 20 provincias y 87 municipios del catálogo institucional', function (): void {
+    $this->app->instance('env', 'local');
     $this->seed(TerritoryCatalogSeeder::class);
 
     expect(Region::count())->toBe(7)
@@ -34,7 +38,15 @@ it('carga exactamente las 7 regiones, 20 provincias y 87 municipios del DOCX', f
         }
     }
 
-    expect(Municipality::where('name', 'Copacabana')->sole()->province->name)->toBe('LOS ANDES')
+    $cajuata = Municipality::where('name', 'Cajuata')->sole();
+    $copacabana = Municipality::where('name', 'Copacabana')->sole();
+
+    expect($cajuata->region->name)->toBe('REGIÓN VALLES INTERANDINOS SUR')
+        ->and($cajuata->province->name)->toBe('INQUISIVI')
+        ->and($copacabana->province->name)->toBe('MANCO KAPAC')
+        ->and($copacabana->region->name)->toBe('REGIÓN ALTIPLANO NORTE')
+        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(7)
+        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(11)
         ->and(Municipality::where('name', 'Puerto Peréz')->exists())->toBeTrue()
         ->and(Municipality::where('name', 'Puerto Guaqui')->exists())->toBeTrue();
 });
@@ -49,8 +61,66 @@ it('es idempotente y no crea periodos históricos con la fecha de ejecución', f
         ->and(Province::count())->toBe(20)
         ->and(Municipality::count())->toBe(87)
         ->and(Municipality::orderBy('name')->pluck('id', 'name')->all())->toBe($ids)
-        ->and(\App\Models\Territory\MunicipalityRegionMembership::count())->toBe(0);
+        ->and(MunicipalityRegionMembership::count())->toBe(0)
+        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(8)
+        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(10)
+        ->and(Municipality::where('name', 'Cajuata')->sole()->region->name)->toBe('REGIÓN YUNGAS');
 });
+
+it('corrige municipios existentes en su misma fila y conserva los vínculos de otros módulos', function (): void {
+    $this->app->instance('env', 'local');
+    $this->seed(TerritoryCatalogSeeder::class);
+
+    $cajuata = Municipality::where('name', 'Cajuata')->sole();
+    $copacabana = Municipality::where('name', 'Copacabana')->sole();
+    $losAndes = Province::where('name', 'LOS ANDES')->sole();
+    $mancoKapac = $copacabana->province;
+    $copacabana->update(['province_id' => $losAndes->id, 'official_code' => '021701']);
+    $history = MunicipalityRegionMembership::factory()->for($copacabana)->create()->fresh();
+    $project = Project::factory()->create();
+    $project->municipalities()->attach([$cajuata->id, $copacabana->id]);
+    $poa = MunicipalPoa::factory()->for($copacabana)->create();
+    $authority = MunicipalAuthority::factory()->for($cajuata)->create();
+
+    $this->seed(MunicipalityCatalogSeeder::class);
+    expect($cajuata->fresh()->region_id)->toBe($cajuata->region_id)
+        ->and(Municipality::where('name', 'Copacabana')->sole()->id)->toBe($copacabana->id)
+        ->and($copacabana->fresh()->province_id)->toBe($mancoKapac->id)
+        ->and($copacabana->fresh()->official_code)->toBe('021701');
+
+    $this->app->instance('env', 'testing');
+    $this->seed(MunicipalityCatalogSeeder::class);
+    expect(Municipality::where('name', 'Cajuata')->sole()->id)->toBe($cajuata->id)
+        ->and($cajuata->fresh()->region->name)->toBe('REGIÓN YUNGAS')
+        ->and($cajuata->fresh()->province_id)->toBe($cajuata->province_id)
+        ->and($cajuata->regionMemberships()->exists())->toBeFalse()
+        ->and($copacabana->regionMemberships()->sole()->getAttributes())->toBe($history->getAttributes())
+        ->and($project->municipalities()->orderBy('municipalities.id')->pluck('municipalities.id')->all())->toBe([$cajuata->id, $copacabana->id])
+        ->and(Project::inProvince($mancoKapac->id)->find($project->id)?->id)->toBe($project->id)
+        ->and($poa->fresh()->municipality_id)->toBe($copacabana->id)
+        ->and($authority->fresh()->municipality_id)->toBe($cajuata->id)
+        ->and(Municipality::count())->toBe(87);
+});
+
+it('avisa y conserva Cajuata si ya tiene un periodo regional abierto o cerrado', function (?string $validTo): void {
+    $this->app->instance('env', 'local');
+    $this->seed(TerritoryCatalogSeeder::class);
+    $cajuata = Municipality::where('name', 'Cajuata')->sole();
+    $history = MunicipalityRegionMembership::factory()->for($cajuata)->create(['valid_from' => '2020-01-01', 'valid_to' => $validTo])->fresh();
+
+    $this->app->instance('env', 'testing');
+    $this->artisan('db:seed', ['--class' => MunicipalityCatalogSeeder::class])
+        ->expectsOutputToContain('Cajuata tiene historial regional')
+        ->assertSuccessful();
+
+    expect($cajuata->fresh()->getAttributes())->toBe($cajuata->getAttributes())
+        ->and($cajuata->regionMemberships()->sole()->getAttributes())->toBe($history->getAttributes())
+        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(7)
+        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(11);
+})->with([
+    'periodo abierto' => [null],
+    'periodo cerrado' => ['2021-01-01'],
+]);
 
 it('reutiliza región Metropolitana y provincias en formato título sin duplicarlas', function (): void {
     $this->seed(RegionBoundarySeeder::class);
@@ -92,9 +162,9 @@ it('registra una sola pertenencia inicial por municipio cuando se decide la fech
     $this->artisan('territory:initialize-region-memberships', ['--from' => '2020-01-01'])
         ->assertExitCode(Command::SUCCESS);
 
-    expect(\App\Models\Territory\MunicipalityRegionMembership::count())->toBe(87)
-        ->and(\App\Models\Territory\MunicipalityRegionMembership::whereNull('valid_to')->count())->toBe(87)
-        ->and(\App\Models\Territory\MunicipalityRegionMembership::where('origin_type', 'baseline')->count())->toBe(87);
+    expect(MunicipalityRegionMembership::count())->toBe(87)
+        ->and(MunicipalityRegionMembership::whereNull('valid_to')->count())->toBe(87)
+        ->and(MunicipalityRegionMembership::where('origin_type', 'baseline')->count())->toBe(87);
 });
 
 it('no recrea un municipio eliminado lógicamente sin revisión', function (): void {

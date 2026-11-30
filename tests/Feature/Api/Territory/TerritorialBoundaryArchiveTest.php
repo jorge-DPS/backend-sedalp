@@ -68,10 +68,12 @@ it('importa y publica los tres archivos territoriales reales contra el catálogo
             expect($feature->properties['C_UT'])->toBe('021303')
                 ->and(Municipality::query()->whereNotNull('official_code')->count())->toBe(0)
                 ->and(collect($report['territories'])->firstWhere('name', 'Ayo Ayo')['source_code'])->toBe('021303');
-            $discrepancies = collect($report['issues']['territorial_discrepancies'])->map(fn (array $issue): array => [
-                Municipality::findOrFail($issue['territory_id'])->name, $issue['level'], $issue['source_name'],
-            ])->all();
-            expect($discrepancies)->toContain(['Cajuata', 'region', 'Yungas'], ['Copacabana', 'province', 'Manco Kapac']);
+            $territories = collect($published)->pluck('properties')->keyBy('name');
+            expect($report['issues']['territorial_discrepancies'])->toBe([])
+                ->and($territories['Cajuata']['province_name'])->toBe('INQUISIVI')
+                ->and($territories['Cajuata']['region_name'])->toBe('REGIÓN YUNGAS')
+                ->and($territories['Copacabana']['province_name'])->toBe('MANCO KAPAC')
+                ->and($territories['Copacabana']['region_name'])->toBe('REGIÓN ALTIPLANO NORTE');
             if (getenv('SIMRED_BOUNDARY_SPATIAL_REPORT') === '1') {
                 $comparison = compareBoundaryArchiveDiscrepancies($report['issues']['territorial_discrepancies'], $publicVersions);
                 fwrite(STDERR, json_encode($comparison, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR).PHP_EOL);

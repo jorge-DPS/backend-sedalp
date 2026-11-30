@@ -999,11 +999,15 @@ Los tres archivos se probaron contra el catálogo sembrado en PostgreSQL/PostGIS
 
 Se normalizaron los prefijos regionales y las diferencias de acentos, como Puerto Pérez frente a Puerto Peréz y Waldo Ballivian frente a Waldo Ballivián. Se verificaron equivalencias explícitas para Villa Ancoraimes, Sicasica, Puerto Mayor de Carabuco, Puerto Mayor de Guaqui, Jesús de Machaka, La (Marka) San Andrés de Machaca, General Jose Manuel y Sur Yungas.
 
-| Municipio | Nivel | Catálogo SIMRED | Atributo del archivo | Solapamiento con el territorio del archivo | Solapamiento con el territorio del catálogo |
-|---|---|---|---|---:|---:|
-| Cajuata | Región | Región Valles Interandinos Sur | Yungas | 100 % | 0 % |
-| Copacabana | Provincia | Los Andes | Manco Kapac | 100 % | 0 % |
+| Municipio | Provincia | Región institucional | Región en pruebas cartográficas |
+|---|---|---|---|
+| Cajuata | Inquisivi | Región Valles Interandinos Sur | Región Yungas, provisional y pendiente de revisión por el ingeniero |
+| Copacabana | Manco Kapac, corrección definitiva desde Los Andes | Región Altiplano Norte | Región Altiplano Norte |
 
-Los porcentajes comparan superficies de las tres capas de esta entrega en PostGIS y están redondeados a cuatro decimales. Son observaciones sobre esos archivos. El importador conserva las asignaciones institucionales vigentes.
+La comparación original de los archivos en PostGIS encontró un solapamiento del 100 % de Cajuata con Yungas y de Copacabana con Manco Kapac. Son observaciones sobre las geometrías entregadas. El importador conserva las asignaciones del catálogo sembrado.
+
+**TerritoryCatalogSeeder** conserva los identificadores y relaciones de los municipios existentes. En **testing**, el seeder municipal asigna provisionalmente Cajuata a Yungas solo si carece de historial regional. Si existe algún período abierto o cerrado, emite un aviso y conserva su asignación y el historial completo. El seeder no registra fechas de incorporación ni acuerdos. En los demás entornos, el catálogo institucional mantiene Cajuata en Valles Interandinos Sur. Copacabana pasa de Los Andes a Manco Kapac en la misma fila y conserva Altiplano Norte y su historial.
+
+El catálogo tiene **7 regiones, 20 provincias y 87 municipios**. Para pruebas cartográficas con Cajuata sin historial, Yungas tiene **8** municipios y Valles Interandinos Sur **10**. El catálogo institucional conserva **7** y **11**, respectivamente.
 
 La prueba opcional **TerritorialBoundaryArchiveTest** usa **SIMRED_BOUNDARY_ARCHIVE_DIR**. Con **SIMRED_BOUNDARY_MUNICIPAL_ORIGINAL** también verifica el rechazo del archivo mal etiquetado. **SIMRED_BOUNDARY_SPATIAL_REPORT=1** emite el solapamiento de las discrepancias detectadas.

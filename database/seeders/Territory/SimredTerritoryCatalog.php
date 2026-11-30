@@ -3,10 +3,9 @@
 namespace Database\Seeders\Territory;
 
 /**
- * Transcripción literal de nombres y asignaciones de «regiones divididas.docx».
- * La capitalización original se conserva (encabezados de región/provincia en mayúsculas).
- * No contiene códigos oficiales ni fechas de vigencia: el documento no los proporciona.
- * En la fuente Copacabana aparece bajo LOS ANDES, y así se conserva aquí.
+ * Catálogo institucional basado en «regiones divididas.docx».
+ * Copacabana tiene la corrección autorizada a MANCO KAPAC.
+ * Cajuata conserva su región institucional. La excepción cartográfica se aplica en el seeder de pruebas.
  */
 final class SimredTerritoryCatalog
 {
@@ -141,9 +140,9 @@ final class SimredTerritoryCatalog
                 'LOS ANDES' => [
                     'Batallas',
                     'Puerto Peréz',
-                    'Copacabana',
                 ],
                 'MANCO KAPAC' => [
+                    'Copacabana',
                     'San Pedro de Tiquina',
                     'Tito Yupanqui',
                 ],
