@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Query\Builder as QueryBuilder;
+use Illuminate\Support\Facades\DB;
 
 class Project extends Model
 {
@@ -132,13 +134,30 @@ class Project extends Model
         return $this->belongsToMany(Municipality::class, 'project_municipalities')->withTimestamps();
     }
 
+    /** Consulta de pares únicos project_id y province_id con cobertura explícita o municipal. */
+    public static function effectiveProvinceCoverage(): QueryBuilder
+    {
+        $project = new self;
+        $province = new Province;
+        $explicit = DB::table($project->provinces()->getTable())->select('project_id', 'province_id');
+        $derived = DB::table($project->municipalities()->getTable().' as beneficiaries')
+            ->join((new Municipality)->getTable().' as municipalities', 'municipalities.id', '=', 'beneficiaries.municipality_id')
+            ->whereNull('municipalities.deleted_at')
+            ->select('beneficiaries.project_id', 'municipalities.province_id');
+
+        return $province->newQuery()
+            ->joinSub($explicit->union($derived), 'province_coverage', 'province_coverage.province_id', '=', $province->qualifyColumn('id'))
+            ->select('province_coverage.project_id', 'province_coverage.province_id')->toBase();
+    }
+
     /**
      * @param  Builder<Project>  $query
      * @return Builder<Project>
      */
     public function scopeInProvince(Builder $query, int $provinceId): Builder
     {
-        return $query->whereHas('provinces', fn (Builder $provinces): Builder => $provinces->whereKey($provinceId));
+        return $query->whereIn($query->qualifyColumn('id'), self::effectiveProvinceCoverage()
+            ->where('province_coverage.province_id', $provinceId)->select('province_coverage.project_id'));
     }
 
     /**

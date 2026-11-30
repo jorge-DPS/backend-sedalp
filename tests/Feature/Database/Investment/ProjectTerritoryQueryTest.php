@@ -38,7 +38,7 @@ it('mantiene independientes la provincia principal los territorios declarados y 
         ->and($municipalProvince->projects()->exists())->toBeFalse();
 });
 
-it('filtra por provincias asociadas sin inferirlas desde la provincia principal o los municipios', function (): void {
+it('filtra por provincias explícitas y municipales sin usar la provincia principal como cobertura', function (): void {
     $province = Province::factory()->create();
     $municipality = Municipality::factory()->for($province)->create();
     $matching = Project::factory()->create();
@@ -46,10 +46,34 @@ it('filtra por provincias asociadas sin inferirlas desde la provincia principal 
     Project::factory()->create(['main_province_id' => $province->id]);
     $municipalityOnly = Project::factory()->create();
     $municipalityOnly->municipalities()->attach($municipality->id);
+    $overlapping = Project::factory()->create();
+    $overlapping->provinces()->attach($province->id);
+    $overlapping->municipalities()->attach([$municipality->id, Municipality::factory()->for($province)->create()->id]);
     Project::factory()->create();
 
-    expect(Project::inProvince($province->id)->sole()->is($matching))->toBeTrue()
+    expect(Project::inProvince($province->id)->orderBy('id')->get()->modelKeys())
+        ->toBe([$matching->id, $municipalityOnly->id, $overlapping->id])
         ->and(Project::inProvince(999999999)->exists())->toBeFalse();
+});
+
+it('conserva la cobertura inactiva y excluye temporalmente catálogos archivados', function (): void {
+    $province = Province::factory()->create(['active' => false]);
+    $municipality = Municipality::factory()->for($province)->create(['active' => false]);
+    $project = Project::factory()->create();
+    $project->municipalities()->attach($municipality->id);
+
+    expect(Project::inProvince($province->id)->sole()->is($project))->toBeTrue();
+
+    $municipality->delete();
+    expect(Project::inProvince($province->id)->exists())->toBeFalse();
+    $municipality->restore();
+
+    $province->delete();
+    expect(Project::inProvince($province->id)->exists())->toBeFalse();
+    $province->restore();
+
+    expect(Project::inProvince($province->id)->sole()->is($project))->toBeTrue()
+        ->and($project->provinces()->exists())->toBeFalse();
 });
 
 it('filtra por un municipio compartido por varios proyectos sin incorporar los demás municipios de su provincia', function (): void {

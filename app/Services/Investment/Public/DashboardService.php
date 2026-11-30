@@ -89,7 +89,7 @@ class DashboardService
             'territory' => ['id' => (int) $row->territory_id, 'name' => $labels->get($row->territory_id)?->name],
             'metrics' => $this->metrics($row, $year),
         ]);
-        $assigned = (clone $map)->select('beneficiaries.project_id')->distinct();
+        $assigned = DB::query()->fromSub($map, 'territorial_memberships')->select('project_id')->distinct();
         $unassigned = DB::query()->fromSub($this->data($filters), 'selected_projects')
             ->whereNotIn('selected_projects.id', $assigned)->selectRaw($this->aggregateSql())->first();
 
@@ -183,13 +183,12 @@ SQL;
 
     private function territorialMemberships(string $type, ?string $date): Builder
     {
-        $project = new Project;
         if ($type === 'provinces') {
-            return DB::table($project->provinces()->getTable().' as beneficiaries')
-                ->join((new Province)->getTable().' as territory', 'territory.id', '=', 'beneficiaries.province_id')
-                ->whereNull('territory.deleted_at')->select(['beneficiaries.project_id', 'territory.id as territory_id'])->distinct();
+            return DB::query()->fromSub(Project::effectiveProvinceCoverage(), 'province_coverage')
+                ->select('project_id', 'province_id as territory_id');
         }
 
+        $project = new Project;
         $query = DB::table($project->municipalities()->getTable().' as beneficiaries')
             ->join((new Municipality)->getTable().' as municipalities', 'municipalities.id', '=', 'beneficiaries.municipality_id')
             ->whereNull('municipalities.deleted_at');

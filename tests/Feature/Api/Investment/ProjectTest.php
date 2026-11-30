@@ -81,6 +81,30 @@ it('conserva relaciones omitidas y solo retira las solicitadas con arreglos vacÃ
     expect(Project::findOrFail($id)->name)->toBe($this->payload['name']);
 });
 
+it('recalcula la cobertura provincial al editar municipios y conserva la cobertura explÃ­cita', function (): void {
+    $id = $this->postJson('/api/admin/investment/projects', [
+        ...Arr::except($this->payload, ['main_province_id']), 'municipality_ids' => [$this->otherMunicipality->id],
+    ])->assertCreated()->assertJsonPath('data.main_province_id', null)
+        ->assertJsonCount(1, 'data.provinces')->assertJsonPath('data.provinces.0.id', $this->province->id)->json('data.id');
+
+    $derivedFilter = '/api/admin/investment/projects?province_id='.$this->otherProvince->id;
+    $this->getJson($derivedFilter)->assertOk()->assertJsonPath('data.0.id', $id);
+
+    $this->patchJson("/api/admin/investment/projects/{$id}", ['short_name' => 'Acceso'])
+        ->assertOk()->assertJsonPath('data.municipalities.0.id', $this->otherMunicipality->id);
+    $this->getJson($derivedFilter)->assertOk()->assertJsonPath('data.0.id', $id);
+
+    $this->patchJson("/api/admin/investment/projects/{$id}", ['municipality_ids' => [$this->municipalities[0]->id]])
+        ->assertOk()->assertJsonPath('data.municipalities.0.id', $this->municipalities[0]->id);
+    $this->getJson($derivedFilter)->assertOk()->assertJsonPath('meta.total', 0);
+
+    $this->patchJson("/api/admin/investment/projects/{$id}", ['municipality_ids' => []])
+        ->assertOk()->assertJsonCount(0, 'data.municipalities')
+        ->assertJsonPath('data.provinces.0.id', $this->province->id)->assertJsonPath('data.main_province_id', null);
+    $this->getJson('/api/admin/investment/projects?province_id='.$this->province->id)
+        ->assertOk()->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.id', $id);
+});
+
 it('valida los campos y evita territorios duplicados o inexistentes', function (string $case, string $error): void {
     $changes = match ($case) {
         'name' => ['name' => null],
@@ -222,7 +246,9 @@ it('filtra por territorios sin duplicar y sin inferir beneficiarios de la provin
         ['region_id' => $this->region->id],
         ['region_id' => $this->otherRegion->id],
         ['province_id' => $this->province->id],
+        ['province_id' => $this->otherProvince->id],
         ['municipality_id' => $this->municipalities[0]->id],
+        ['province_id' => $this->otherProvince->id, 'municipality_id' => $this->municipalities[0]->id],
         [
             ...Arr::only($this->payload, ['institution_id', 'sector_id', 'strategic_axis_id', 'intervention_type_id', 'project_status_id', 'source_year']),
             'region_id' => $this->region->id, 'province_id' => $this->province->id,
@@ -233,8 +259,6 @@ it('filtra por territorios sin duplicar y sin inferir beneficiarios de la provin
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.id', $id);
     }
 
-    $this->getJson('/api/admin/investment/projects?province_id='.$this->otherProvince->id)
-        ->assertOk()->assertJsonCount(0, 'data');
     $this->getJson('/api/admin/investment/projects?source_year=2027')->assertOk()->assertJsonCount(0, 'data');
     $this->getJson('/api/admin/investment/projects?search=acceso%20rural')->assertOk()->assertJsonCount(1, 'data');
 });

@@ -88,7 +88,7 @@ it('cuenta cada identidad una vez por conjunto aunque comparta territorios e imp
     ]);
     foreach ($projects as $project) {
         $project->municipalities()->attach($municipalities->modelKeys());
-        $project->provinces()->attach([$province->id, $otherProvince->id]);
+        $project->provinces()->attach($province->id);
         ProjectBudget::factory()->for($project)->reported('10.00')->create(['fiscal_year' => 2027]);
     }
     $unassigned = Project::factory()->published()->create(['total_cost_bob' => '5.00', 'main_province_id' => $province->id]);
@@ -116,13 +116,13 @@ it('cuenta cada identidad una vez por conjunto aunque comparta territorios e imp
         ->assertJsonPath('data.institutions.0.metrics.project_count', 1);
 });
 
-it('reporta la cartera completa de Aroma y de cada municipio sin triplicar el total departamental', function (): void {
+it('reporta la cartera de Aroma a partir de sus municipios sin triplicar el total departamental', function (): void {
     $aroma = Province::factory()->create(['name' => 'Aroma']);
     $municipalities = collect(['Ayo Ayo', 'Patacamaya', 'Calamarca'])
         ->map(fn (string $name): Municipality => Municipality::factory()->for($aroma)->create(['name' => $name]));
     $project = Project::factory()->published()->create(['total_cost_bob' => '10000000.00']);
     $project->municipalities()->attach($municipalities->pluck('id')->all());
-    $project->provinces()->attach($aroma);
+    Project::factory()->create()->municipalities()->attach($municipalities->first()->id);
 
     foreach ($municipalities as $municipality) {
         $filter = '?municipality_id='.$municipality->id;
@@ -133,7 +133,16 @@ it('reporta la cartera completa de Aroma y de cada municipio sin triplicar el to
             ->assertJsonPath('data.total_cost.known_amount_bob', '10000000.00');
     }
 
-    foreach (['?province_id='.$aroma->id, ''] as $filter) {
+    $provinceFilter = '?province_id='.$aroma->id;
+    $this->getJson('/api/public/investment/projects'.$provinceFilter)
+        ->assertOk()->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.id', $project->id)
+        ->assertJsonCount(0, 'data.0.provinces');
+    $this->getJson('/api/public/investment/projects/'.$project->id.$provinceFilter)
+        ->assertOk()->assertJsonPath('data.id', $project->id);
+    $this->getJson('/api/public/investment/distributions'.$provinceFilter)
+        ->assertOk()->assertJsonPath('data.institutions.0.metrics.project_count', 1);
+
+    foreach ([$provinceFilter, ''] as $filter) {
         $this->getJson('/api/public/investment/dashboard'.$filter)
             ->assertOk()->assertJsonPath('data.project_count', 1)
             ->assertJsonPath('data.total_cost.known_amount_bob', '10000000.00');
@@ -142,6 +151,8 @@ it('reporta la cartera completa de Aroma y de cada municipio sin triplicar el to
     $this->getJson('/api/public/investment/territories/provinces')
         ->assertOk()->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.territory.id', $aroma->id)
+        ->assertJsonPath('data.0.metrics.project_count', 1)
+        ->assertJsonPath('unassigned.project_count', 0)
         ->assertJsonPath('data.0.metrics.total_cost.known_amount_bob', '10000000.00');
 
     $response = $this->getJson('/api/public/investment/territories/municipalities')
