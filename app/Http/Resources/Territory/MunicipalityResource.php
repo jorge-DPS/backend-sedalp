@@ -17,6 +17,7 @@ class MunicipalityResource extends JsonResource
             'region_id' => $this->region_id,
             'province_id' => $this->province_id,
             'name' => $this->name,
+            'color' => $this->color,
             'official_code' => $this->official_code,
             'active' => $this->active,
             'region' => new RegionResource($this->whenLoaded('region')),

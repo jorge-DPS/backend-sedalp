@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers\Api\Public;
 
+use App\Enums\Territory\BoundaryLevel;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Territory\PublicMapLayerRequest;
 use App\Http\Resources\Territory\PublicMapLayerResource;
 use App\Models\Territory\MapFeature;
 use App\Models\Territory\MapLayer;
+use App\Services\Territory\TerritorialBoundaryFeatures;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 
 class MapLayerController extends Controller
 {
+    public function __construct(private readonly TerritorialBoundaryFeatures $boundaries) {}
+
     public function index(PublicMapLayerRequest $request): JsonResponse
     {
         $filters = $request->validated();
@@ -35,25 +39,26 @@ class MapLayerController extends Controller
     {
         $layer = MapLayer::query()->publiclyVisible()->findOrFail($mapLayer);
 
+        if ($layer->kind === 'boundary') {
+            return $this->geometryResponse($this->boundaries->published($layer->boundary_level ?? BoundaryLevel::REGION, $layer));
+        }
+
         return $this->geometryResponse($this->features($layer));
     }
 
     public function boundaries(): JsonResponse
     {
-        $layers = MapLayer::query()->publiclyVisible()->where('kind', 'boundary')
-            ->select(['id', 'published_version_id', 'name', 'category', 'region_id']);
-        $rows = MapFeature::query()
-            ->joinSub($layers, 'layers', 'layers.published_version_id', '=', 'map_features.map_layer_version_id')
-            ->select(['map_features.id', 'layers.id as layer_id', 'layers.name', 'layers.category', 'layers.region_id'])
-            ->selectRaw('ST_AsGeoJSON(map_features.geom, 15, 0) AS geometry')
-            ->orderBy('layers.id')->orderBy('map_features.position')->cursor();
+        return $this->geometryResponse($this->boundaries->published(BoundaryLevel::REGION));
+    }
 
-        $features = [];
-        foreach ($rows as $feature) {
-            $features[] = $this->featurePayload($feature, $feature->only(['layer_id', 'name', 'category', 'region_id']));
-        }
+    public function provinceBoundaries(): JsonResponse
+    {
+        return $this->geometryResponse($this->boundaries->published(BoundaryLevel::PROVINCE));
+    }
 
-        return $this->geometryResponse($features);
+    public function municipalityBoundaries(): JsonResponse
+    {
+        return $this->geometryResponse($this->boundaries->published(BoundaryLevel::MUNICIPALITY));
     }
 
     /** @return list<array<string, mixed>> */

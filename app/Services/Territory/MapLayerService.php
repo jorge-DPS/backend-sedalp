@@ -23,6 +23,7 @@ class MapLayerService
     /** @param array<string, mixed> $attributes */
     public function save(UploadedFile $file, array $attributes, int $userId, ?MapLayer $existing = null): MapLayer
     {
+        abort_if($existing?->boundary_level !== null, 422, 'Use la vista previa territorial para actualizar esta capa.');
         $collection = $this->files->read($file, (bool) ($attributes['repair_geometries'] ?? false));
         $path = $file->storeAs('maps/originals', (string) Str::uuid().'.'.strtolower($file->getClientOriginalExtension()), 'local');
         abort_unless(is_string($path), 503, 'No se pudo guardar el archivo original.');

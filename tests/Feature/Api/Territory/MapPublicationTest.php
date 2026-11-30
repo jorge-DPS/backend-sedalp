@@ -152,7 +152,9 @@ it('consulta juntas las geometrías de límites publicados en orden de capa y po
         $response = $this->getJson('/api/public/region-boundaries')
             ->assertOk()
             ->assertJsonCount(3, 'features')
-            ->assertJsonCount(4, 'features.0.properties')
+            ->assertJsonCount(6, 'features.0.properties')
+            ->assertJsonPath('features.0.properties.name', $first->mapLayer->region->name)
+            ->assertJsonPath('features.0.properties.color', $first->mapLayer->region->color)
             ->assertJsonPath('features.0.geometry.type', 'Point')
             ->assertHeader('Content-Type', 'application/geo+json');
         $geometryQueries = collect(DB::getQueryLog())->filter(fn (array $query): bool => str_contains($query['query'], '"map_features"'));

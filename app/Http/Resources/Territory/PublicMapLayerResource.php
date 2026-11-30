@@ -15,6 +15,7 @@ class PublicMapLayerResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'kind' => $this->kind,
+            'boundary_level' => $this->when($this->boundary_level !== null, fn () => $this->boundary_level->value),
             'category' => $this->category,
             'region' => $this->whenLoaded('region', fn (): array => ['id' => $this->region->id, 'name' => $this->region->name]),
             'published_at' => $this->published_at?->toIso8601String(),

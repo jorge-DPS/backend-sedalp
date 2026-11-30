@@ -20,6 +20,7 @@ class StoreProvinceRequest extends FormRequest
             'name' => ['required', 'string', 'max:150', Rule::unique(Province::class, 'name')],
             'code' => ['sometimes', 'nullable', 'string', 'max:50', Rule::unique(Province::class, 'code')],
             'active' => ['sometimes', 'boolean'],
+            'color' => ['sometimes', 'required', 'string', 'regex:/^#[0-9a-fA-F]{6}\z/'],
         ];
     }
 

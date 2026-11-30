@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Admin\Territory\ProvinceController;
 use App\Http\Controllers\Api\Admin\Territory\RegionBoundaryController;
 use App\Http\Controllers\Api\Admin\Territory\RegionBoundaryIndexController;
 use App\Http\Controllers\Api\Admin\Territory\RegionController;
+use App\Http\Controllers\Api\Admin\Territory\TerritorialBoundaryImportController;
 use Illuminate\Support\Facades\Route;
 
 Route::apiResource('regions', RegionController::class)
@@ -49,3 +50,10 @@ Route::controller(MapLayerController::class)->prefix('map-layers')->name('map-la
 Route::get('region-boundaries', RegionBoundaryIndexController::class)
     ->middleware('can:regions.view')
     ->name('region-boundaries.index');
+
+Route::controller(TerritorialBoundaryImportController::class)->prefix('territorial-boundaries')->name('territorial-boundaries.')->group(function (): void {
+    Route::post('preview', 'preview')->middleware('throttle:20,1')->name('preview');
+    Route::post('import', 'store')->middleware('throttle:10,1')->name('import');
+    Route::get('{level}/{territory}', 'show')->whereIn('level', ['region', 'province', 'municipality'])
+        ->whereNumber('territory')->middleware('can:maps.view')->name('show');
+});

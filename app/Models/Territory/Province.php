@@ -2,8 +2,10 @@
 
 namespace App\Models\Territory;
 
+use App\Enums\Territory\BoundaryLevel;
 use App\Models\Investment\Project;
 use Database\Factories\Territory\ProvinceFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -19,6 +21,7 @@ class Province extends Model
         'name',
         'code',
         'active',
+        'color',
     ];
 
     protected $attributes = [
@@ -31,6 +34,15 @@ class Province extends Model
         return [
             'active' => 'boolean',
         ];
+    }
+
+    /** @return Attribute<string, string|null> */
+    protected function color(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $color): string => $color ?? BoundaryLevel::PROVINCE->defaultColor((int) $this->getKey()),
+            set: fn (?string $color): ?string => $color === null ? null : strtoupper($color),
+        );
     }
 
     /** @return HasMany<Municipality, $this> */

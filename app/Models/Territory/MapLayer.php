@@ -2,6 +2,7 @@
 
 namespace App\Models\Territory;
 
+use App\Enums\Territory\BoundaryLevel;
 use Database\Factories\Territory\MapLayerFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,13 +16,13 @@ class MapLayer extends Model
     /** @use HasFactory<MapLayerFactory> */
     use HasFactory;
 
-    protected $fillable = ['name', 'description', 'region_id', 'kind', 'category'];
+    protected $fillable = ['name', 'description', 'region_id', 'kind', 'category', 'boundary_level'];
 
     protected $attributes = ['kind' => 'overlay', 'category' => 'other'];
 
     protected function casts(): array
     {
-        return ['published_at' => 'immutable_datetime', 'published_version_id' => 'integer'];
+        return ['published_at' => 'immutable_datetime', 'published_version_id' => 'integer', 'boundary_level' => BoundaryLevel::class];
     }
 
     public function publishedVersion(): BelongsTo

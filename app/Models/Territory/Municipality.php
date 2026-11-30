@@ -2,12 +2,14 @@
 
 namespace App\Models\Territory;
 
+use App\Enums\Territory\BoundaryLevel;
 use App\Models\Investment\Project;
 use App\Models\Municipal\MunicipalAuthority;
 use App\Models\Municipal\MunicipalPoa;
 use App\Models\Municipal\MunicipalTerm;
 use Database\Factories\Territory\MunicipalityFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,6 +28,7 @@ class Municipality extends Model
         'name',
         'official_code',
         'active',
+        'color',
     ];
 
     protected $attributes = [
@@ -38,6 +41,15 @@ class Municipality extends Model
         return [
             'active' => 'boolean',
         ];
+    }
+
+    /** @return Attribute<string, string|null> */
+    protected function color(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $color): string => $color ?? BoundaryLevel::MUNICIPALITY->defaultColor((int) $this->getKey()),
+            set: fn (?string $color): ?string => $color === null ? null : strtoupper($color),
+        );
     }
 
     /** @return BelongsTo<Region, $this> */

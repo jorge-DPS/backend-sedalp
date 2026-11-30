@@ -14,7 +14,7 @@ class MapFeature extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['position', 'properties'];
+    protected $fillable = ['position', 'properties', 'region_id', 'province_id', 'municipality_id'];
 
     protected $hidden = ['geom'];
 

@@ -20,6 +20,7 @@ class StoreRegionRequest extends FormRequest
             'name' => ['required', 'string', 'max:150', Rule::unique(Region::class, 'name')],
             'code' => ['sometimes', 'nullable', 'string', 'max:50', Rule::unique(Region::class, 'code')],
             'active' => ['sometimes', 'boolean'],
+            'color' => ['sometimes', 'required', 'string', 'regex:/^#[0-9a-fA-F]{6}\z/'],
         ];
     }
 

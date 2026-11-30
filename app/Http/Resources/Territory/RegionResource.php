@@ -15,6 +15,7 @@ class RegionResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'color' => $this->color,
             'code' => $this->code,
             'active' => $this->active,
             'municipalities_count' => $this->whenCounted('municipalities'),

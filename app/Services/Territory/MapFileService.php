@@ -22,8 +22,26 @@ class MapFileService
     /** @return array{type: string, features: array<int, array<string, mixed>>, summary: array<string, mixed>} */
     public function read(UploadedFile $file, bool $repairGeometries = false): array
     {
+        [$json] = $this->load($file);
+
+        return $this->geoJson->validate($json, $repairGeometries);
+    }
+
+    /** @return array<string, mixed> */
+    public function readTerritorial(UploadedFile $file): array
+    {
+        [$json, $sourceSrid, $sourceCrs] = $this->load($file, territorial: true);
+        $collection = $this->geoJson->validateTerritorial($json);
+        $collection['summary'] += ['source_srid' => $sourceSrid, 'source_crs' => $sourceCrs];
+
+        return $collection;
+    }
+
+    /** @return array{string, ?int, string} */
+    private function load(UploadedFile $file, bool $territorial = false): array
+    {
         if (strtolower($file->getClientOriginalExtension()) !== 'zip') {
-            return $this->geoJson->validate($file->getContent(), $repairGeometries);
+            return [$file->getContent(), 4326, 'EPSG:4326'];
         }
 
         $directory = Storage::disk('local')->path('maps/temporary/'.Str::uuid());
@@ -35,15 +53,23 @@ class MapFileService
             if ($binary === null) {
                 throw new ServiceUnavailableHttpException(null, 'El conversor cartográfico no está configurado en el servidor.');
             }
+            [$sourceSrid, $sourceCrs] = $territorial ? $this->sourceProjection($binary, $directory) : [null, ''];
             $output = '';
-            $process = new Process([
+            $command = [
                 $binary, '-if', 'ESRI Shapefile', '-f', 'GeoJSON',
                 '-t_srs', 'EPSG:4326', '-dim', 'XY', '-lco', 'RFC7946=YES',
-                '/vsistdout/', $directory.'/source.shp',
-            ], null, $this->processEnvironment());
+            ];
+            if ($territorial) {
+                $command = [...$command, '-lco', 'COORDINATE_PRECISION=15'];
+            }
+            $process = new Process([...$command, '/vsistdout/', $directory.'/source.shp'], null, $this->processEnvironment());
             $process->setTimeout(config('maps.conversion_timeout'));
             try {
                 $process->mustRun(function (string $type, string $buffer) use (&$output, $process): void {
+                    if ($type === Process::ERR && strlen($process->getErrorOutput()) > 65536) {
+                        $process->stop(0);
+                        $this->invalid('La capa produjo demasiados errores durante la conversión.');
+                    }
                     if ($type === Process::OUT) {
                         $output .= $buffer;
                         $process->clearOutput();
@@ -69,10 +95,42 @@ class MapFileService
                 throw ValidationException::withMessages(['file' => 'No se pudo convertir el Shapefile. Revise sus archivos y su proyección .prj.']);
             }
 
-            return $this->geoJson->validate($output, $repairGeometries);
+            return [$output, $sourceSrid, $sourceCrs];
         } finally {
             File::deleteDirectory($directory);
         }
+    }
+
+    /** @return array{?int, string} */
+    private function sourceProjection(string $ogr2ogr, string $directory): array
+    {
+        $projection = file_get_contents($directory.'/source.prj', length: 65537);
+        if (! is_string($projection) || trim($projection) === '' || strlen($projection) > 65536 || ! mb_check_encoding($projection, 'UTF-8')) {
+            $this->invalid('El archivo .prj no contiene una proyección legible.');
+        }
+
+        $name = DIRECTORY_SEPARATOR === '\\' ? 'ogrinfo.exe' : 'ogrinfo';
+        $binary = (new ExecutableFinder)->find($name, null, [dirname($ogr2ogr)]);
+        if ($binary === null) {
+            return [null, $projection];
+        }
+
+        $process = new Process([$binary, '-if', 'ESRI Shapefile', '-ro', '-al', '-so', $directory.'/source.shp'], null, $this->processEnvironment());
+        $process->setTimeout(min(10, (int) config('maps.conversion_timeout')));
+        try {
+            $process->mustRun(function () use ($process): void {
+                if (strlen($process->getOutput()) + strlen($process->getErrorOutput()) > 262144) {
+                    $process->stop(0);
+                    $this->invalid('La descripción cartográfica supera el tamaño permitido.');
+                }
+            });
+        } catch (ProcessFailedException|ProcessTimedOutException) {
+            return [null, $projection];
+        }
+        preg_match_all('/^\s*(?:ID|AUTHORITY)\["EPSG",\s*"?(\d+)"?\]\][ \t]*\r?$/m', $process->getOutput(), $epsg);
+        $code = $epsg[1] === [] ? null : (int) end($epsg[1]);
+
+        return [$code, $code === null ? $projection : 'EPSG:'.$code];
     }
 
     /** @return array<string, string> */
@@ -101,7 +159,7 @@ class MapFileService
     private function extract(UploadedFile $file, string $directory): void
     {
         $zip = new ZipArchive;
-        if ($zip->open($file->getRealPath()) !== true) {
+        if ($zip->open($file->getRealPath(), ZipArchive::RDONLY) !== true) {
             throw ValidationException::withMessages(['file' => 'El ZIP no se puede abrir.']);
         }
         try {
@@ -140,14 +198,15 @@ class MapFileService
                     $this->invalid('Incluya una sola capa con el mismo nombre base para todos sus archivos.');
                 }
                 $stem = $currentStem;
-                $entries[$extension] = $entry['name'];
+                $entries[$extension] = [$entry['name'], $entry['size']];
             }
             foreach (['shp', 'shx', 'dbf', 'prj'] as $required) {
                 if (! isset($entries[$required])) {
                     $this->invalid('Falta el archivo .'.$required.' dentro del ZIP.');
                 }
             }
-            foreach ($entries as $extension => $name) {
+            $remaining = (int) config('maps.max_expanded_bytes');
+            foreach ($entries as $extension => [$name, $expectedBytes]) {
                 $input = $zip->getStream($name);
                 $output = fopen($directory.'/source.'.$extension, 'wb');
                 if ($input === false || $output === false) {
@@ -160,10 +219,11 @@ class MapFileService
                     $this->invalid('No se pudo leer el contenido del ZIP.');
                 }
                 try {
-                    $written = stream_copy_to_stream($input, $output, config('maps.max_expanded_bytes') + 1);
-                    if ($written === false || $written > config('maps.max_expanded_bytes') || ! feof($input)) {
+                    $written = stream_copy_to_stream($input, $output, $remaining + 1);
+                    if ($written !== $expectedBytes || $written > $remaining || ! feof($input)) {
                         $this->invalid('El contenido del ZIP supera los límites permitidos.');
                     }
+                    $remaining -= $written;
                 } finally {
                     fclose($input);
                     fclose($output);

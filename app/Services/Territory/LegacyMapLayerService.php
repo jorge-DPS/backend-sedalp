@@ -12,13 +12,16 @@ use Throwable;
 
 class LegacyMapLayerService
 {
+    public function __construct(private readonly TerritorialBoundaryFeatures $territorialFeatures) {}
+
     public function import(int $regionId, int $userId): bool
     {
         $path = null;
         try {
             return DB::transaction(function () use ($regionId, $userId, &$path): bool {
                 $region = Region::query()->lockForUpdate()->find($regionId);
-                if ($region === null || MapLayer::query()->where('kind', 'boundary')->where('region_id', $regionId)->exists()) {
+                if ($region === null || $this->territorialFeatures->hasManagedRegion($regionId)
+                    || MapLayer::query()->where('kind', 'boundary')->where('region_id', $regionId)->exists()) {
                     return false;
                 }
                 $boundary = RegionBoundary::query()->where('region_id', $regionId)->lockForUpdate()

@@ -20,6 +20,7 @@ class UpdateProvinceRequest extends FormRequest
             'name' => ['sometimes', 'required', 'string', 'max:150', Rule::unique(Province::class, 'name')->ignore($this->route('province'))],
             'code' => ['sometimes', 'nullable', 'string', 'max:50', Rule::unique(Province::class, 'code')->ignore($this->route('province'))],
             'active' => ['sometimes', 'boolean'],
+            'color' => ['sometimes', 'required', 'string', 'regex:/^#[0-9a-fA-F]{6}\z/'],
         ];
     }
 

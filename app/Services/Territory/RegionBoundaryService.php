@@ -10,21 +10,27 @@ use Illuminate\Validation\ValidationException;
 
 class RegionBoundaryService
 {
+    public function __construct(private readonly TerritorialBoundaryFeatures $territorialFeatures) {}
+
     /** @return Collection<int, RegionBoundary> */
     public function all(): Collection
     {
-        return RegionBoundary::query()
+        $managed = $this->territorialFeatures->currentRegionalBoundaries()->keyBy('region_id');
+
+        $legacy = RegionBoundary::query()
             ->select(['id', 'region_id', 'updated_at'])
             ->selectRaw('ST_AsGeoJSON(ST_ForcePolygonCCW(geom), 9, 0) AS geometry')
             ->whereHas('region')
-            ->with('region:id,name,code')
+            ->with('region:id,name,code,color')
             ->orderBy('region_id')
             ->get();
+
+        return $legacy->keyBy('region_id')->replace($managed)->sortKeys()->values();
     }
 
     public function find(Region $region): RegionBoundary
     {
-        return $region->boundary()
+        return $this->territorialFeatures->currentRegionalBoundaries($region->id)->first() ?? $region->boundary()
             ->select(['id', 'region_id', 'updated_at'])
             ->selectRaw('ST_AsGeoJSON(ST_ForcePolygonCCW(geom), 9, 0) AS geometry')
             ->firstOrFail()
@@ -42,6 +48,9 @@ class RegionBoundaryService
 
         return DB::transaction(function () use ($region, $features, $sourceFilename, $sourceSrid, $replace): RegionBoundary {
             $region = Region::query()->lockForUpdate()->findOrFail($region->id);
+            if ($this->territorialFeatures->hasManagedRegion($region->id)) {
+                throw ValidationException::withMessages(['file' => 'Use la importación territorial versionada para actualizar este límite.']);
+            }
             $boundary = $region->boundary()->first();
 
             if ($boundary !== null && ! $replace) {

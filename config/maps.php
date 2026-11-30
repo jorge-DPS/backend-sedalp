@@ -9,5 +9,8 @@ return [
     'max_geojson_bytes' => 20971520,
     'max_features' => 5000,
     'max_positions' => 200000,
+    'max_territorial_features' => 500,
+    'max_territorial_positions' => 300000,
+    'max_territory_positions' => 40000,
     'conversion_timeout' => 60,
 ];

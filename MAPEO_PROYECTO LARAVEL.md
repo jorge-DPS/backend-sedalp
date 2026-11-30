@@ -859,3 +859,151 @@ Exposición de secretos, escalamiento mediante superadmin, acceso de personal in
 Laravel Boost no estuvo disponible como MCP; se usaron Artisan, configuración, código y base local en lectura. No hubo carga, simulación concurrente ni inspección de infraestructura productiva externa.
 
 </details>
+
+
+## 19. Importación versionada de delimitaciones
+
+Las delimitaciones regionales, provinciales y municipales usan las capas, versiones y entidades cartográficas existentes. Hay una capa administrada por nivel. Cada versión relaciona una geometría con el catálogo mediante una clave foránea de su nivel. Los atributos de origen se guardan con la entidad. El archivo original se guarda de forma privada con usuario, fecha y SHA-256.
+
+La migración agrega el nivel a las capas, tres referencias opcionales a las entidades y un color HEX opcional por registro territorial. Las referencias se validan según el nivel y son únicas por territorio y versión. Se reutiliza el flujo de publicación para los tres niveles. Una relación polimórfica no verificaría la existencia del ID en el catálogo correcto. Las tablas separadas por nivel repetirían el almacenamiento y el versionamiento.
+
+La modalidad **complete** exige cubrir todos los registros del nivel que no estén archivados. La modalidad **individual** exige una sola entidad correspondiente al ID elegido. Al confirmar una actualización individual, el backend copia las demás delimitaciones de la última versión. La publicación anterior sigue visible hasta publicar la nueva versión.
+
+### Administración
+
+| Método | Ruta | Uso |
+|---|---|---|
+| POST | /api/admin/territorial-boundaries/preview | Validar el archivo y revisar sus correspondencias |
+| POST | /api/admin/territorial-boundaries/import | Confirmar el archivo y crear un borrador |
+| GET | /api/admin/territorial-boundaries/{level}/{territory} | Consultar la última delimitación por ID |
+| GET | /api/admin/map-layers/{id}/versions | Consultar el historial de versiones |
+| GET | /api/admin/map-layers/{id}/geojson | Consultar la versión actual con los atributos de origen |
+| PUT | /api/admin/map-layers/{id}/publication | Publicar la versión revisada |
+| DELETE | /api/admin/map-layers/{id}/publication | Retirar la publicación |
+
+La vista previa usa **multipart/form-data**.
+
+| Campo | Regla |
+|---|---|
+| file | ZIP real con una capa ESRI Shapefile o GeoJSON en EPSG:4326 |
+| level | region, province o municipality |
+| mode | complete o individual |
+| territory_id | Obligatorio para individual. ID del catálogo del nivel seleccionado |
+| name_attribute | Opcional. Nombre exacto de la columna identificadora |
+| code_attribute | Opcional. Nombre exacto de la columna de código |
+| matches[posición] | Opcional. ID de catálogo para resolver una fila, con posiciones desde 1 |
+
+Ejemplo de vista previa en PowerShell.
+
+~~~powershell
+curl.exe -X POST "$ApiBase/api/admin/territorial-boundaries/preview" -H "Authorization: Bearer $BearerToken" -H "Accept: application/json" -F "file=@ayo-ayo.zip" -F "level=municipality" -F "mode=individual" -F "territory_id=34" -F "name_attribute=MUN_TIOC" -F "code_attribute=C_UT"
+~~~
+
+Para resolver una asociación pendiente, repita la vista previa con el mismo archivo y añada, por ejemplo, **matches[1]=34**. Los códigos se comparan como texto. Una coincidencia inequívoca solo puede confirmarse con el mismo ID. Las discrepancias de provincia o región se presentan para revisión con sus referencias de origen y del catálogo.
+
+Extracto de una vista previa válida con identificadores ilustrativos.
+
+~~~json
+{
+  "data": {
+    "level": "municipality",
+    "mode": "individual",
+    "territory_id": 34,
+    "source_filename": "ayo-ayo.zip",
+    "attributes": {"C_UT": ["string"], "MUN_TIOC": ["string"]},
+    "name_attribute": "MUN_TIOC",
+    "code_attribute": "C_UT",
+    "expected_version_id": 18,
+    "summary": {"source_srid": 32719, "srid": 4326, "feature_count": 1, "unique_territory_count": 1},
+    "territories": [
+      {"position": 1, "status": "automatic", "source_name": "Ayo Ayo", "source_code": "021303", "territory_id": 34, "name": "Ayo Ayo", "code": null, "color": "#43976A", "warnings": []}
+    ],
+    "can_confirm": true,
+    "token": "<token-devuelto-por-el-servidor>"
+  }
+}
+~~~
+
+Cada entidad válida incluye su geometría GeoJSON. **issues** separa atributos, filas sin coincidencia o ambiguas, códigos, conflictos, duplicados, ausencias, geometrías inválidas y discrepancias territoriales. Con errores bloqueantes, **can_confirm** es falso y **token** es nulo.
+
+Envíe para confirmar el mismo archivo y el token de la última vista previa. El token vence en 20 minutos, pertenece al mismo usuario y vincula el SHA-256, las asociaciones revisadas y la versión de base. El servidor vuelve a convertir y validar el archivo en la confirmación. La vista previa no conserva archivos ni crea registros territoriales.
+
+~~~powershell
+curl.exe -X POST "$ApiBase/api/admin/territorial-boundaries/import" -H "Authorization: Bearer $BearerToken" -H "Accept: application/json" -F "file=@ayo-ayo.zip" -F "token=$PreviewToken"
+~~~
+
+El HTTP 201 devuelve la capa con **id**, **boundary_level**, **current_version**, **published_version** y **publication_status**. Para publicar use el ID del borrador revisado y el ID publicado o nulo.
+
+~~~json
+{"category":"boundaries","expected_version_id":19,"expected_published_version_id":18}
+~~~
+
+Para retirar, use DELETE con las dos versiones esperadas. Publicar una capa regional retira en la misma transacción las capas regionales anteriores que solapan los territorios cubiertos. Se conservan sus versiones históricas. Retirar la publicación gestionada no vuelve a publicar las capas anteriores. Las regiones sin cobertura gestionada conservan sus rutas heredadas. El detalle administrativo regional prioriza la última geometría gestionada. Las capas temáticas siguen usando sus contratos anteriores. Para versionar una capa territorial gestionada, use el flujo de vista previa y confirmación.
+
+La vista previa y confirmación requieren **maps.create** al crear la capa o **maps.update** al versionarla. Se requiere también **regions.update**, **provinces.update** o **municipalities.update** según el nivel. La consulta administrativa por territorio requiere **maps.view** y el permiso de consulta del catálogo. La publicación requiere **maps.publish** y **maps.view**. HTTP 422 indica errores de archivo, validación o token inválido. HTTP 409 indica que cambió la capa o el catálogo revisado. Una cuenta sin permiso recibe HTTP 403.
+
+### Color y consulta pública
+
+El color inicial se calcula a partir del nivel y el ID del catálogo. Se puede editar con el permiso de actualización correspondiente en el PATCH de **/api/admin/regions/{id}**, **/api/admin/provinces/{id}** o **/api/admin/municipalities/{id}**.
+
+~~~json
+{"color":"#43976A"}
+~~~
+
+El catálogo y las delimitaciones públicas muestran el mismo color. La importación de otra geometría conserva ese valor.
+
+- **GET /api/public/region-boundaries**
+- **GET /api/public/province-boundaries**
+- **GET /api/public/municipality-boundaries**
+
+Las rutas devuelven **FeatureCollection** de versiones publicadas. La clave estable del frontend es **properties.region_id**, **properties.province_id** o **properties.municipality_id**. El **id** de la entidad GeoJSON identifica una fila de versión. Las propiedades incluyen nombre, código y color del catálogo. Los municipios también incluyen los IDs y nombres de provincia y región. Los atributos originales y rutas de archivo quedan en administración.
+
+~~~json
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 456,
+      "properties": {
+        "municipality_id": 34,
+        "name": "Ayo Ayo",
+        "official_code": null,
+        "province_id": 7,
+        "province_name": "AROMA",
+        "region_id": 3,
+        "region_name": "REGIÓN ALTIPLANO SUR",
+        "color": "#43976A",
+        "layer_id": 8,
+        "category": "boundaries"
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": []}
+    }
+  ]
+}
+~~~
+
+La geometría está abreviada para el ejemplo. En **admin-sedalp**, seleccione nivel y modalidad, conserve el archivo hasta confirmar, muestre **issues** y permita seleccionar columnas de **attributes**. Habilite «Confirmar» solo con **can_confirm**. Tras HTTP 201, muestre la versión pendiente y reutilice la acción de publicación. En el portal público, use los IDs del catálogo para vincular los polígonos con los filtros de inversiones.
+
+### Verificación cartográfica
+
+El ZIP debe contener **.shp**, **.shx**, **.dbf** y **.prj** con el mismo nombre base. Se admite **.cpg** y se ignoran los auxiliares cartográficos permitidos. GDAL transforma las coordenadas a EPSG:4326. La validación conserva la geometría sin simplificarla ni repararla automáticamente. Si un territorio tiene más de una fila, la vista previa detecta el duplicado y requiere un archivo corregido. Los límites de delimitaciones son 500 entidades, 40.000 posiciones por entidad y 300.000 por conjunto. Se conserva el límite de 200.000 de la carga temática. [Opciones GeoJSON de GDAL](https://gdal.org/en/stable/drivers/vector/geojson.html)
+
+| Archivo de La Paz | Entidades | Posiciones | Campo principal |
+|---|---:|---:|---|
+| ADM_006_Limites_Regionales.zip | 7 | 111.831 | reg |
+| ADM_003_Provincias_Departamento_de_La_Paz.zip | 20 | 133.092 | PROVINCIA |
+| ADM_007_Municipios_La_Paz_ZIP_corregido.zip | 87 | 215.828 | MUN_TIOC y C_UT |
+
+Los tres archivos se probaron contra el catálogo sembrado en PostgreSQL/PostGIS aislado. Se confirmó EPSG:32719 de origen y la publicación de 7, 20 y 87 entidades. Los tres archivos declaran UTF-8 en .cpg. GDAL leyó reg, PROVINCIA, MUN_TIOC y C_UT como texto. El archivo municipal original contiene RAR5 y se rechaza en la API. La prueba usó un ZIP temporal producido con las piezas originales. Ayo Ayo conserva **021303** en sus atributos de origen. La geometría no modifica los códigos del catálogo.
+
+Se normalizaron los prefijos regionales y las diferencias de acentos, como Puerto Pérez frente a Puerto Peréz y Waldo Ballivian frente a Waldo Ballivián. Se verificaron equivalencias explícitas para Villa Ancoraimes, Sicasica, Puerto Mayor de Carabuco, Puerto Mayor de Guaqui, Jesús de Machaka, La (Marka) San Andrés de Machaca, General Jose Manuel y Sur Yungas.
+
+| Municipio | Nivel | Catálogo SIMRED | Atributo del archivo | Solapamiento con el territorio del archivo | Solapamiento con el territorio del catálogo |
+|---|---|---|---|---:|---:|
+| Cajuata | Región | Región Valles Interandinos Sur | Yungas | 100 % | 0 % |
+| Copacabana | Provincia | Los Andes | Manco Kapac | 100 % | 0 % |
+
+Los porcentajes comparan superficies de las tres capas de esta entrega en PostGIS y están redondeados a cuatro decimales. Son observaciones sobre esos archivos. El importador conserva las asignaciones institucionales vigentes.
+
+La prueba opcional **TerritorialBoundaryArchiveTest** usa **SIMRED_BOUNDARY_ARCHIVE_DIR**. Con **SIMRED_BOUNDARY_MUNICIPAL_ORIGINAL** también verifica el rechazo del archivo mal etiquetado. **SIMRED_BOUNDARY_SPATIAL_REPORT=1** emite el solapamiento de las discrepancias detectadas.

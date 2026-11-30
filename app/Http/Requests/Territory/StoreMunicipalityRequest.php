@@ -25,6 +25,7 @@ class StoreMunicipalityRequest extends FormRequest
             'name' => ['required', 'string', 'max:150'],
             'official_code' => ['sometimes', 'nullable', 'string', 'max:20', Rule::unique(Municipality::class, 'official_code')],
             'active' => ['sometimes', 'boolean'],
+            'color' => ['sometimes', 'required', 'string', 'regex:/^#[0-9a-fA-F]{6}\z/'],
         ];
     }
 

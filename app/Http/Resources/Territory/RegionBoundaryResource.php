@@ -23,6 +23,7 @@ class RegionBoundaryResource extends JsonResource
                 'region_id' => $this->region_id,
                 'name' => $this->region->name,
                 'code' => $this->region->code,
+                'color' => $this->region->color,
                 'updated_at' => $this->updated_at,
             ],
         ];

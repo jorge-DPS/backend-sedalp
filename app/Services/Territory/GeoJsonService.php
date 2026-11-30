@@ -12,6 +12,73 @@ class GeoJsonService
     /** @return array{type: string, features: array<int, array<string, mixed>>, summary: array<string, mixed>} */
     public function validate(string $json, bool $repairGeometries = false): array
     {
+        return $this->normalize($this->features($json, (int) config('maps.max_features')), $repairGeometries, (int) config('maps.max_positions'));
+    }
+
+    /** @return array<string, mixed> */
+    public function validateTerritorial(string $json): array
+    {
+        $limit = (int) config('maps.max_territory_positions');
+        $totalLimit = (int) config('maps.max_territorial_positions');
+        $features = $this->features($json, (int) config('maps.max_territorial_features'));
+        $valid = [];
+        $issues = [];
+        $positions = 0;
+
+        foreach ($features as $index => $feature) {
+            $feature = is_array($feature) ? $feature : [];
+            $properties = $feature['properties'] ?? [];
+            $geometry = $feature['geometry'] ?? null;
+            $features[$index] = ['type' => 'Feature', 'properties' => is_array($properties) ? (object) $properties : new \stdClass, 'geometry' => null];
+            $count = 0;
+            try {
+                if (($feature['type'] ?? null) !== 'Feature' || ! is_array($geometry) || ! in_array($geometry['type'] ?? null, ['Polygon', 'MultiPolygon'], true)) {
+                    $this->invalid('La delimitación debe ser Polygon o MultiPolygon.');
+                }
+                if (isset($geometry['crs']) || ! is_array($properties) || ($properties !== [] && array_is_list($properties))) {
+                    $this->invalid('La geometría o los atributos del elemento no tienen un formato permitido.');
+                }
+                $this->positions($geometry['coordinates'] ?? null, $count, $limit);
+                $valid[$index] = $feature;
+            } catch (ValidationException $error) {
+                $issues[$index] = $error->errors()['file'][0];
+            }
+            $positions += $count;
+            if ($positions > $totalLimit) {
+                $this->invalid('El archivo excede el límite total de posiciones para delimitaciones.');
+            }
+        }
+
+        while ($valid !== []) {
+            $batch = array_slice($valid, 0, 4, preserve_keys: true);
+            $valid = array_diff_key($valid, $batch);
+            try {
+                $normalized = $this->normalize(array_values($batch), false, $limit * count($batch))['features'];
+                $features = array_replace($features, array_combine(array_keys($batch), $normalized));
+            } catch (ValidationException) {
+                foreach ($batch as $index => $feature) {
+                    try {
+                        $features[$index] = $this->normalize([$feature], false, $limit)['features'][0];
+                    } catch (ValidationException $error) {
+                        $issues[$index] = $error->errors()['file'][0];
+                    }
+                }
+            }
+        }
+        ksort($issues);
+
+        return [
+            'features' => $features,
+            'summary' => ['feature_count' => count($features), 'position_count' => $positions, 'srid' => 4326],
+            'invalid_geometries' => array_map(fn (int $index, string $message): array => [
+                'position' => $index + 1, 'message' => $message,
+            ], array_keys($issues), array_values($issues)),
+        ];
+    }
+
+    /** @return list<mixed> */
+    private function features(string $json, int $maxFeatures): array
+    {
         if (strlen($json) > config('maps.max_geojson_bytes')) {
             $this->invalid('La capa convertida supera el tamaño permitido.');
         }
@@ -34,12 +101,19 @@ class GeoJsonService
             'FeatureCollection' => $document['features'] ?? [],
             default => [],
         };
-        if (! is_array($features) || ! array_is_list($features) || count($features) < 1 || count($features) > config('maps.max_features')) {
-            $this->invalid('La capa debe contener entre 1 y '.config('maps.max_features').' elementos.');
+        if (! is_array($features) || ! array_is_list($features) || count($features) < 1 || count($features) > $maxFeatures) {
+            $this->invalid('La capa debe contener entre 1 y '.$maxFeatures.' elementos.');
         }
 
+        return $features;
+    }
+
+    /** @param list<mixed> $features
+     * @return array{type: string, features: array<int, array<string, mixed>>, summary: array<string, mixed>}
+     */
+    private function normalize(array $features, bool $repairGeometries, int $limit): array
+    {
         $positions = 0;
-        $types = [];
         $normalized = [];
         foreach ($features as $index => $feature) {
             $geometry = is_array($feature) ? ($feature['geometry'] ?? null) : null;
@@ -49,7 +123,7 @@ class GeoJsonService
             if (isset($geometry['crs'])) {
                 $this->invalid('Declare todas las coordenadas en WGS84 sin sistemas particulares por elemento.');
             }
-            $this->positions($geometry['coordinates'] ?? null, $positions);
+            $this->positions($geometry['coordinates'] ?? null, $positions, $limit);
             $properties = $feature['properties'] ?? [];
             if (! is_array($properties) || ($properties !== [] && array_is_list($properties))) {
                 $this->invalid('Los atributos de cada elemento deben ser un objeto JSON.');
@@ -79,7 +153,7 @@ class GeoJsonService
             }
             $normalized[$index]['geometry'] = json_decode($row->geometry, true, 128, JSON_THROW_ON_ERROR);
             $type = $normalized[$index]['geometry']['type'];
-            $this->positions($normalized[$index]['geometry']['coordinates'], $positions);
+            $this->positions($normalized[$index]['geometry']['coordinates'], $positions, $limit);
             $types[$type] = ($types[$type] ?? 0) + 1;
             $repairedCount += (int) $row->repaired;
         }
@@ -91,7 +165,7 @@ class GeoJsonService
         ];
     }
 
-    private function positions(mixed $coordinates, int &$count, int $depth = 0): void
+    private function positions(mixed $coordinates, int &$count, int $limit, int $depth = 0): void
     {
         if (! is_array($coordinates) || ! array_is_list($coordinates) || $coordinates === [] || $depth > 4) {
             $this->invalid('Se encontraron coordenadas vacías o mal formadas.');
@@ -108,14 +182,14 @@ class GeoJsonService
             if (abs($coordinates[0]) > 180 || abs($coordinates[1]) > 90) {
                 $this->invalid('Las coordenadas están fuera de WGS84. Revise la proyección del archivo.');
             }
-            if (++$count > config('maps.max_positions')) {
+            if (++$count > $limit) {
                 $this->invalid('La capa supera el límite de coordenadas permitido.');
             }
 
             return;
         }
         foreach ($coordinates as $child) {
-            $this->positions($child, $count, $depth + 1);
+            $this->positions($child, $count, $limit, $depth + 1);
         }
     }
 

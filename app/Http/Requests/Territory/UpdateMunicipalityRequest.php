@@ -25,6 +25,7 @@ class UpdateMunicipalityRequest extends FormRequest
             'name' => ['sometimes', 'required', 'string', 'max:150'],
             'official_code' => ['sometimes', 'nullable', 'string', 'max:20', Rule::unique(Municipality::class, 'official_code')->ignore($this->route('municipality'))],
             'active' => ['sometimes', 'boolean'],
+            'color' => ['sometimes', 'required', 'string', 'regex:/^#[0-9a-fA-F]{6}\z/'],
             'valid_from' => ['sometimes', 'required', 'date_format:Y-m-d', 'before_or_equal:today'],
             'agreement_reference' => ['sometimes', 'required', 'string', 'max:255'],
             'agreement_date' => ['sometimes', 'nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
