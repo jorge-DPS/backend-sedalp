@@ -36,6 +36,15 @@ class TerritorialBoundaryFeatures
             ->map(fn (object $row): array => $this->feature($row, $level))->all();
     }
 
+    /** @return list<array<string, mixed>> */
+    public function versionFeatures(BoundaryLevel $level, int $versionId): array
+    {
+        return $this->managedRows($level, versionId: $versionId)
+            ->addSelect('features.properties as source_properties')
+            ->orderBy('features.position')->get()
+            ->map(fn (object $row): array => $this->feature($row, $level))->all();
+    }
+
     /** @return array<string, mixed> */
     public function currentFeature(BoundaryLevel $level, int $territoryId): array
     {
@@ -69,7 +78,7 @@ class TerritorialBoundaryFeatures
         return $this->managedRows(BoundaryLevel::REGION)->where('catalog.id', $regionId)->exists();
     }
 
-    private function managedRows(BoundaryLevel $level, bool $published = false): Builder
+    private function managedRows(BoundaryLevel $level, bool $published = false, ?int $versionId = null): Builder
     {
         $catalog = (new ($level->model()))->getTable();
         $query = DB::table('map_features as features')
@@ -77,9 +86,11 @@ class TerritorialBoundaryFeatures
             ->join('map_layers as layers', 'layers.id', '=', 'versions.map_layer_id')
             ->join($catalog.' as catalog', 'catalog.id', '=', 'features.'.$level->foreignKey())
             ->where('layers.boundary_level', $level->value)
-            ->whereNull('catalog.deleted_at');
+            ->when($versionId === null, fn (Builder $rows): Builder => $rows->whereNull('catalog.deleted_at'));
 
-        if ($published) {
+        if ($versionId !== null) {
+            $query->where('versions.id', $versionId);
+        } elseif ($published) {
             $query->whereColumn('layers.published_version_id', 'versions.id')->where('catalog.active', true);
         } else {
             $query->whereNotExists(DB::table('map_layer_versions as newer')->selectRaw('1')
@@ -134,6 +145,11 @@ class TerritorialBoundaryFeatures
             ];
         } else {
             $properties['code'] = $row->code;
+        }
+
+        if (isset($row->source_properties)) {
+            $source = (object) json_decode($row->source_properties, false, 128, JSON_THROW_ON_ERROR);
+            $properties += ['source_properties' => $source] + (array) $source;
         }
 
         return ['type' => 'Feature', 'id' => $row->id, 'properties' => $properties, 'geometry' => json_decode($row->geometry, true, 128, JSON_THROW_ON_ERROR)];

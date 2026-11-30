@@ -5,7 +5,7 @@ namespace Database\Seeders\Territory;
 /**
  * Catálogo institucional basado en «regiones divididas.docx».
  * Copacabana tiene la corrección autorizada a MANCO KAPAC.
- * Cajuata conserva su región institucional. La excepción cartográfica se aplica en el seeder de pruebas.
+ * Cajuata conserva su región institucional. La excepción cartográfica se aplica mediante el seeder configurado.
  */
 final class SimredTerritoryCatalog
 {

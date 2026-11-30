@@ -43,13 +43,15 @@ function territoryUpload(array ...$features): UploadedFile
 
 it('versiona límites completos e individuales y conserva la publicación anterior', function (string $level): void {
     $catalog = BoundaryLevel::from($level)->model();
-    $first = $catalog::factory()->create(['name' => 'Unidad inicial']);
+    $codeKey = $level === 'municipality' ? 'official_code' : 'code';
+    $first = $catalog::factory()->create(['name' => 'Unidad inicial', $codeKey => '001104']);
     $second = $catalog::factory()->create(['name' => 'Unidad vecina']);
     $key = BoundaryLevel::from($level)->foreignKey();
     $public = '/api/public/'.$level.'-boundaries';
     $preview = '/api/admin/territorial-boundaries/preview';
     $import = '/api/admin/territorial-boundaries/import';
-    $file = territoryUpload(territoryShape(['name' => $first->name, 'private' => 'source']), territoryShape(['name' => $second->name], -67));
+    $source = ['name' => $first->name, 'private' => 'source', 'color' => '#010203', 'source_properties' => 'origen'];
+    $file = territoryUpload(territoryShape($source), territoryShape(['name' => $second->name], -67));
 
     $token = $this->postJson($preview, ['level' => $level, 'mode' => 'complete', 'file' => $file])->assertOk()
         ->assertJsonPath('data.can_confirm', true)->assertJsonPath('data.summary.automatic_count', 2)
@@ -63,11 +65,31 @@ it('versiona límites completos e individuales y conserva la publicación anteri
         ->assertJsonPath('data.publication_status', 'draft')->assertJsonPath('data.boundary_level', $level)->json('data');
     $this->getJson($public)->assertOk()->assertJsonCount(0, 'features');
     $url = '/api/admin/map-layers/'.$layer['id'].'/publication';
+    $adminGeometry = '/api/admin/map-layers/'.$layer['id'].'/geojson';
     $initial = $layer['current_version']['id'];
+    $response = $this->getJson($adminGeometry)->assertOk()->assertHeader('Content-Type', 'application/geo+json')
+        ->assertJsonPath('type', 'FeatureCollection')->assertJsonPath('version_id', $initial)
+        ->assertJsonCount(2, 'features')
+        ->assertJsonPath('features.0.properties.'.$key, $first->id)
+        ->assertJsonPath('features.0.properties.'.$codeKey, '001104')
+        ->assertJsonPath('features.0.properties.name', $first->name)
+        ->assertJsonPath('features.0.properties.color', $first->color)
+        ->assertJsonPath('features.0.properties.private', 'source')
+        ->assertJsonPath('features.0.properties.source_properties.color', '#010203')
+        ->assertJsonPath('features.0.properties.source_properties.source_properties', 'origen');
+    if ($first instanceof Municipality) {
+        $response->assertJsonPaths([
+            'features.0.properties.province_id' => $first->province_id,
+            'features.0.properties.province_name' => $first->province->name,
+            'features.0.properties.region_id' => $first->region_id,
+            'features.0.properties.region_name' => $first->region->name,
+        ]);
+    }
     $this->putJson($url, ['category' => 'boundaries', 'expected_version_id' => $initial, 'expected_published_version_id' => null])->assertOk();
 
     $this->getJson($public)->assertOk()->assertJsonCount(2, 'features')->assertJsonPath('features.0.properties.'.$key, $first->id)
-        ->assertJsonPath('features.0.properties.name', $first->name)->assertJsonMissingPath('features.0.properties.private')
+        ->assertJsonPath('features.0.properties.name', $first->name)
+        ->assertJsonMissingPaths(['features.0.properties.private', 'features.0.properties.source_properties'])
         ->assertJsonCount(2, 'features.0.geometry.coordinates')->assertJsonCount(2, 'features.0.geometry.coordinates.0');
     expect(MapFeature::query()->where('map_layer_version_id', $initial)->where($key, $first->id)->sole()->properties['private'])->toBe('source');
 
@@ -79,7 +101,7 @@ it('versiona límites completos e individuales y conserva la publicación anteri
     $this->patchJson('/api/admin/'.$crud.'/'.$first->id, ['color' => '#xxxxxx'])->assertUnprocessable()->assertJsonValidationErrors('color');
     $this->patchJson('/api/admin/'.$crud.'/'.$first->id, ['color' => '#a1b2c3'])->assertOk()->assertJsonPath('data.color', '#A1B2C3');
 
-    $changed = territoryUpload(territoryShape(['name' => $first->name], -69));
+    $changed = territoryUpload(territoryShape(['name' => $first->name, 'private' => 'origen nuevo'], -69));
     $token = $this->postJson($preview, ['level' => $level, 'mode' => 'individual', 'territory_id' => $first->id, 'file' => $changed])
         ->assertOk()->assertJsonPath('data.expected_version_id', $initial)
         ->assertJsonPath('data.territories.0.color', '#A1B2C3')->json('data.token');
@@ -87,6 +109,13 @@ it('versiona límites completos e individuales y conserva la publicación anteri
         ->assertJsonPath('data.publication_status', 'pending')->assertJsonPath('data.current_version.summary.feature_count', 2)
         ->assertJsonPath('data.published_version.id', $initial)->json('data.current_version.id');
     $this->postJson($import, ['file' => $changed, 'token' => $token])->assertConflict();
+    $this->getJson($adminGeometry)->assertOk()->assertJsonPath('version_id', $updated)->assertJsonCount(2, 'features')
+        ->assertJsonPath('features.0.properties.'.$key, $first->id)
+        ->assertJsonPath('features.0.properties.color', '#A1B2C3')
+        ->assertJsonPath('features.0.properties.source_properties.private', 'origen nuevo')
+        ->assertJsonPath('features.0.geometry.coordinates.0.0.0.0', -69)
+        ->assertJsonPath('features.1.properties.'.$key, $second->id)
+        ->assertJsonPath('features.1.properties.source_properties.name', $second->name);
     $this->getJson($public)->assertOk()->assertJsonPath('features.0.geometry.coordinates.0.0.0.0', -68)
         ->assertJsonPath('features.0.properties.color', '#A1B2C3')->assertJsonPath('features.1.properties.color', $second->color);
     $this->getJson('/api/admin/territorial-boundaries/'.$level.'/'.$first->id)->assertOk()
@@ -100,6 +129,64 @@ it('versiona límites completos e individuales y conserva la publicación anteri
     $this->postJson($preview, ['level' => $level, 'mode' => 'individual', 'territory_id' => $first->id, 'file' => $file])
         ->assertOk()->assertJsonPath('data.can_confirm', false)->assertJsonPath('data.token', null);
 })->with(['region', 'province', 'municipality']);
+
+it('proyecta todas las delimitaciones administrativas en una consulta y conserva las archivadas', function (): void {
+    $layer = MapLayer::factory()->create(['kind' => 'boundary', 'category' => 'boundaries', 'boundary_level' => 'municipality', 'region_id' => null]);
+    $version = MapLayerVersion::factory()->for($layer)->create();
+    $municipalities = Municipality::factory()->count(3)->create();
+    foreach ($municipalities as $index => $municipality) {
+        MapFeature::factory()->for($version)->create([
+            'municipality_id' => $municipality->id,
+            'position' => $index + 1,
+            'properties' => [],
+            'geom' => 'SRID=4326;POLYGON((-68 -16,-67 -16,-67 -15,-68 -16))',
+        ]);
+    }
+    $layer->forceFill(['published_version_id' => $version->id, 'published_at' => now(), 'published_by' => $this->editor->id])->save();
+    $municipalities[1]->update(['active' => false]);
+    $municipalities[2]->delete();
+
+    $url = '/api/admin/map-layers/'.$layer->id.'/geojson';
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    try {
+        $response = $this->getJson($url)->assertOk()->assertJsonCount(3, 'features');
+        $queries = DB::getQueryLog();
+    } finally {
+        DB::disableQueryLog();
+        DB::flushQueryLog();
+    }
+
+    $projectionQueries = array_filter($queries, fn (array $query): bool => preg_match('/"(map_features|municipalities|regions|provinces)"/', $query['query']) === 1);
+    expect($projectionQueries)->toHaveCount(1)
+        ->and(json_decode($response->getContent())->features[0]->properties->source_properties)->toBeInstanceOf(stdClass::class);
+    $response->assertJsonPath('features.2.properties.municipality_id', $municipalities[2]->id);
+
+    $this->putJson('/api/admin/map-layers/'.$layer->id.'/publication', [
+        'category' => 'boundaries', 'expected_version_id' => $version->id, 'expected_published_version_id' => $version->id,
+    ])->assertUnprocessable()->assertJsonPath('message', 'La versión contiene territorios archivados. Actualice la delimitación.');
+    expect($layer->refresh()->published_version_id)->toBe($version->id);
+
+    $this->actingAs(User::factory()->create(), 'api')->getJson($url)->assertForbidden();
+    $this->getJson('/api/public/municipality-boundaries')->assertOk()->assertJsonCount(1, 'features')
+        ->assertJsonPath('features.0.properties.municipality_id', $municipalities[0]->id)
+        ->assertJsonMissingPath('features.0.properties.source_properties');
+});
+
+it('mantiene las propiedades originales en el GeoJSON de capas temáticas', function (): void {
+    $properties = ['name' => 'Estación local', 'height' => 1234];
+    $file = territoryUpload(['type' => 'Feature', 'properties' => $properties, 'geometry' => [
+        'type' => 'Point', 'coordinates' => [-68, -16],
+    ]]);
+    $layer = $this->postJson('/api/admin/map-layers', ['name' => 'Estaciones', 'kind' => 'overlay', 'file' => $file])
+        ->assertCreated()->json('data');
+
+    $response = $this->getJson('/api/admin/map-layers/'.$layer['id'].'/geojson')->assertOk()
+        ->assertJsonPath('version_id', $layer['current_version']['id'])
+        ->assertJsonPath('features.0.geometry.type', 'Point')
+        ->assertJsonMissingPaths(['features.0.properties.color', 'features.0.properties.source_properties']);
+    expect($response->json('features.0.properties'))->toEqualCanonicalizing($properties);
+});
 
 it('valida códigos literales, equivalencias, conflictos y resoluciones manuales', function (): void {
     $first = Municipality::factory()->create(['name' => 'Ancoraimes', 'official_code' => '020202']);

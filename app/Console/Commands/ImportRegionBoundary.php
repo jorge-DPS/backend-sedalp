@@ -61,9 +61,9 @@ class ImportRegionBoundary extends Command
         try {
             $process = new Process([
                 (string) $this->option('ogr2ogr'),
-                '-f', 'GeoJSON', '-s_srs', 'EPSG:'.$srid, '-t_srs', 'EPSG:4326',
+                '-if', 'ESRI Shapefile', '-f', 'GeoJSON', '-s_srs', 'EPSG:'.$srid, '-t_srs', 'EPSG:4326',
                 '-dim', 'XY', '-lco', 'RFC7946=YES', '/vsistdout/', $path,
-            ]);
+            ], null, ['PROJ_NETWORK' => 'OFF']);
             $process->setTimeout(120);
             $process->mustRun();
             $collection = json_decode($process->getOutput(), true, 512, JSON_THROW_ON_ERROR);

@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Territory\MapFeature;
+use App\Models\Territory\MapLayer;
+use App\Models\Territory\MapLayerVersion;
 use App\Models\Territory\Region;
 use App\Models\Territory\RegionBoundary;
 use App\Models\User;
@@ -12,6 +15,14 @@ beforeEach(function () {
     $this->mapUser = User::factory()->create();
     $this->mapUser->givePermissionTo('regions.view');
 });
+
+function regionBoundaryPart(array $properties, float $left = -68.2): array
+{
+    return ['type' => 'Feature', 'properties' => $properties, 'geometry' => [
+        'type' => 'Polygon',
+        'coordinates' => [[[$left, -16.6], [$left + 0.1, -16.6], [$left + 0.1, -16.5], [$left, -16.6]]],
+    ]];
+}
 
 it('protege la geometría regional con autenticación y permisos', function () {
     $boundary = RegionBoundary::factory()->create();
@@ -53,7 +64,7 @@ it('importa polígonos y exige una sustitución explícita', function () {
         'type' => 'FeatureCollection',
         'features' => [[
             'type' => 'Feature',
-            'properties' => ['MUNICIPIO' => 'Viacha'],
+            'properties' => ['reg' => $region->name, 'MUNICIPIO' => 'Viacha'],
             'geometry' => [
                 'type' => 'Polygon',
                 'coordinates' => [[[-68.2, -16.6], [-68.1, -16.6], [-68.1, -16.5], [-68.2, -16.6]]],
@@ -71,6 +82,50 @@ it('importa polígonos y exige una sustitución explícita', function () {
 
     expect($service->import($region, $collection, 'replacement.shp', 32719, true)->id)->toBe($boundary->id);
     $this->assertDatabaseCount('region_boundaries', 1);
+});
+
+it('conserva varias partes con identidad inequívoca de una misma región', function (): void {
+    $region = Region::factory()->create(['name' => 'REGIÓN NORTE', 'code' => 'RN']);
+    $service = app(RegionBoundaryService::class);
+    $boundary = $service->import($region, ['type' => 'FeatureCollection', 'features' => [
+        regionBoundaryPart(['reg' => 'Norte']),
+        regionBoundaryPart(['code' => 'RN'], -67.8),
+    ]], 'partes.shp', 32719);
+
+    expect($service->find($region)->geometry['coordinates'])->toHaveCount(2)
+        ->and($boundary->source_properties)->toHaveCount(2);
+});
+
+it('rechaza partes sin identidad confiable o que pertenecen a otra región', function (array $parts): void {
+    $region = Region::factory()->create(['name' => 'REGIÓN NORTE']);
+    Region::factory()->create(['name' => 'REGIÓN SUR']);
+    $features = array_map(fn (array $properties): array => regionBoundaryPart($properties), $parts);
+
+    expect(fn () => app(RegionBoundaryService::class)->import(
+        $region, ['type' => 'FeatureCollection', 'features' => $features], 'entrada.shp', 32719,
+    ))->toThrow(ValidationException::class, 'no identifica de forma inequívoca');
+
+    $this->assertDatabaseCount('region_boundaries', 0);
+})->with([
+    'otras regiones en el mismo archivo' => [[['reg' => 'Norte'], ['reg' => 'Sur']]],
+    'archivo de otra región' => [[['reg' => 'Sur']]],
+    'atributos contradictorios' => [[['reg' => 'Norte', 'name' => 'REGIÓN SUR']]],
+    'sin atributos verificables' => [[[]]],
+]);
+
+it('protege un límite gestionado aunque se solicite reemplazarlo con el flujo heredado', function (): void {
+    $region = Region::factory()->create();
+    $layer = MapLayer::factory()->create(['kind' => 'boundary', 'category' => 'boundaries', 'boundary_level' => 'region']);
+    $version = MapLayerVersion::factory()->for($layer)->create();
+    MapFeature::factory()->for($version)->create([
+        'region_id' => $region->id, 'geom' => 'SRID=4326;POLYGON((-68 -16,-67 -16,-67 -15,-68 -16))',
+    ]);
+
+    expect(fn () => app(RegionBoundaryService::class)->import($region, [
+        'type' => 'FeatureCollection', 'features' => [regionBoundaryPart(['reg' => $region->name])],
+    ], 'anterior.shp', 32719, true))->toThrow(ValidationException::class, 'Use la importación territorial versionada');
+    $this->assertDatabaseCount('region_boundaries', 0);
+    expect($version->features()->count())->toBe(1);
 });
 
 it('rechaza capas vacías o que no son polígonos', function (array $features) {
@@ -93,6 +148,7 @@ it('rechaza un polígono que se cruza a sí mismo', function () {
         'type' => 'FeatureCollection',
         'features' => [[
             'type' => 'Feature',
+            'properties' => ['reg' => $region->name],
             'geometry' => [
                 'type' => 'Polygon',
                 'coordinates' => [[[-68.2, -16.6], [-68.1, -16.5], [-68.1, -16.6], [-68.2, -16.5], [-68.2, -16.6]]],

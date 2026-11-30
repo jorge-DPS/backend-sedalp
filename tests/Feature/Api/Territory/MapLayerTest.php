@@ -14,10 +14,10 @@ beforeEach(function () {
     $this->editor->givePermissionTo(['maps.view', 'maps.create', 'maps.update', 'regions.update', 'regions.view']);
 });
 
-function layerUpload(string $type = 'Point', ?array $coordinates = null): UploadedFile
+function layerUpload(string $type = 'Point', ?array $coordinates = null, ?array $properties = null): UploadedFile
 {
     return UploadedFile::fake()->createWithContent('layer.geojson', json_encode([
-        'type' => 'Feature', 'properties' => ['name' => 'Estación <script>'],
+        'type' => 'Feature', 'properties' => $properties ?? ['name' => 'Estación <script>'],
         'geometry' => ['type' => $type, 'coordinates' => $coordinates ?? [-68.15, -16.5]],
     ], JSON_THROW_ON_ERROR));
 }
@@ -73,7 +73,7 @@ it('exige confirmación para sustituir el límite y sincroniza la API regional',
     $boundary = RegionBoundary::factory()->create();
     $this->actingAs($this->editor, 'api');
     $payload = ['name' => 'Límite regional', 'kind' => 'boundary', 'region_id' => $boundary->region_id,
-        'file' => layerUpload('Polygon', [[[-68, -16], [-68.1, -16], [-68.1, -16.1], [-68, -16]]])];
+        'file' => layerUpload('Polygon', [[[-68, -16], [-68.1, -16], [-68.1, -16.1], [-68, -16]]], ['reg' => $boundary->region->name])];
     $this->postJson('/api/admin/map-layers', $payload)->assertUnprocessable()->assertJsonValidationErrors('replace_boundary');
     $this->assertDatabaseCount('map_layers', 0);
     expect(Storage::disk('local')->allFiles('maps/originals'))->toBe([]);
@@ -148,7 +148,7 @@ it('previsualiza y guarda el ZIP real de Altiplano Norte por la API', function (
         'file' => new UploadedFile($path, basename($path), 'application/zip', null, true),
         'repair_geometries' => true,
     ])->assertOk()->assertJsonPath('data.summary.feature_count', 1);
-    $region = Region::factory()->create();
+    $region = Region::factory()->create(['name' => 'REGIÓN ALTIPLANO NORTE']);
     $this->postJson('/api/admin/map-layers', [
         'name' => 'Altiplano Norte',
         'kind' => 'boundary',

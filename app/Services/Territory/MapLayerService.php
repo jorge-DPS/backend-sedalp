@@ -18,6 +18,7 @@ class MapLayerService
     public function __construct(
         private readonly MapFileService $files,
         private readonly RegionBoundaryService $boundaries,
+        private readonly TerritorialBoundaryFeatures $territorialFeatures,
     ) {}
 
     /** @param array<string, mixed> $attributes */
@@ -82,6 +83,10 @@ class MapLayerService
     /** @return array{type: string, features: array<int, array<string, mixed>>} */
     public function geoJson(MapLayerVersion $version): array
     {
+        if (($level = $version->mapLayer->boundary_level) !== null) {
+            return ['type' => 'FeatureCollection', 'features' => $this->territorialFeatures->versionFeatures($level, $version->id)];
+        }
+
         $features = $version->features()
             ->select(['id', 'position', 'properties'])
             ->selectRaw('ST_AsGeoJSON(geom, 15, 0) AS geometry')

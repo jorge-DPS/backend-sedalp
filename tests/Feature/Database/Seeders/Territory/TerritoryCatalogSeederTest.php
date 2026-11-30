@@ -15,6 +15,7 @@ use Illuminate\Console\Command;
 
 it('carga exactamente las 7 regiones, 20 provincias y 87 municipios del catálogo institucional', function (): void {
     $this->app->instance('env', 'local');
+    config(['maps.cajuata_provisional_yungas' => false]);
     $this->seed(TerritoryCatalogSeeder::class);
 
     expect(Region::count())->toBe(7)
@@ -62,13 +63,21 @@ it('es idempotente y no crea periodos históricos con la fecha de ejecución', f
         ->and(Municipality::count())->toBe(87)
         ->and(Municipality::orderBy('name')->pluck('id', 'name')->all())->toBe($ids)
         ->and(MunicipalityRegionMembership::count())->toBe(0)
-        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(8)
-        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(10)
+        ->and(Region::withCount('municipalities')->get()->pluck('municipalities_count', 'name')->all())->toEqual([
+            'REGIÓN METROPOLITANA' => 8,
+            'REGIÓN VALLES INTERANDINOS SUR' => 10,
+            'REGIÓN VALLES INTERANDINOS NORTE' => 11,
+            'REGIÓN YUNGAS' => 8,
+            'REGIÓN ALTIPLANO SUR' => 22,
+            'REGIÓN ALTIPLANO NORTE' => 19,
+            'REGIÓN AMAZÓNICA' => 9,
+        ])
         ->and(Municipality::where('name', 'Cajuata')->sole()->region->name)->toBe('REGIÓN YUNGAS');
 });
 
 it('corrige municipios existentes en su misma fila y conserva los vínculos de otros módulos', function (): void {
     $this->app->instance('env', 'local');
+    config(['maps.cajuata_provisional_yungas' => false]);
     $this->seed(TerritoryCatalogSeeder::class);
 
     $cajuata = Municipality::where('name', 'Cajuata')->sole();
@@ -89,6 +98,7 @@ it('corrige municipios existentes en su misma fila y conserva los vínculos de o
         ->and($copacabana->fresh()->official_code)->toBe('021701');
 
     $this->app->instance('env', 'testing');
+    config(['maps.cajuata_provisional_yungas' => true]);
     $this->seed(MunicipalityCatalogSeeder::class);
     expect(Municipality::where('name', 'Cajuata')->sole()->id)->toBe($cajuata->id)
         ->and($cajuata->fresh()->region->name)->toBe('REGIÓN YUNGAS')
@@ -102,25 +112,61 @@ it('corrige municipios existentes en su misma fila y conserva los vínculos de o
         ->and(Municipality::count())->toBe(87);
 });
 
-it('avisa y conserva Cajuata si ya tiene un periodo regional abierto o cerrado', function (?string $validTo): void {
+it('avisa y conserva Cajuata si ya tiene un periodo regional abierto o cerrado', function (bool $enable, ?string $validTo): void {
     $this->app->instance('env', 'local');
+    config(['maps.cajuata_provisional_yungas' => ! $enable]);
     $this->seed(TerritoryCatalogSeeder::class);
     $cajuata = Municipality::where('name', 'Cajuata')->sole();
     $history = MunicipalityRegionMembership::factory()->for($cajuata)->create(['valid_from' => '2020-01-01', 'valid_to' => $validTo])->fresh();
 
-    $this->app->instance('env', 'testing');
+    config(['maps.cajuata_provisional_yungas' => $enable]);
     $this->artisan('db:seed', ['--class' => MunicipalityCatalogSeeder::class])
         ->expectsOutputToContain('Cajuata tiene historial regional')
         ->assertSuccessful();
 
     expect($cajuata->fresh()->getAttributes())->toBe($cajuata->getAttributes())
         ->and($cajuata->regionMemberships()->sole()->getAttributes())->toBe($history->getAttributes())
-        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(7)
-        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(11);
+        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe($enable ? 7 : 8)
+        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe($enable ? 11 : 10);
 })->with([
-    'periodo abierto' => [null],
-    'periodo cerrado' => ['2021-01-01'],
+    'activar con periodo abierto' => [true, null],
+    'activar con periodo cerrado' => [true, '2021-01-01'],
+    'retirar con periodo abierto' => [false, null],
+    'retirar con periodo cerrado' => [false, '2021-01-01'],
 ]);
+
+it('activa y retira explícitamente la excepción en una demostración sin cambiar IDs ni registrar historial', function (): void {
+    $this->app->instance('env', 'demo');
+    config(['maps.cajuata_provisional_yungas' => false]);
+    $this->seed(TerritoryCatalogSeeder::class);
+    $original = Municipality::where('name', 'Cajuata')->sole();
+
+    config(['maps.cajuata_provisional_yungas' => true]);
+    expect($original->fresh()->region_id)->toBe($original->region_id);
+    $this->seed(TerritoryCatalogSeeder::class);
+    expect($original->fresh()->region->name)->toBe('REGIÓN YUNGAS')
+        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(8)
+        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(10);
+
+    config(['maps.cajuata_provisional_yungas' => false]);
+    $this->seed(TerritoryCatalogSeeder::class);
+    expect($original->fresh()->region_id)->toBe($original->region_id)
+        ->and($original->fresh()->province_id)->toBe($original->province_id)
+        ->and($original->regionMemberships()->exists())->toBeFalse()
+        ->and(Municipality::count())->toBe(87);
+});
+
+it('excluye la excepción en producción aunque se configure como activa', function (): void {
+    config(['maps.cajuata_provisional_yungas' => false]);
+    $this->seed(TerritoryCatalogSeeder::class);
+    $this->app->instance('env', 'production');
+    config(['maps.cajuata_provisional_yungas' => true]);
+
+    app(MunicipalityCatalogSeeder::class)->run();
+
+    expect(Municipality::where('name', 'Cajuata')->sole()->region->name)->toBe('REGIÓN VALLES INTERANDINOS SUR')
+        ->and(Municipality::where('name', 'Copacabana')->sole()->province->name)->toBe('MANCO KAPAC');
+});
 
 it('reutiliza región Metropolitana y provincias en formato título sin duplicarlas', function (): void {
     $this->seed(RegionBoundarySeeder::class);

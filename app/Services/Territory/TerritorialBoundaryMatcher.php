@@ -26,7 +26,7 @@ class TerritorialBoundaryMatcher
     /** @return Collection<int, Model> */
     public function catalog(BoundaryLevel $level, bool $lock = false): Collection
     {
-        $query = ($level->model())::query()->orderBy('id');
+        $query = ($level->model())::withTrashed()->orderBy('id');
         if ($level === BoundaryLevel::MUNICIPALITY) {
             $parent = function (BelongsTo $relation) use ($lock): void {
                 if ($lock) {
@@ -46,15 +46,23 @@ class TerritorialBoundaryMatcher
      */
     public function analyze(BoundaryLevel $level, array $options, array $collection, Collection $catalog): array
     {
+        [$catalog, $archivedCatalog] = $catalog->partition(fn (Model $record): bool => ! $record->trashed());
         $fields = $this->fields($collection['features']);
         $attributes = array_keys($fields);
-        $nameAttribute = $options['name_attribute'] ?? $this->firstField($attributes, match ($level) {
+        $recognizedNameFields = match ($level) {
             BoundaryLevel::REGION => ['reg', 'name', 'nombre'],
-            BoundaryLevel::PROVINCE => ['PROVINCIA', 'name', 'nombre'],
-            BoundaryLevel::MUNICIPALITY => ['MUN_TIOC', 'name', 'nombre'],
-        });
+            BoundaryLevel::PROVINCE => ['provincia', 'name', 'nombre'],
+            BoundaryLevel::MUNICIPALITY => ['mun_tioc', 'name', 'nombre'],
+        };
+        $nameAttribute = $options['name_attribute'] ?? $this->firstField($attributes, $recognizedNameFields);
+        $nameFields = array_filter($attributes, fn (string $field): bool => $field !== $nameAttribute && in_array(strtolower($field), $recognizedNameFields, true));
+        $recognizedCodeNames = $level === BoundaryLevel::MUNICIPALITY ? ['c_ut', 'official_code', 'code'] : ['code', 'codigo'];
         $codeAttribute = array_key_exists('code_attribute', $options) ? $options['code_attribute']
-            : $this->firstField($attributes, $level === BoundaryLevel::MUNICIPALITY ? ['C_UT', 'official_code', 'code'] : ['code', 'codigo']);
+            : $this->firstField($attributes, $recognizedCodeNames);
+        $codeFields = array_unique(array_filter([
+            $codeAttribute,
+            ...array_filter($attributes, fn (string $field): bool => in_array(strtolower($field), $recognizedCodeNames, true)),
+        ], fn (?string $field): bool => $field !== null));
         $officialCode = $level === BoundaryLevel::MUNICIPALITY ? 'official_code' : 'code';
         $target = isset($options['territory_id']) ? (int) $options['territory_id'] : null;
         $manual = $options['matches'] ?? [];
@@ -89,32 +97,62 @@ class TerritorialBoundaryMatcher
             $position = $index + 1;
             $properties = (array) $feature['properties'];
             $name = $this->attribute($properties, $nameAttribute);
-            $code = $this->attribute($properties, $codeAttribute);
-            if ($code !== null) {
-                $positionsByCode[$code][] = $position;
-                if ($level === BoundaryLevel::MUNICIPALITY && strcasecmp($codeAttribute, 'C_UT') === 0 && ! preg_match('/\A[0-9]{6}\z/', $code)) {
-                    $issues['source_codes'][] = ['code' => $code, 'positions' => [$position], 'reason' => 'invalid_format'];
+            $sourceCodes = [];
+            foreach ($codeFields as $field) {
+                $value = $properties[$field] ?? null;
+                $sourceCode = $this->attribute($properties, $field);
+                if (($value !== null && ! is_string($value) && ! is_int($value))
+                    || ($sourceCode !== null && strcasecmp($field, 'C_UT') === 0 && ! preg_match('/\A[0-9]{6}\z/', $sourceCode))) {
+                    $issues['source_codes'][] = ['code' => $sourceCode, 'positions' => [$position], 'reason' => 'invalid_format'];
+                }
+                if ($sourceCode !== null) {
+                    $sourceCodes[] = $sourceCode;
                 }
             }
+            $sourceCodes = array_values(array_unique($sourceCodes));
+            foreach ($sourceCodes as $code) {
+                $positionsByCode[$code][] = $position;
+            }
+            $code = $sourceCodes[0] ?? null;
             $names = $this->byName($catalog, $level, $name);
-            $codes = $code === null ? $catalog->take(0) : $catalog->filter(fn (Model $record): bool => $record->{$officialCode} === $code);
+            $nameMatches = collect([$names, ...array_map(fn (string $field): Collection => $this->byName($catalog, $level, $this->attribute($properties, $field)), $nameFields)]);
+            $codes = $catalog->filter(fn (Model $record): bool => in_array($record->{$officialCode}, $sourceCodes, true));
+            $archivedCode = $archivedCatalog->contains(fn (Model $record): bool => in_array($record->{$officialCode}, $sourceCodes, true));
+            $recognizedCode = $codes->count() === 1 ? $codes->first() : null;
+            $identity = $recognizedCode ?? ($names->count() === 1 ? $names->first() : null);
+            $differentCode = fn (?Model $candidate): bool => $code !== null
+                && $candidate?->{$officialCode} !== null && $candidate->{$officialCode} !== $code;
             $candidates = $codes->isNotEmpty() ? $codes : $names;
             $record = $candidates->count() === 1 ? $candidates->first() : null;
             $status = $record === null ? ($candidates->isEmpty() ? 'unmatched' : 'ambiguous') : 'automatic';
             $requested = isset($manual[$position]) ? $catalog->get((int) $manual[$position]) : null;
             $warnings = [];
 
-            if (($codes->count() === 1 && $names->isNotEmpty() && ! $names->has($codes->first()->id))
-                || ($record !== null && $code !== null && $record->{$officialCode} !== null && $record->{$officialCode} !== $code)) {
-                $warnings[] = 'code_conflict';
+            if ($archivedCode) {
+                $warnings[] = 'archived_code';
+                $status = 'conflicts';
+            } elseif ($code !== null && $codes->isEmpty()) {
+                $warnings[] = 'unknown_code';
+            }
+            if (count($sourceCodes) > 1 || $nameMatches->contains(fn (Collection $matches): bool => ($identity !== null && $matches->isNotEmpty() && ! $matches->has($identity->id))
+                || ($matches->count() === 1 && $differentCode($matches->first())))) {
+                $warnings[] = $code === null ? 'name_conflict' : 'code_conflict';
                 $status = 'conflicts';
             }
-            if ($requested !== null) {
+            if ($requested !== null && $status !== 'conflicts') {
                 if ($status === 'automatic' && $requested->id !== $record?->id) {
                     $issues['invalid_matches'][] = ['position' => $position, 'territory_id' => $requested->id, 'reason' => 'automatic_match_exists'];
+                } elseif (($status === 'ambiguous' && ! $candidates->has($requested->id))
+                    || $nameMatches->contains(fn (Collection $matches): bool => $matches->isNotEmpty() && ! $matches->has($requested->id))) {
+                    $issues['invalid_matches'][] = ['position' => $position, 'territory_id' => $requested->id, 'reason' => 'not_a_candidate'];
                 } elseif ($target === null || $record === null || $record->id === $target) {
                     $record = $requested;
-                    $status = 'manual';
+                    if ($differentCode($record)) {
+                        $warnings[] = 'code_conflict';
+                        $status = 'conflicts';
+                    } else {
+                        $status = 'manual';
+                    }
                 }
             }
             if ($target !== null && $record !== null && $record->id !== $target) {
@@ -128,7 +166,9 @@ class TerritorialBoundaryMatcher
                 $warnings = [...$warnings, ...$this->discrepancies($record, $properties, $position, $issues['territorial_discrepancies'])];
             }
             if (isset($issues[$status])) {
-                $issues[$status][] = ['position' => $position, 'candidate_ids' => $codes->keys()->merge($names->keys())->unique()->values()->all()];
+                $issues[$status][] = ['position' => $position,
+                    'candidate_ids' => $codes->keys()->merge($nameMatches->flatMap(fn (Collection $matches): array => $matches->keys()->all()))
+                        ->unique()->values()->all()];
             } elseif ($record !== null) {
                 $positionsByTerritory[$record->id][] = $position;
             }

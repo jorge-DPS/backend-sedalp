@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'cajuata_provisional_yungas' => env('SIMRED_CAJUATA_PROVISIONAL_YUNGAS', false),
     'ogr2ogr_binary' => env('MAPS_OGR2OGR_BINARY', 'ogr2ogr'),
     'proj_data' => env('MAPS_PROJ_DATA'),
     'gdal_data' => env('MAPS_GDAL_DATA'),

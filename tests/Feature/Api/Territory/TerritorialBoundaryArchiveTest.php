@@ -3,6 +3,7 @@
 use App\Enums\Territory\BoundaryLevel;
 use App\Models\Territory\MapFeature;
 use App\Models\Territory\Municipality;
+use App\Models\Territory\Region;
 use App\Models\User;
 use App\Services\Territory\MapFileService;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -38,6 +39,13 @@ it('importa y publica los tres archivos territoriales reales contra el catálogo
         expect(is_readable($path))->toBeTrue();
         $file = fn (): UploadedFile => new UploadedFile($path, $filename, null, null, true);
 
+        if ($level === 'region') {
+            $region = Region::query()->where('name', 'REGIÓN AMAZÓNICA')->sole();
+            $this->post('/api/admin/map-layers', [
+                'name' => 'Prueba de integridad regional', 'kind' => 'boundary', 'region_id' => $region->id, 'file' => $file(),
+            ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('file');
+            $this->assertDatabaseCount('region_boundaries', 0);
+        }
         if ($level === 'municipality') {
             expect(fn () => app(MapFileService::class)->read($file()))
                 ->toThrow(ValidationException::class, 'La capa supera el límite de coordenadas permitido.');
@@ -52,7 +60,8 @@ it('importa y publica los tres archivos territoriales reales contra el catálogo
 
         $draft = $this->post('/api/admin/territorial-boundaries/import', ['file' => $file(), 'token' => $report['token']], ['Accept' => 'application/json'])
             ->assertCreated()->assertJsonPath('data.boundary_level', $level)
-            ->assertJsonPath('data.current_version.summary.feature_count', $count)->json('data');
+            ->assertJsonPath('data.current_version.summary.feature_count', $count)
+            ->assertJsonPath('data.current_version.summary.position_count', $positions)->json('data');
         $public = '/api/public/'.$level.'-boundaries';
         $this->getJson($public)->assertOk()->assertJsonCount(0, 'features');
         $this->putJson('/api/admin/map-layers/'.$draft['id'].'/publication', [
@@ -65,7 +74,14 @@ it('importa y publica los tres archivos territoriales reales contra el catálogo
         if ($level === 'municipality') {
             $ayoAyo = Municipality::query()->where('name', 'Ayo Ayo')->firstOrFail();
             $feature = MapFeature::query()->where('municipality_id', $ayoAyo->id)->sole();
+            $admin = $this->getJson('/api/admin/map-layers/'.$draft['id'].'/geojson')->assertOk()
+                ->assertJsonPath('version_id', $draft['current_version']['id'])->assertJsonCount($count, 'features');
+            $adminAyoAyo = collect($admin->json('features'))->firstWhere('properties.municipality_id', $ayoAyo->id)['properties'];
             expect($feature->properties['C_UT'])->toBe('021303')
+                ->and($adminAyoAyo['name'])->toBe('Ayo Ayo')
+                ->and($adminAyoAyo['source_properties']['C_UT'])->toBe('021303')
+                ->and($adminAyoAyo['province_name'])->toBe('AROMA')
+                ->and($adminAyoAyo['color'])->toBe($ayoAyo->color)
                 ->and(Municipality::query()->whereNotNull('official_code')->count())->toBe(0)
                 ->and(collect($report['territories'])->firstWhere('name', 'Ayo Ayo')['source_code'])->toBe('021303');
             $territories = collect($published)->pluck('properties')->keyBy('name');
@@ -77,6 +93,11 @@ it('importa y publica los tres archivos territoriales reales contra el catálogo
             if (getenv('SIMRED_BOUNDARY_SPATIAL_REPORT') === '1') {
                 $comparison = compareBoundaryArchiveDiscrepancies($report['issues']['territorial_discrepancies'], $publicVersions);
                 fwrite(STDERR, json_encode($comparison, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR).PHP_EOL);
+                fwrite(STDERR, json_encode([
+                    'summary' => $report['summary'],
+                    'admin_properties' => Arr::only($adminAyoAyo, ['municipality_id', 'name', 'color', 'official_code', 'province_id', 'province_name', 'region_id', 'region_name'])
+                        + ['source_properties' => Arr::only($adminAyoAyo['source_properties'], ['C_UT', 'MUN_TIOC'])],
+                ], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR).PHP_EOL);
             }
         }
         unset($report, $published);

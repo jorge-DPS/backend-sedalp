@@ -2,6 +2,7 @@
 
 namespace App\Services\Territory;
 
+use App\Enums\Territory\BoundaryLevel;
 use App\Models\Territory\Region;
 use App\Models\Territory\RegionBoundary;
 use Illuminate\Database\Eloquent\Collection;
@@ -10,7 +11,10 @@ use Illuminate\Validation\ValidationException;
 
 class RegionBoundaryService
 {
-    public function __construct(private readonly TerritorialBoundaryFeatures $territorialFeatures) {}
+    public function __construct(
+        private readonly TerritorialBoundaryFeatures $territorialFeatures,
+        private readonly TerritorialBoundaryMatcher $matcher,
+    ) {}
 
     /** @return Collection<int, RegionBoundary> */
     public function all(): Collection
@@ -59,12 +63,25 @@ class RegionBoundaryService
 
             $geometries = [];
             $properties = [];
+            $catalog = $this->matcher->catalog(BoundaryLevel::REGION);
 
-            foreach ($features as $feature) {
+            foreach (array_values($features) as $index => $feature) {
                 $geometry = is_array($feature) ? ($feature['geometry'] ?? null) : null;
 
                 if (! is_array($geometry) || ! in_array($geometry['type'] ?? null, ['Polygon', 'MultiPolygon'], true)) {
                     throw ValidationException::withMessages(['file' => 'Solo se admiten geometrías Polygon y MultiPolygon.']);
+                }
+
+                $report = $this->matcher->analyze(
+                    BoundaryLevel::REGION,
+                    ['mode' => 'individual', 'territory_id' => $region->id],
+                    ['features' => [$feature + ['properties' => []]], 'summary' => [], 'invalid_geometries' => []],
+                    $catalog,
+                );
+                if (! $report['can_confirm']) {
+                    throw ValidationException::withMessages([
+                        'file' => 'La geometría '.($index + 1).' no identifica de forma inequívoca la región seleccionada. Use la importación territorial versionada para revisar las correspondencias.',
+                    ]);
                 }
 
                 $geometries[] = $geometry;

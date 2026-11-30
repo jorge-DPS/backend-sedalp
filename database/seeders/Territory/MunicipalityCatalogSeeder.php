@@ -16,7 +16,9 @@ class MunicipalityCatalogSeeder extends Seeder
         $regions = Region::query()->get()->keyBy('name');
         $provinces = Province::query()->get()->keyBy('name');
         $existing = Municipality::withTrashed()->get();
-        $testing = app()->environment('testing');
+        $provisionalYungas = app()->environment(['local', 'development', 'demo', 'staging', 'testing'])
+            && config('maps.cajuata_provisional_yungas') === true;
+        $yungas = $regions->get('REGIÓN YUNGAS') ?? throw new RuntimeException('Primero ejecute RegionCatalogSeeder. Región ausente: REGIÓN YUNGAS');
         $total = 0;
 
         foreach (SimredTerritoryCatalog::regions() as $regionName => $provinceGroups) {
@@ -34,10 +36,9 @@ class MunicipalityCatalogSeeder extends Seeder
                 }
 
                 foreach ($municipalities as $name) {
-                    $testCajuata = $testing && $name === 'Cajuata';
-                    $targetRegion = $testCajuata
-                        ? ($regions->get('REGIÓN YUNGAS') ?? throw new RuntimeException('Primero ejecute RegionCatalogSeeder. Región ausente: REGIÓN YUNGAS'))
-                        : $region;
+                    $isCajuata = $name === 'Cajuata';
+                    $targetRegion = $isCajuata && $provisionalYungas ? $yungas : $region;
+                    $previousRegion = $isCajuata ? ($provisionalYungas ? $region : $yungas) : null;
                     $municipality = SimredCatalogMatch::one($existing, [$name]);
 
                     if ($municipality === null) {
@@ -50,13 +51,13 @@ class MunicipalityCatalogSeeder extends Seeder
                             'active' => true,
                         ]);
                         $existing->push($municipality);
-                    } elseif ($testCajuata || $name === 'Copacabana') {
+                    } elseif ($isCajuata || $name === 'Copacabana') {
                         DB::transaction(fn () => $this->reconcile(
                             Municipality::query()->lockForUpdate()->findOrFail($municipality->id),
                             $name,
                             $targetRegion->id,
                             $province->id,
-                            previousRegionId: $testCajuata ? $region->id : null,
+                            previousRegionId: $previousRegion?->id,
                             previousProvinceId: $name === 'Copacabana' ? $provinces->get('LOS ANDES')?->id : null,
                         ));
                     } else {
@@ -87,8 +88,8 @@ class MunicipalityCatalogSeeder extends Seeder
             );
         }
 
-        if ($previousRegionId !== null && $municipality->regionMemberships()->exists()) {
-            $this->command?->warn('SIMRED: Cajuata tiene historial regional. Se conserva su asignación y se omite el ajuste cartográfico provisional.');
+        if ($previousRegionId !== null && (int) $municipality->region_id !== $regionId && $municipality->regionMemberships()->exists()) {
+            $this->command?->warn('SIMRED: Cajuata tiene historial regional. Se conserva su asignación y el cambio de región requiere revisión.');
 
             return;
         }
