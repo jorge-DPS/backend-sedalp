@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Public\Investment;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Investment\Public\DashboardRequest;
-use App\Services\Investment\Public\DashboardService;
+use App\Services\Investment\DashboardService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 

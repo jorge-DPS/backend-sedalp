@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin\Investment;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Investment\IndexProjectRequest;
+use App\Http\Requests\Investment\ShowProjectRequest;
 use App\Http\Requests\Investment\StoreProjectRequest;
 use App\Http\Requests\Investment\UpdateProjectRequest;
 use App\Http\Resources\Investment\ProjectResource;
@@ -28,9 +29,14 @@ class ProjectController extends Controller
             ->response()->setStatusCode(Response::HTTP_CREATED);
     }
 
-    public function show(Project $project): ProjectResource
+    public function show(ShowProjectRequest $request, Project $project): ProjectResource
     {
-        return new ProjectResource($project->load(ProjectService::RELATIONS));
+        $year = $request->validated('fiscal_year');
+
+        return new ProjectResource($project->load([
+            ...ProjectService::RELATIONS,
+            ...ProjectService::annualBudgetRelations($year === null ? null : (int) $year),
+        ]));
     }
 
     public function update(UpdateProjectRequest $request, Project $project): ProjectResource

@@ -55,7 +55,10 @@ it('registra proyectos multiterritoriales con precisión y permite repetir códi
         ->assertJsonPath('data.total_cost_bob', '1234567890123456.78')
         ->assertJsonPath('data.institution.id', $this->institution->id)
         ->assertJsonPath('data.main_province.id', $this->otherProvince->id)
-        ->assertJsonCount(1, 'data.provinces')->assertJsonCount(4, 'data.municipalities');
+        ->assertJsonCount(1, 'data.provinces')->assertJsonCount(4, 'data.municipalities')
+        ->assertJsonCount(2, 'data.effective_provinces')
+        ->assertJsonPath('data.effective_provinces.0.id', $this->province->id)
+        ->assertJsonPath('data.effective_provinces.1.id', $this->otherProvince->id);
     $project = Project::findOrFail($response->json('data.id'));
 
     expect($project->getKey())->not->toBe(999999999)
@@ -65,6 +68,71 @@ it('registra proyectos multiterritoriales con precisión y permite repetir códi
 
     $this->postJson('/api/admin/investment/projects', $this->payload)->assertCreated();
     expect(Project::where('source_code', '001-SIMRED')->count())->toBe(2);
+});
+
+it('distingue los cuatro resultados presupuestarios de una gestión en listado y detalle', function (): void {
+    $list = '/api/admin/investment/projects';
+    $projects = Project::factory()->for($this->institution)->count(4)->create(['source_year' => 2026]);
+    ProjectBudget::factory()->for($projects[0])->reported('302000.00')->create(['fiscal_year' => 2027]);
+    ProjectBudget::factory()->for($projects[1])->reported('0.00')->create(['fiscal_year' => 2027]);
+    ProjectBudget::factory()->for($projects[2])->create(['fiscal_year' => 2027]);
+    ProjectBudget::factory()->for($projects[3])->reported('111.11')->create(['fiscal_year' => 2026]);
+
+    $response = $this->getJson($list.'?fiscal_year=2027&source_year=2026&sort_by=id&sort_direction=asc')
+        ->assertOk()->assertJsonPath('meta.total', 4);
+    $expected = [
+        ['recorded' => true, 'availability_status' => 'reported', 'amount_bob' => '302000.00'],
+        ['recorded' => true, 'availability_status' => 'reported', 'amount_bob' => '0.00'],
+        ['recorded' => true, 'availability_status' => 'not_available', 'amount_bob' => null],
+        ['recorded' => false, 'availability_status' => null, 'amount_bob' => null],
+    ];
+    foreach ($projects as $index => $project) {
+        $budget = ['fiscal_year' => 2027, ...$expected[$index]];
+        $response->assertJsonPath("data.{$index}.id", $project->id)
+            ->assertJsonPath("data.{$index}.annual_budget", $budget);
+        $this->getJson($list.'/'.$project->id.'?fiscal_year=2027')->assertOk()
+            ->assertJsonPath('data.annual_budget', $budget);
+    }
+
+    $this->getJson($list)->assertOk()->assertJsonMissingPath('data.0.annual_budget');
+    $this->getJson($list.'/'.$projects[0]->id)->assertOk()->assertJsonMissingPath('data.annual_budget');
+    $this->getJson($list.'?fiscal_year=2101')->assertUnprocessable()->assertJsonValidationErrors('fiscal_year');
+    $this->getJson($list.'/'.$projects[0]->id.'?fiscal_year=abc')->assertUnprocessable()->assertJsonValidationErrors('fiscal_year');
+});
+
+it('carga el presupuesto administrativo en una sola consulta por página', function (): void {
+    $sample = Project::factory()->classified()->create([
+        'institution_id' => $this->institution->id,
+    ]);
+    $sample->municipalities()->attach($this->municipalities->first());
+    $sample->provinces()->attach($this->province);
+    ProjectBudget::factory()->for($sample)->reported()->create(['fiscal_year' => 2027]);
+    $url = '/api/admin/investment/projects?fiscal_year=2027';
+    $this->getJson($url)->assertOk();
+
+    DB::enableQueryLog();
+    try {
+        DB::flushQueryLog();
+        $this->getJson($url)->assertOk()->assertJsonCount(1, 'data');
+        $singleCount = count(DB::getQueryLog());
+
+        $copies = Project::factory()->count(5)->create($sample->only([
+            'institution_id', 'sector_id', 'strategic_axis_id', 'intervention_type_id', 'project_status_id', 'main_province_id',
+        ]));
+        foreach ($copies as $project) {
+            $project->municipalities()->attach($this->municipalities->first());
+            $project->provinces()->attach($this->province);
+            ProjectBudget::factory()->for($project)->reported()->create(['fiscal_year' => 2027]);
+        }
+
+        DB::flushQueryLog();
+        $this->getJson($url)->assertOk()->assertJsonCount(6, 'data');
+        expect(count(DB::getQueryLog()))->toBe($singleCount)
+            ->and(collect(DB::getQueryLog())->pluck('query')->filter(fn (string $query): bool => str_contains($query, '"project_budgets"'))->count())->toBe(1);
+    } finally {
+        DB::disableQueryLog();
+        DB::flushQueryLog();
+    }
 });
 
 it('conserva relaciones omitidas y solo retira las solicitadas con arreglos vacíos', function (): void {

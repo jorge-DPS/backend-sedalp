@@ -13,6 +13,7 @@ use App\Models\Territory\Municipality;
 use App\Models\Territory\Province;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -29,7 +30,18 @@ class ProjectService
      */
     public function paginate(array $filters): LengthAwarePaginator
     {
-        $query = Project::query()->with(self::RELATIONS);
+        return $this->query($filters)
+            ->with([...self::RELATIONS, ...self::annualBudgetRelations(isset($filters['fiscal_year']) ? (int) $filters['fiscal_year'] : null)])
+            ->orderBy($filters['sort_by'] ?? 'created_at', $filters['sort_direction'] ?? 'desc')
+            ->orderBy('id', 'desc')->paginate((int) ($filters['per_page'] ?? 15))->withQueryString();
+    }
+
+    /** @param array<string, mixed> $filters
+     * @return Builder<Project>
+     */
+    public function query(array $filters): Builder
+    {
+        $query = Project::query();
 
         foreach (['institution_id', 'sector_id', 'strategic_axis_id', 'intervention_type_id', 'project_status_id', 'source_year'] as $field) {
             if (isset($filters[$field])) {
@@ -60,8 +72,15 @@ class ProjectService
             });
         }
 
-        return $query->orderBy($filters['sort_by'] ?? 'created_at', $filters['sort_direction'] ?? 'desc')
-            ->orderBy('id', 'desc')->paginate((int) ($filters['per_page'] ?? 15))->withQueryString();
+        return $query;
+    }
+
+    /** @return array<string, \Closure> */
+    public static function annualBudgetRelations(?int $year): array
+    {
+        return $year === null ? [] : [
+            'budgets' => fn (HasMany $budgets): HasMany => $budgets->where('fiscal_year', $year),
+        ];
     }
 
     /** @param array<string, mixed> $data */

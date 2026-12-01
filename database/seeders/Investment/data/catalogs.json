@@ -1,0 +1,83 @@
+{
+  "institutions": [
+    {
+      "code": "GADLP",
+      "name": "Gobierno Autónomo Departamental de La Paz"
+    },
+    {
+      "code": "ABC",
+      "name": "Administradora Boliviana de Carreteras"
+    }
+  ],
+  "sectors": [
+    "Agua potable y pozos",
+    "Educación",
+    "Energía eléctrica",
+    "Equipamiento urbano y transporte",
+    "Equipamiento y maquinaria",
+    "Infraestructura vial",
+    "Producción agropecuaria",
+    "Puentes",
+    "Riego y obras hidráulicas",
+    "Salud",
+    "Seguridad ciudadana",
+    "Turismo y patrimonio"
+  ],
+  "strategic_axes": [
+    "Agua, riego y gestión de riesgos",
+    "Capacidad operativa institucional",
+    "Desarrollo humano (salud y educación)",
+    "Desarrollo productivo y turismo",
+    "Energía y servicios básicos",
+    "Integración vial y conectividad",
+    "Seguridad ciudadana"
+  ],
+  "intervention_types": [
+    "Apertura",
+    "Apoyo integral",
+    "Conservación vial",
+    "Construcción",
+    "Equipamiento",
+    "Estudio / supervisión",
+    "Manejo integral",
+    "Mejoramiento",
+    "Mejoramiento y ampliación",
+    "Mejoramiento y apertura",
+    "Mejoramiento y construcción",
+    "Reconstrucción",
+    "Rehabilitación",
+    "Restauración"
+  ],
+  "project_statuses": [
+    {
+      "name": "En ejecución",
+      "code": "en_ejecucion",
+      "traffic_light": "green"
+    },
+    {
+      "name": "En contratación",
+      "code": "en_contratacion",
+      "traffic_light": "amber"
+    },
+    {
+      "name": "Sin inicio / cartera",
+      "code": "sin_inicio_cartera",
+      "traffic_light": "amber"
+    },
+    {
+      "name": "Gestión de financiamiento",
+      "code": "gestion_financiamiento",
+      "traffic_light": "amber"
+    },
+    {
+      "name": "Paralizado / retrasado",
+      "code": "paralizado_retrasado",
+      "traffic_light": "red"
+    },
+    {
+      "name": "Concluido / en cierre",
+      "code": "concluido_cierre",
+      "traffic_light": "green"
+    }
+  ]
+}

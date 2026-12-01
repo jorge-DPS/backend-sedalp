@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\Auth\PermissionName;
+use App\Http\Controllers\Api\Admin\Investment\DashboardController;
 use App\Http\Controllers\Api\Admin\Investment\InvestmentCatalogController;
 use App\Http\Controllers\Api\Admin\Investment\InvestmentSourceController;
 use App\Http\Controllers\Api\Admin\Investment\ProjectBudgetController;
@@ -10,6 +11,13 @@ use App\Http\Controllers\Api\Admin\Investment\ProjectPublicationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('investment')->name('investment.')->group(function (): void {
+    Route::middleware('can:'.PermissionName::INVESTMENT_PROJECTS_VIEW->value)->controller(DashboardController::class)->group(function (): void {
+        Route::get('dashboard', 'summary')->name('dashboard');
+        Route::get('distributions', 'distributions')->name('distributions');
+        Route::get('territories/{territoryType}', 'territories')
+            ->whereIn('territoryType', ['regions', 'provinces', 'municipalities'])->name('territories');
+    });
+
     Route::put('projects/{project}/publication', ProjectPublicationController::class)->whereNumber('project')
         ->middleware('can:'.PermissionName::INVESTMENT_PROJECTS_PUBLISH->value)->name('projects.publication');
 

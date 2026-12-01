@@ -145,6 +145,119 @@ flowchart LR
 | Medio. Versión obsoleta o doble envío | El token vincula el usuario y el archivo, se compara la versión de base y se revalida con locks dentro de la transacción |
 
 Para integrar **admin-sedalp**, conserva el archivo mientras muestras el informe, habilita confirmación con **can_confirm**, y publica con ambos IDs de versión obtenidos de la capa. En **public-sedalp**, usa solo la colección publicada e identifica cada polígono con el ID de catálogo para cruzarlo con los filtros de inversiones.
+
+## Panel Estratégico de inversiones
+
+### Rutas administrativas
+
+| Método y ruta | Respuesta |
+| --- | --- |
+| `GET /api/admin/investment/projects` | Ficha de consulta paginada, con `annual_budget` si se envía `fiscal_year`. |
+| `GET /api/admin/investment/projects/{project}` | Detalle, con la misma selección de gestión. |
+| `GET /api/admin/investment/dashboard` | Indicadores de GADLP, ABC y la cartera combinada. |
+| `GET /api/admin/investment/distributions` | Distribuciones por institución, sector, estado, eje GADLP y tipo ABC, más un consolidado general. |
+| `GET /api/admin/investment/territories/{territoryType}` | Consolidado paginado, con `regions`, `provinces` o `municipalities`. |
+
+Las rutas requieren autenticación en la API y `investment.projects.view`. Si la solicitud incluye `fiscal_year`, también exige `investment.budgets.view`. Una solicitud sin autenticación recibe `401`, un permiso insuficiente recibe `403`, un recurso inexistente recibe `404` y los parámetros inválidos reciben `422` con `errors` por campo. Las rutas de presupuestos y sus revisiones conservan sus permisos y su contrato.
+
+En listado, indicadores, distribuciones y consolidado se admiten `region_id`, `province_id`, `municipality_id`, `institution_id`, `sector_id`, `strategic_axis_id`, `intervention_type_id`, `project_status_id`, `search` (nombre o código, máximo 150 caracteres), `source_year` y `fiscal_year`. Los años son enteros entre 1900 y 2100. `source_year` filtra la fuente del proyecto y `fiscal_year` selecciona el presupuesto que se mide, incluyendo los proyectos sin registro presupuestario. Con `region_id`, se puede enviar `region_date` (`YYYY-MM-DD`) para consultar la pertenencia histórica.
+
+El listado y el consolidado territorial admiten `page` (desde 1) y `per_page` (1 a 100, por defecto 15). El listado acepta `sort_by` con `id`, `name`, `source_code`, `source_year`, `total_cost_bob`, `created_at` o `updated_at`, y `sort_direction` con `asc` o `desc`. Conserva el orden predeterminado por creación e ID descendentes.
+
+### Ficha de consulta
+
+`provinces` conserva las asociaciones explícitas. `effective_provinces` reúne las provincias explícitas y las de los municipios asociados, sin duplicados. `municipalities` muestra los municipios beneficiarios registrados. El administrador conserva `is_published` y `published_at`. Cuando se omite la gestión, se omite `annual_budget` de la ficha administrativa.
+
+Ejemplos completos del campo `annual_budget` en `GET /api/admin/investment/projects?fiscal_year=2027` y en el detalle para esa gestión.
+
+```json
+[
+  {"fiscal_year": 2027, "recorded": true, "availability_status": "reported", "amount_bob": "302000.00"},
+  {"fiscal_year": 2027, "recorded": true, "availability_status": "reported", "amount_bob": "0.00"},
+  {"fiscal_year": 2027, "recorded": true, "availability_status": "not_available", "amount_bob": null},
+  {"fiscal_year": 2027, "recorded": false, "availability_status": null, "amount_bob": null}
+]
+```
+
+### Indicadores y distribuciones
+
+Los valores monetarios son cadenas decimales en bolivianos. Un monto `null` indica ausencia de un valor conocido. `annual_budget` en los indicadores vale `null` si se omite la gestión. Las métricas de nivel superior combinan GADLP y ABC. El objeto `institutions` desglosa ambas carteras. Los indicadores administrativos incluyen borradores. El portal conserva los proyectos publicados de las instituciones disponibles y la forma de sus respuestas.
+
+Respuesta de `GET /api/admin/investment/dashboard?fiscal_year=2027` sobre la carga inicial verificada.
+
+```json
+{
+  "data": {
+    "project_count": 206,
+    "has_registered_data": true,
+    "total_cost": {"known_amount_bob": "12367536996.50", "reported_positive_count": 202, "reported_zero_count": 4, "unknown_count": 0},
+    "annual_budget": {"fiscal_year": 2027, "known_amount_bob": "381321827.00", "recorded_count": 206, "reported_positive_count": 123, "reported_zero_count": 0, "unavailable_count": 83, "missing_record_count": 0},
+    "conditions": {"new_count": 75, "continuing_count": 131, "unknown_count": 0},
+    "institutions": {
+      "gadlp": {
+        "project_count": 123,
+        "has_registered_data": true,
+        "total_cost": {"known_amount_bob": "1956201168.05", "reported_positive_count": 123, "reported_zero_count": 0, "unknown_count": 0},
+        "annual_budget": {"fiscal_year": 2027, "known_amount_bob": "381321827.00", "recorded_count": 123, "reported_positive_count": 123, "reported_zero_count": 0, "unavailable_count": 0, "missing_record_count": 0},
+        "conditions": {"new_count": 36, "continuing_count": 87, "unknown_count": 0},
+        "delayed_count": 34
+      },
+      "abc": {
+        "project_count": 83,
+        "has_registered_data": true,
+        "total_cost": {"known_amount_bob": "10411335828.45", "reported_positive_count": 79, "reported_zero_count": 4, "unknown_count": 0},
+        "annual_budget": {"fiscal_year": 2027, "known_amount_bob": null, "recorded_count": 83, "reported_positive_count": 0, "reported_zero_count": 0, "unavailable_count": 83, "missing_record_count": 0},
+        "conditions": {"new_count": 39, "continuing_count": 44, "unknown_count": 0},
+        "in_execution_count": 28,
+        "financing_or_pipeline_count": 31
+      }
+    }
+  },
+  "meta": {
+    "coverage": "available_administrative_records",
+    "description": "Cartera registrada de GADLP y ABC, publicada y sin publicar. La ausencia de registros no certifica ausencia de proyectos en la realidad.",
+    "currency": "BOB",
+    "source_year": null,
+    "fiscal_year": 2027,
+    "region_date": null,
+    "budget_year_selection": "La gestión selecciona el presupuesto medido; conserva los proyectos sin registro presupuestario.",
+    "territorial_totals_are_additive": false,
+    "territorial_amounts": "Cada territorio muestra el importe completo de sus proyectos identificados. Las filas pueden superponerse y no deben sumarse para reconstruir el total general."
+  }
+}
+```
+
+Distribuciones devuelve `data.institutions`, `data.sectors`, `data.project_statuses`, `data.strategic_axes` y `data.intervention_types` como listas de categorías. `data.totals` tiene el mismo esquema que `data` de indicadores. `meta` mantiene el esquema de los indicadores. Cada categoría tiene `id`, `name`, `code` y `traffic_light`, con `null` cuando el dato no aplica. La categoría con ID `null` conserva la cartera sin clasificación. Para estados, `category.code` identifica el estado y `category.traffic_light` proviene del catálogo vigente. `metrics` tiene el esquema de los indicadores y proporciona los conteos e importes combinados y por institución en cada fila.
+
+En los ejes GADLP, `participation_percentage` divide el presupuesto conocido del eje entre el presupuesto conocido total GADLP. En los tipos ABC, divide el costo conocido del tipo entre el costo conocido de la cartera ABC. Se aplica el mismo conjunto de filtros al numerador y al denominador. El resultado es una cadena con dos decimales, por ejemplo `"37.50"`, `"0.00"` cuando el numerador conocido es cero o `null` si falta un importe conocido o el denominador es cero.
+
+### Consolidado territorial
+
+Cada fila de `data` contiene `territory: {id, name}`, `metrics` con el mismo esquema que indicadores y `dialogue_priority`. La respuesta paginada incluye `links`, `meta` y `unassigned`, con las métricas de proyectos sin relación válida en ese nivel. `meta` añade `territorial_scope`. Se incluyen territorios del catálogo sin registros en el ámbito, con `has_registered_data: false`, montos `null` y `dialogue_priority: null`.
+
+`territorial_scope=department` es el valor predeterminado y omite los tres filtros de ID territorial. Los demás filtros se aplican. Puede usarse `region_date` sin `region_id` para consultar todo el consolidado regional histórico. Con `territorial_scope=filtered`, se usa la cartera de proyectos que satisface los filtros geográficos y cada proyecto se contabiliza en sus territorios válidos. El alcance y la elegibilidad de la cartera no cambian los límites del catálogo mostrado.
+
+La prioridad aplica este orden cuando hay registros.
+
+1. Tres o más proyectos GADLP paralizados o retrasados dan `Destrabar obras`.
+2. Hasta dos proyectos GADLP y ABC combinados dan `Ampliar cobertura`.
+3. Un proyecto GADLP paralizado o retrasado, o más, da `Seguimiento`.
+4. Los demás casos dan `Normal`.
+
+Cada proyecto cuenta una sola vez por territorio y una sola vez en el indicador general. Si cubre varias provincias, puede aparecer en cada provincia que beneficia con el importe completo. La presencia de una provincia no permite inferir municipios beneficiarios. Usa `dashboard` para el total general, porque las filas territoriales pueden superponerse.
+
+### Conectar admin-sedalp
+
+1. Envía los filtros de la ficha a `projects`, `dashboard` y `distributions`. Envía `fiscal_year` solo si el usuario tiene `investment.budgets.view`.
+2. Carga el mapa y su tabla con `territories/{territoryType}?territorial_scope=department&fiscal_year=2027` para conservar la vista departamental al elegir una provincia en la ficha. Agrega `territorial_scope=filtered` cuando el usuario quiera limitar la cartera del mapa mediante la selección geográfica.
+3. Usa los IDs de catálogo para cruzar las geometrías y `dialogue_priority` para la prioridad. Muestra por separado el importe informado, el cero, el no disponible y el que carece de registro. Conserva en Laravel los porcentajes, los totales y la prioridad.
+4. Usa las rutas públicas existentes para previsualizar la cartera publicada.
+
+### Referencia del Excel
+
+La pestaña `Panel_Estrategico` con el selector en `TODAS` guarda 127 proyectos GADLP y 85 ABC. El conjunto inicial de PostgreSQL excluye cuatro proyectos GADLP y dos ABC pendientes de validación. Por eso registra 123 GADLP y 83 ABC. El presupuesto GADLP 2027 pasa de Bs 404.373.595,00 en el Excel a Bs 381.321.827,00 en la carga inicial. El costo combinado pasa de Bs 13.050.439.181,46 a Bs 12.367.536.996,50. La API expresa los importes en bolivianos con precisión decimal. Para una selección provincial, se utiliza la cobertura explícita o por municipios que registra SIMRED, incluida la cobertura multiprovincial. El Excel usa una sola etiqueta provincial y reserva las filas multiprovinciales o departamentales para `TODAS`.
+
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

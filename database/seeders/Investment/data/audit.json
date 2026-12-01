@@ -1,0 +1,377 @@
+{
+  "source": "BD Estrategica Proyectos GADLP ABC 2027 (1).xlsx",
+  "sha256": "e2a4393ce912853d44d8caada388cd80fada5995837a6528107de12208f3a2f8",
+  "totals": {
+    "GADLP": {
+      "original_count": 127,
+      "load_count": 123,
+      "original_cost_bob": "2174943353.01",
+      "load_cost_bob": "1956201168.05",
+      "original_budget_2027_bob": "404373595.00",
+      "load_budget_2027_bob": "381321827.00",
+      "by_status": {
+        "Paralizado / retrasado": 34,
+        "Sin inicio / cartera": 36,
+        "En contratación": 21,
+        "Concluido / en cierre": 12,
+        "En ejecución": 20
+      }
+    },
+    "ABC": {
+      "original_count": 85,
+      "load_count": 83,
+      "original_cost_bob": "10875495828.45",
+      "load_cost_bob": "10411335828.45",
+      "original_budget_2027_bob": null,
+      "load_budget_2027_bob": null,
+      "by_status": {
+        "Gestión de financiamiento": 14,
+        "En ejecución": 28,
+        "Concluido / en cierre": 11,
+        "Sin inicio / cartera": 17,
+        "En contratación": 8,
+        "Paralizado / retrasado": 5
+      }
+    }
+  },
+  "territorial_differences": [
+    {
+      "code": "POA-099",
+      "sheet": "BD_GADLP_POA2027",
+      "row": 67,
+      "explicit": [
+        "LARECAJA"
+      ],
+      "municipality_provinces": [
+        "LARECAJA",
+        "OMASUYOS"
+      ],
+      "derived_only": [
+        "OMASUYOS"
+      ],
+      "explicit_only": []
+    },
+    {
+      "code": "POA-070",
+      "sheet": "BD_GADLP_POA2027",
+      "row": 92,
+      "explicit": [
+        "MURILLO"
+      ],
+      "municipality_provinces": [
+        "INGAVI",
+        "MURILLO"
+      ],
+      "derived_only": [
+        "INGAVI"
+      ],
+      "explicit_only": []
+    },
+    {
+      "code": "ABC-084",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 12,
+      "explicit": [
+        "AROMA",
+        "PACAJES",
+        "INGAVI"
+      ],
+      "municipality_provinces": [
+        "AROMA",
+        "PACAJES"
+      ],
+      "derived_only": [],
+      "explicit_only": [
+        "INGAVI"
+      ]
+    },
+    {
+      "code": "ABC-057",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 64,
+      "explicit": [
+        "MURILLO",
+        "INGAVI"
+      ],
+      "municipality_provinces": [
+        "INGAVI",
+        "LOS ANDES",
+        "MURILLO"
+      ],
+      "derived_only": [
+        "LOS ANDES"
+      ],
+      "explicit_only": []
+    },
+    {
+      "code": "ABC-037",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 67,
+      "explicit": [
+        "MURILLO",
+        "LOS ANDES",
+        "OMASUYOS"
+      ],
+      "municipality_provinces": [
+        "LOS ANDES",
+        "MANCO KAPAC",
+        "MURILLO",
+        "OMASUYOS"
+      ],
+      "derived_only": [
+        "MANCO KAPAC"
+      ],
+      "explicit_only": []
+    },
+    {
+      "code": "ABC-028",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 69,
+      "explicit": [
+        "MURILLO",
+        "INGAVI"
+      ],
+      "municipality_provinces": [
+        "INGAVI",
+        "LOS ANDES",
+        "MURILLO"
+      ],
+      "derived_only": [
+        "LOS ANDES"
+      ],
+      "explicit_only": []
+    },
+    {
+      "code": "ABC-003",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 71,
+      "explicit": [
+        "NOR YUNGAS",
+        "SUD YUNGAS"
+      ],
+      "municipality_provinces": [
+        "SUD YUNGAS"
+      ],
+      "derived_only": [],
+      "explicit_only": [
+        "NOR YUNGAS"
+      ]
+    },
+    {
+      "code": "ABC-078",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 73,
+      "explicit": [
+        "NOR YUNGAS",
+        "SUD YUNGAS"
+      ],
+      "municipality_provinces": [
+        "SUD YUNGAS"
+      ],
+      "derived_only": [],
+      "explicit_only": [
+        "NOR YUNGAS"
+      ]
+    },
+    {
+      "code": "ABC-049",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 74,
+      "explicit": [
+        "NOR YUNGAS",
+        "SUD YUNGAS"
+      ],
+      "municipality_provinces": [
+        "SUD YUNGAS"
+      ],
+      "derived_only": [],
+      "explicit_only": [
+        "NOR YUNGAS"
+      ]
+    },
+    {
+      "code": "ABC-077",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 76,
+      "explicit": [
+        "NOR YUNGAS"
+      ],
+      "municipality_provinces": [
+        "SUD YUNGAS"
+      ],
+      "derived_only": [
+        "SUD YUNGAS"
+      ],
+      "explicit_only": [
+        "NOR YUNGAS"
+      ]
+    },
+    {
+      "code": "ABC-052",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 77,
+      "explicit": [
+        "NOR YUNGAS",
+        "SUD YUNGAS"
+      ],
+      "municipality_provinces": [
+        "NOR YUNGAS"
+      ],
+      "derived_only": [],
+      "explicit_only": [
+        "SUD YUNGAS"
+      ]
+    },
+    {
+      "code": "ABC-076",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 78,
+      "explicit": [
+        "NOR YUNGAS"
+      ],
+      "municipality_provinces": [
+        "SUD YUNGAS"
+      ],
+      "derived_only": [
+        "SUD YUNGAS"
+      ],
+      "explicit_only": [
+        "NOR YUNGAS"
+      ]
+    },
+    {
+      "code": "ABC-051",
+      "sheet": "BD_ABC_LaPaz",
+      "row": 88,
+      "explicit": [
+        "SUD YUNGAS",
+        "INQUISIVI"
+      ],
+      "municipality_provinces": [
+        "SUD YUNGAS"
+      ],
+      "derived_only": [],
+      "explicit_only": [
+        "INQUISIVI"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "code": "POA-080",
+      "original": "Puerto Mayor de Carabuco",
+      "canonical": "Puerto Carabuco"
+    },
+    {
+      "code": "POA-028",
+      "original": "Carabuco",
+      "canonical": "Puerto Carabuco"
+    },
+    {
+      "code": "POA-077",
+      "original": "San Andres de Machaca",
+      "canonical": "San Andrés de Machaca"
+    },
+    {
+      "code": "POA-075",
+      "original": "Jesus de Machaca",
+      "canonical": "Jesús de Machaca"
+    },
+    {
+      "code": "POA-061",
+      "original": "Sahapaqui",
+      "canonical": "Sapahaqui"
+    },
+    {
+      "code": "POA-042",
+      "original": "Puerto Perez",
+      "canonical": "Puerto Peréz"
+    },
+    {
+      "code": "POA-010",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "POA-011",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "POA-023",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "POA-004",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "POA-060",
+      "original": "Waldo Ballivian",
+      "canonical": "Waldo Ballivián"
+    },
+    {
+      "code": "POA-029",
+      "original": "Waldo Ballivian",
+      "canonical": "Waldo Ballivián"
+    },
+    {
+      "code": "ABC-002",
+      "original": "Guaqui",
+      "canonical": "Puerto Guaqui"
+    },
+    {
+      "code": "ABC-004",
+      "original": "Inquisivi (límite con Cochabamba)",
+      "canonical": "Inquisivi"
+    },
+    {
+      "code": "ABC-021",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "ABC-009",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "ABC-032",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "ABC-057",
+      "original": "Guaqui",
+      "canonical": "Puerto Guaqui"
+    },
+    {
+      "code": "ABC-075",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "ABC-064",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "ABC-036",
+      "original": "La Paz",
+      "canonical": "Nuestra Señora de La Paz"
+    },
+    {
+      "code": "ABC-028",
+      "original": "Guaqui",
+      "canonical": "Puerto Guaqui"
+    },
+    {
+      "code": "ABC-079",
+      "original": "Licoma",
+      "canonical": "Villa Libertad Licoma"
+    }
+  ],
+  "methodology": "ABC: cobertura inferida en Excel, pendiente de validación institucional. GADLP: financiamiento asumido por Excel. No se alteró la cobertura explícita."
+}

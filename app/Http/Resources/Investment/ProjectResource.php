@@ -6,6 +6,7 @@ use App\Http\Resources\Territory\MunicipalityResource;
 use App\Http\Resources\Territory\ProvinceResource;
 use App\Models\Investment\Project;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @mixin Project */
@@ -33,6 +34,7 @@ class ProjectResource extends JsonResource
             'original_status' => $this->original_status,
             'territorial_scope' => $this->territorial_scope,
             'total_cost_bob' => $this->total_cost_bob,
+            'annual_budget' => $this->whenLoaded('budgets', fn (): AnnualBudgetResource => new AnnualBudgetResource($this->resource)),
             'funding_source' => $this->funding_source,
             'source_reference' => $this->source_reference,
             'source_year' => $this->source_year,
@@ -46,6 +48,11 @@ class ProjectResource extends JsonResource
             'main_province' => new ProvinceResource($this->whenLoaded('mainProvince')),
             'primary_investment_source' => new InvestmentSourceResource($this->whenLoaded('primaryInvestmentSource')),
             'provinces' => ProvinceResource::collection($this->whenLoaded('provinces')),
+            'effective_provinces' => $this->when(
+                $this->relationLoaded('provinces') && $this->relationLoaded('municipalities'),
+                fn (): AnonymousResourceCollection => ProvinceResource::collection($this->provinces
+                    ->concat($this->municipalities->pluck('province')->filter())->unique('id')->values()),
+            ),
             'municipalities' => MunicipalityResource::collection($this->whenLoaded('municipalities')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

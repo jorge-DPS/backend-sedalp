@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Investment\Public;
 
+use App\Http\Resources\Investment\AnnualBudgetResource;
 use App\Http\Resources\Territory\Public\MunicipalityResource;
 use App\Http\Resources\Territory\Public\TerritorialCatalogResource;
 use App\Models\Investment\Project;
@@ -33,12 +34,7 @@ class ProjectResource extends JsonResource
             'main_province' => new TerritorialCatalogResource($this->whenLoaded('mainProvince')),
             'provinces' => TerritorialCatalogResource::collection($this->whenLoaded('provinces')),
             'municipalities' => MunicipalityResource::collection($this->whenLoaded('municipalities')),
-            'annual_budget' => $this->relationLoaded('budgets') ? [
-                'fiscal_year' => (int) $request->query('fiscal_year'),
-                'recorded' => $this->budgets->isNotEmpty(),
-                'availability_status' => $this->budgets->first()?->availability_status->value,
-                'amount_bob' => $this->budgets->first()?->amount_bob,
-            ] : null,
+            'annual_budget' => $this->whenLoaded('budgets', fn (): AnnualBudgetResource => new AnnualBudgetResource($this->resource), null),
         ];
     }
 }

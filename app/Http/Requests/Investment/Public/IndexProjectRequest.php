@@ -20,7 +20,6 @@ class IndexProjectRequest extends AdminIndexProjectRequest
     {
         $rules = parent::rules();
         $rules['per_page'] = ['sometimes', 'integer', 'between:1,50'];
-        $rules['fiscal_year'] = ['sometimes', 'integer', 'between:1900,2100'];
         $rules['region_id'] = ['sometimes', 'integer', Rule::exists(Region::class, 'id')->withoutTrashed()];
 
         foreach (['institution_id', 'sector_id', 'strategic_axis_id', 'intervention_type_id', 'project_status_id'] as $field) {

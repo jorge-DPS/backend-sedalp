@@ -1,0 +1,5533 @@
+[
+  {
+    "row": 7,
+    "original": {
+      "A": "ABC-022",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción Tramo San Buenaventura – Tumupasa (EDTP Actualización del Diseño)",
+      "E": "Construcción Tramo San Buenaventura – Tumupasa (EDTP Actualización)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Abel Iturralde",
+      "L": "Abel Iturralde",
+      "M": "San Buenaventura",
+      "N": "Municipal",
+      "O": "483187441.61000001",
+      "P": "70435487.115160346",
+      "Q": "N/D",
+      "R": "ABC (administración directa)",
+      "S": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 40 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-022",
+      "name": "Construcción Tramo San Buenaventura – Tumupasa (EDTP Actualización del Diseño)",
+      "short_name": "Construcción Tramo San Buenaventura – Tumupasa (EDTP Actualización)",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "483187441.61",
+      "funding_source": "ABC (administración directa)",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 40 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "ABEL ITURRALDE",
+    "provinces": [
+      "ABEL ITURRALDE"
+    ],
+    "municipalities": [
+      {
+        "name": "San Buenaventura",
+        "province": "ABEL ITURRALDE"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 8,
+    "original": {
+      "A": "ABC-058",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP14: Ixiamas – Chive/Tumupasa – Azariamas",
+      "E": "Conser. Tramo LP14: Ixiamas – Chive/Tumupasa – Azariamas",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Abel Iturralde",
+      "L": "Abel Iturralde",
+      "M": "Ixiamas",
+      "N": "Municipal",
+      "O": "1704961.1",
+      "P": "248536.60349854227",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 70 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-058",
+      "name": "Conser. Tramo LP14: Ixiamas – Chive/Tumupasa – Azariamas",
+      "short_name": "Conser. Tramo LP14: Ixiamas – Chive/Tumupasa – Azariamas",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "1704961.10",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 70 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "ABEL ITURRALDE",
+    "provinces": [
+      "ABEL ITURRALDE"
+    ],
+    "municipalities": [
+      {
+        "name": "Ixiamas",
+        "province": "ABEL ITURRALDE"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 9,
+    "original": {
+      "A": "ABC-060",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP02R (Sub tramo 2: Tumupasa – Ixiamas)",
+      "E": "Conser. Tramo LP02R (Sub tramo 2: Tumupasa – Ixiamas)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Abel Iturralde",
+      "L": "Abel Iturralde",
+      "M": "San Buenaventura, Ixiamas",
+      "N": "Multimunicipal",
+      "O": "1434487.89",
+      "P": "209109.0218658892",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Concluido",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 70 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-060",
+      "name": "Conser. Tramo LP02R (Sub tramo 2: Tumupasa – Ixiamas)",
+      "short_name": "Conser. Tramo LP02R (Sub tramo 2: Tumupasa – Ixiamas)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Concluido",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "1434487.89",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 70 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "ABEL ITURRALDE",
+    "provinces": [
+      "ABEL ITURRALDE"
+    ],
+    "municipalities": [
+      {
+        "name": "San Buenaventura",
+        "province": "ABEL ITURRALDE"
+      },
+      {
+        "name": "Ixiamas",
+        "province": "ABEL ITURRALDE"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 10,
+    "original": {
+      "A": "ABC-059",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP02R: Cr. Rt. Rurrenabaque – Tumupasa – Ixiamas (Sub tramo 1: San Buenaventura – Tumupasa)",
+      "E": "Conser. Tramo LP02R: Cr. Rt. Rurrenabaque – Tumupasa – Ixiamas (Sub tramo 1)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Abel Iturralde",
+      "L": "Abel Iturralde",
+      "M": "San Buenaventura",
+      "N": "Municipal",
+      "O": "1399974.89",
+      "P": "204077.97230320697",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Concluido",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 70 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-059",
+      "name": "Conser. Tramo LP02R: Cr. Rt. Rurrenabaque – Tumupasa – Ixiamas (Sub tramo 1: San Buenaventura – Tumupasa)",
+      "short_name": "Conser. Tramo LP02R: Cr. Rt. Rurrenabaque – Tumupasa – Ixiamas (Sub tramo 1)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Concluido",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "1399974.89",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 70 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "ABEL ITURRALDE",
+    "provinces": [
+      "ABEL ITURRALDE"
+    ],
+    "municipalities": [
+      {
+        "name": "San Buenaventura",
+        "province": "ABEL ITURRALDE"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 11,
+    "original": {
+      "A": "ABC-026",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción Carretera Patacamaya – Corocoro",
+      "E": "Construcción Carretera Patacamaya – Corocoro",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Aroma",
+      "L": "Aroma, Pacajes",
+      "M": "Patacamaya, Corocoro",
+      "N": "Multiprovincial",
+      "O": "699279539.28999996",
+      "P": "101935792.89941689",
+      "Q": "N/D",
+      "R": "TGN",
+      "S": "Se deberá iniciar la priorización sectorial y gestión de financiamiento",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 44 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-026",
+      "name": "Construcción Carretera Patacamaya – Corocoro",
+      "short_name": "Construcción Carretera Patacamaya – Corocoro",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Se deberá iniciar la priorización sectorial y gestión de financiamiento",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "699279539.29",
+      "funding_source": "TGN",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 44 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "AROMA",
+    "provinces": [
+      "AROMA",
+      "PACAJES"
+    ],
+    "municipalities": [
+      {
+        "name": "Patacamaya",
+        "province": "AROMA"
+      },
+      {
+        "name": "Corocoro",
+        "province": "PACAJES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 12,
+    "original": {
+      "A": "ABC-084",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conservación Tramo Patacamaya – Corocoro – Nazacara",
+      "E": "Conservación Tramo Patacamaya – Corocoro – Nazacara",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Aroma",
+      "L": "Aroma, Pacajes, Ingavi",
+      "M": "Patacamaya, Corocoro",
+      "N": "Multiprovincial",
+      "O": "15000000",
+      "P": "2186588.9212827985",
+      "Q": "N/D",
+      "R": "FONPLATA",
+      "S": "Proyecto nuevo – requerido",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 82, 84 · PNE – Nuevo proyecto de conservación"
+    },
+    "project": {
+      "source_code": "ABC-084",
+      "name": "Conservación Tramo Patacamaya – Corocoro – Nazacara",
+      "short_name": "Conservación Tramo Patacamaya – Corocoro – Nazacara",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Proyecto nuevo – requerido",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "15000000.00",
+      "funding_source": "FONPLATA",
+      "source_reference": "Agenda ABC may-2026, pág. 82, 84 · PNE – Nuevo proyecto de conservación",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "AROMA",
+    "provinces": [
+      "AROMA",
+      "PACAJES",
+      "INGAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Patacamaya",
+        "province": "AROMA"
+      },
+      {
+        "name": "Corocoro",
+        "province": "PACAJES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 13,
+    "original": {
+      "A": "ABC-081",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Tramo LP09: Sub tramo Ayo Ayo (Prog. 062+479) – Panduro (Prog. 140+000). Fase 2",
+      "E": "Rehabilitación Tramo LP09: Sub tramo Ayo Ayo – Panduro). Fase 2",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Aroma",
+      "L": "Aroma",
+      "M": "Ayo Ayo, Patacamaya",
+      "N": "Multimunicipal",
+      "O": "11212139.77",
+      "P": "1634422.7069970844",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-081",
+      "name": "Rehabilitación Tramo LP09: Sub tramo Ayo Ayo (Prog. 062+479) – Panduro (Prog. 140+000). Fase 2",
+      "short_name": "Rehabilitación Tramo LP09: Sub tramo Ayo Ayo – Panduro). Fase 2",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "11212139.77",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "AROMA",
+    "provinces": [
+      "AROMA"
+    ],
+    "municipalities": [
+      {
+        "name": "Ayo Ayo",
+        "province": "AROMA"
+      },
+      {
+        "name": "Patacamaya",
+        "province": "AROMA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 14,
+    "original": {
+      "A": "ABC-065",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Tramo Senkata – Oruro (Sector Cruce Huayhuasi)",
+      "E": "Rehabilitación Tramo Senkata – Oruro (Sector Cruce Huayhuasi)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Aroma",
+      "L": "Aroma",
+      "M": "Calamarca",
+      "N": "Municipal",
+      "O": "4149750.48",
+      "P": "604919.89504373178",
+      "Q": "N/D",
+      "R": "TGN",
+      "S": "Inscripción POA 2026",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 71, 76 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-065",
+      "name": "Rehabilitación Tramo Senkata – Oruro (Sector Cruce Huayhuasi)",
+      "short_name": "Rehabilitación Tramo Senkata – Oruro (Sector Cruce Huayhuasi)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Inscripción POA 2026",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "4149750.48",
+      "funding_source": "TGN",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 76 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "AROMA",
+    "provinces": [
+      "AROMA"
+    ],
+    "municipalities": [
+      {
+        "name": "Calamarca",
+        "province": "AROMA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 15,
+    "original": {
+      "A": "ABC-011",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción Carretera Escoma – Charazani (Tramo II: Pacobamba – Charazani)",
+      "E": "Construcción Carretera Escoma – Charazani (Tramo II: Pacobamba – Charazani)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra",
+      "M": "Charazani",
+      "N": "Municipal",
+      "O": "434238000",
+      "P": "63300000",
+      "Q": "N/D",
+      "R": "EXIMBANK Corea",
+      "S": "Actualización del estudio por la supervisión (Subproducto 1); luego licitación de obra",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 24 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-011",
+      "name": "Construcción Carretera Escoma – Charazani (Tramo II: Pacobamba – Charazani)",
+      "short_name": "Construcción Carretera Escoma – Charazani (Tramo II: Pacobamba – Charazani)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Actualización del estudio por la supervisión (Subproducto 1); luego licitación de obra",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "434238000.00",
+      "funding_source": "EXIMBANK Corea",
+      "source_reference": "Agenda ABC may-2026, pág. 24 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En contratación"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 16,
+    "original": {
+      "A": "ABC-031",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Servicios de Consultoría (Supervisión) del Proyecto de Construcción Carretera Escoma – Charazani (Sección Pacobamba – Charazani)",
+      "E": "Consultoría (Supervisión) - Construcción Carretera Escoma – Charazani (Sección Pacobamba – Charazani)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Estudio / supervisión",
+      "I": "Preinversión",
+      "J": "Nuevo",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra",
+      "M": "Charazani",
+      "N": "Municipal",
+      "O": "39763499.990000002",
+      "P": "5796428.5699708452",
+      "Q": "N/D",
+      "R": "EXIMBANK Corea",
+      "S": "Gestiones para el cierre de la actualización y licitación de la supervisión",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 33, 36 · En gestión de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-031",
+      "name": "Servicios de Consultoría (Supervisión) del Proyecto de Construcción Carretera Escoma – Charazani (Sección Pacobamba – Charazani)",
+      "short_name": "Consultoría (Supervisión) - Construcción Carretera Escoma – Charazani (Sección Pacobamba – Charazani)",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Preinversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Gestiones para el cierre de la actualización y licitación de la supervisión",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "39763499.99",
+      "funding_source": "EXIMBANK Corea",
+      "source_reference": "Agenda ABC may-2026, pág. 33, 36 · En gestión de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Estudio / supervisión",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 17,
+    "original": {
+      "A": "ABC-063",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Tramo Charazani – Apolo (Tramo III)",
+      "E": "Rehabilitación Tramo Charazani – Apolo (Tramo III)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra, Franz Tamayo",
+      "M": "Charazani, Apolo",
+      "N": "Multiprovincial",
+      "O": "23072656.140000001",
+      "P": "3363360.9533527698",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 71, 74 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-063",
+      "name": "Rehabilitación Tramo Charazani – Apolo (Tramo III)",
+      "short_name": "Rehabilitación Tramo Charazani – Apolo (Tramo III)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "23072656.14",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 74 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "En ejecución"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA",
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      },
+      {
+        "name": "Apolo",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 18,
+    "original": {
+      "A": "ABC-061",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Tramo Charazani – Apolo (Tramo I) 191+000 a 196+000",
+      "E": "Rehabilitación Tramo Charazani – Apolo (Tramo I) 191+000 a 196+000",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra, Franz Tamayo",
+      "M": "Charazani, Apolo",
+      "N": "Multiprovincial",
+      "O": "17873754.27",
+      "P": "2605503.5379008744",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 71-72 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-061",
+      "name": "Rehabilitación Tramo Charazani – Apolo (Tramo I) 191+000 a 196+000",
+      "short_name": "Rehabilitación Tramo Charazani – Apolo (Tramo I) 191+000 a 196+000",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "17873754.27",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71-72 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "En ejecución"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA",
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      },
+      {
+        "name": "Apolo",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 19,
+    "original": {
+      "A": "ABC-041",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehab. Charazani – Apolo (Tramo 2)",
+      "E": "Rehab. Charazani – Apolo (Tramo 2)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra, Franz Tamayo",
+      "M": "Charazani, Apolo",
+      "N": "Multiprovincial",
+      "O": "17794106.489999998",
+      "P": "2593893.0743440231",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 57 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-041",
+      "name": "Rehab. Charazani – Apolo (Tramo 2)",
+      "short_name": "Rehab. Charazani – Apolo (Tramo 2)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "17794106.49",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 57 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "En ejecución"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA",
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      },
+      {
+        "name": "Apolo",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 20,
+    "original": {
+      "A": "ABC-062",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Tramo Charazani – Apolo (Tramo II) 196+000 a 254+500",
+      "E": "Rehabilitación Tramo Charazani – Apolo (Tramo II) 196+000 a 254+500",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra, Franz Tamayo",
+      "M": "Charazani, Apolo",
+      "N": "Multiprovincial",
+      "O": "17794106.489999998",
+      "P": "2593893.0743440231",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 71, 73 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-062",
+      "name": "Rehabilitación Tramo Charazani – Apolo (Tramo II) 196+000 a 254+500",
+      "short_name": "Rehabilitación Tramo Charazani – Apolo (Tramo II) 196+000 a 254+500",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "17794106.49",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 73 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "En ejecución"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA",
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      },
+      {
+        "name": "Apolo",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 21,
+    "original": {
+      "A": "ABC-039",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP05: Charazani – Cruce Apolo – Azariamas (Sub tramo 1: Charazani – Cruce Apolo)",
+      "E": "Tramo LP05: Charazani – Cruce Apolo – Azariamas (Sub tramo 1)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra, Franz Tamayo",
+      "M": "Charazani, Apolo",
+      "N": "Multiprovincial",
+      "O": "3299567.99",
+      "P": "480986.58746355685",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 56 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-039",
+      "name": "Tramo LP05: Charazani – Cruce Apolo – Azariamas (Sub tramo 1: Charazani – Cruce Apolo)",
+      "short_name": "Tramo LP05: Charazani – Cruce Apolo – Azariamas (Sub tramo 1)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "3299567.99",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 56 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA",
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      },
+      {
+        "name": "Apolo",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 22,
+    "original": {
+      "A": "ABC-033",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP02 Escoma – Charazani (Sub tramo Pacobamba – Charazani)",
+      "E": "Tramo LP02 Escoma – Charazani (Sub tramo Pacobamba – Charazani)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Bautista Saavedra",
+      "L": "Bautista Saavedra",
+      "M": "Charazani",
+      "N": "Municipal",
+      "O": "1193077.29",
+      "P": "173917.972303207",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Provisional",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 50 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-033",
+      "name": "Tramo LP02 Escoma – Charazani (Sub tramo Pacobamba – Charazani)",
+      "short_name": "Tramo LP02 Escoma – Charazani (Sub tramo Pacobamba – Charazani)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Provisional",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "1193077.29",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 50 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "BAUTISTA SAAVEDRA",
+    "provinces": [
+      "BAUTISTA SAAVEDRA"
+    ],
+    "municipalities": [
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 23,
+    "original": {
+      "A": "ABC-006",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción de la Carretera Escoma – Charazani (Tramo I: Escoma – Pacobamba)",
+      "E": "Construcción de la Carretera Escoma – Charazani (Tramo I)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Camacho",
+      "L": "Camacho, Bautista Saavedra",
+      "M": "Escoma, Charazani",
+      "N": "Multiprovincial",
+      "O": "330446334.67000002",
+      "P": "48170019.631195337",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 14-15 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-006",
+      "name": "Construcción de la Carretera Escoma – Charazani (Tramo I: Escoma – Pacobamba)",
+      "short_name": "Construcción de la Carretera Escoma – Charazani (Tramo I)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "330446334.67",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 14-15 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En ejecución"
+    },
+    "main_province": "CAMACHO",
+    "provinces": [
+      "CAMACHO",
+      "BAUTISTA SAAVEDRA"
+    ],
+    "municipalities": [
+      {
+        "name": "Escoma",
+        "province": "CAMACHO"
+      },
+      {
+        "name": "Charazani",
+        "province": "BAUTISTA SAAVEDRA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 24,
+    "original": {
+      "A": "ABC-030",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción Carretera Caranavi – Guanay",
+      "E": "Construcción Carretera Caranavi – Guanay",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Caranavi",
+      "L": "Caranavi, Larecaja",
+      "M": "Caranavi, Guanay",
+      "N": "Multiprovincial",
+      "O": "1300381885.27",
+      "P": "189560041.58454809",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "Presupuesto actualizado para gestionar el inicio de la operación (misión con CAF)",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 33, 35 · En gestión de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-030",
+      "name": "Construcción Carretera Caranavi – Guanay",
+      "short_name": "Construcción Carretera Caranavi – Guanay",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Presupuesto actualizado para gestionar el inicio de la operación (misión con CAF)",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "1300381885.27",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 33, 35 · En gestión de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI",
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 25,
+    "original": {
+      "A": "ABC-014",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Proyecto Corredor Vial Oeste – Norte en Bolivia: Tramo Caranavi – Quiquibey (Donación)",
+      "E": "Proyecto Corredor Vial Oeste – Norte en Bolivia: Tramo Caranavi – Quiquibey",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Estudio / supervisión",
+      "I": "Preinversión",
+      "J": "Nuevo",
+      "K": "Caranavi",
+      "L": "Caranavi, Sud Yungas",
+      "M": "Caranavi, Alto Beni, Palos Blancos",
+      "N": "Multiprovincial",
+      "O": "20580000",
+      "P": "3000000",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En proceso de firmas del convenio de ejecución",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 28 · Estudio para elaboración"
+    },
+    "project": {
+      "source_code": "ABC-014",
+      "name": "Proyecto Corredor Vial Oeste – Norte en Bolivia: Tramo Caranavi – Quiquibey (Donación)",
+      "short_name": "Proyecto Corredor Vial Oeste – Norte en Bolivia: Tramo Caranavi – Quiquibey",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Preinversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "En proceso de firmas del convenio de ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "20580000.00",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 28 · Estudio para elaboración",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Estudio / supervisión",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Alto Beni",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Palos Blancos",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 26,
+    "original": {
+      "A": "ABC-068",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación del Viaducto Sector Abra de las Brujas (Prog. 97+930) LP06, Tramo Caranavi – Quiquibey",
+      "E": "Rehabilitación del Viaducto Sector Abra de las BrujaS, Tramo Caranavi – Quiquibey",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Caranavi",
+      "L": "Caranavi",
+      "M": "Caranavi",
+      "N": "Municipal",
+      "O": "6395288.4699999997",
+      "P": "932257.79446064134",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "Suspensión temporal",
+      "T": "Paralizado / retrasado",
+      "U": "Rojo",
+      "V": "Agenda ABC may-2026, pág. 71, 78 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-068",
+      "name": "Rehabilitación del Viaducto Sector Abra de las Brujas (Prog. 97+930) LP06, Tramo Caranavi – Quiquibey",
+      "short_name": "Rehabilitación del Viaducto Sector Abra de las BrujaS, Tramo Caranavi – Quiquibey",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Suspensión temporal",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "6395288.47",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 78 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Paralizado / retrasado"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 27,
+    "original": {
+      "A": "ABC-074",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Sub tramo Caranavi – Guanay, punto crítico Yolosani: Prog. 50+000 al 50+200",
+      "E": "Sub tramo Caranavi – Guanay, punto crítico Yolosani",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Caranavi",
+      "L": "Caranavi",
+      "M": "Caranavi",
+      "N": "Municipal",
+      "O": "3500000",
+      "P": "510204.08163265302",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-074",
+      "name": "Sub tramo Caranavi – Guanay, punto crítico Yolosani: Prog. 50+000 al 50+200",
+      "short_name": "Sub tramo Caranavi – Guanay, punto crítico Yolosani",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "3500000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 28,
+    "original": {
+      "A": "ABC-018",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "EDTP Construcción Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen",
+      "E": "EDTP Construcción Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Estudio / supervisión",
+      "I": "Preinversión",
+      "J": "Continuidad",
+      "K": "Caranavi",
+      "L": "Caranavi, Sud Yungas",
+      "M": "Alto Beni, Palos Blancos",
+      "N": "Multiprovincial",
+      "O": "3476589.29",
+      "P": "506791.44169096206",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-018",
+      "name": "EDTP Construcción Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen",
+      "short_name": "EDTP Construcción Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Preinversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "3476589.29",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Estudio / supervisión",
+      "project_status": "En ejecución"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Alto Beni",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Palos Blancos",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 29,
+    "original": {
+      "A": "ABC-043",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP06 (Sub tramo II: Caranavi – Río Alto Beni)",
+      "E": "Tramo LP06 (Sub tramo II: Caranavi – Río Alto Beni)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Caranavi",
+      "L": "Caranavi",
+      "M": "Caranavi, Alto Beni",
+      "N": "Multimunicipal",
+      "O": "3099914.94",
+      "P": "451882.64431486878",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 59 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-043",
+      "name": "Tramo LP06 (Sub tramo II: Caranavi – Río Alto Beni)",
+      "short_name": "Tramo LP06 (Sub tramo II: Caranavi – Río Alto Beni)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "3099914.94",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 59 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Alto Beni",
+        "province": "CARANAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 30,
+    "original": {
+      "A": "ABC-045",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP07: Caranavi – Cruce Apolo (Sub tramo Caranavi – Guanay)",
+      "E": "Tramo LP07: Caranavi – Cruce Apolo (Sub tramo Caranavi – Guanay)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Caranavi",
+      "L": "Caranavi, Larecaja",
+      "M": "Caranavi, Guanay",
+      "N": "Multiprovincial",
+      "O": "2967272.72",
+      "P": "432547.04373177845",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 61 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-045",
+      "name": "Tramo LP07: Caranavi – Cruce Apolo (Sub tramo Caranavi – Guanay)",
+      "short_name": "Tramo LP07: Caranavi – Cruce Apolo (Sub tramo Caranavi – Guanay)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "2967272.72",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 61 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI",
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 31,
+    "original": {
+      "A": "ABC-044",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP06 (Sub tramo Río Alto Beni – Quiquibey)",
+      "E": "Tramo LP06 (Sub tramo Río Alto Beni – Quiquibey)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Caranavi",
+      "L": "Caranavi, Sud Yungas",
+      "M": "Alto Beni, Palos Blancos",
+      "N": "Multiprovincial",
+      "O": "1199810.8999999999",
+      "P": "174899.54810495625",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 60 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-044",
+      "name": "Tramo LP06 (Sub tramo Río Alto Beni – Quiquibey)",
+      "short_name": "Tramo LP06 (Sub tramo Río Alto Beni – Quiquibey)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "1199810.90",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 60 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Alto Beni",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Palos Blancos",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 32,
+    "original": {
+      "A": "ABC-019",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Supervisión Paquete 4: EDTP Const. Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen; Const. Puente Sagrado Corazón",
+      "E": "Supervisión EDTP Const. Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen; Const. Puente Sagrado Corazón",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Estudio / supervisión",
+      "I": "Preinversión",
+      "J": "Continuidad",
+      "K": "Caranavi",
+      "L": "Caranavi, Sud Yungas",
+      "M": "Alto Beni, Palos Blancos",
+      "N": "Multiprovincial",
+      "O": "899658",
+      "P": "131145.48104956269",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-019",
+      "name": "Supervisión Paquete 4: EDTP Const. Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen; Const. Puente Sagrado Corazón",
+      "short_name": "Supervisión EDTP Const. Puentes Integración Alto Beni – Palos Blancos – Remolinos – Puerto Carmen; Const. Puente Sagrado Corazón",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Preinversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "899658.00",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Estudio / supervisión",
+      "project_status": "En ejecución"
+    },
+    "main_province": "CARANAVI",
+    "provinces": [
+      "CARANAVI",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Alto Beni",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Palos Blancos",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 33,
+    "original": {
+      "A": "ABC-083",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conservación Tramo Pumasani – Qutapampa – Ucha Ucha – Ulla Ulla – Huacochani – Hichocollo – Antaquilla – Suches – Hito 19",
+      "E": "Conservación Tramo Pumasani – Qutapampa – Ucha Ucha – Ulla Ulla",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Franz Tamayo",
+      "L": "Franz Tamayo",
+      "M": "Pelechuco",
+      "N": "Municipal",
+      "O": "7200000",
+      "P": "1049562.6822157435",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "Proyecto nuevo – requerido",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 82-83 · PNE – Nuevo proyecto de conservación"
+    },
+    "project": {
+      "source_code": "ABC-083",
+      "name": "Conservación Tramo Pumasani – Qutapampa – Ucha Ucha – Ulla Ulla – Huacochani – Hichocollo – Antaquilla – Suches – Hito 19",
+      "short_name": "Conservación Tramo Pumasani – Qutapampa – Ucha Ucha – Ulla Ulla",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Proyecto nuevo – requerido",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "7200000.00",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 82-83 · PNE – Nuevo proyecto de conservación",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "FRANZ TAMAYO",
+    "provinces": [
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Pelechuco",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 34,
+    "original": {
+      "A": "ABC-040",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP05 (Sub tramo 2: Cruce Apolo – Azariamas)",
+      "E": "Tramo LP05 (Sub tramo 2: Cruce Apolo – Azariamas)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Franz Tamayo",
+      "L": "Franz Tamayo",
+      "M": "Apolo",
+      "N": "Municipal",
+      "O": "1496771.16",
+      "P": "218188.2157434402",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 57 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-040",
+      "name": "Tramo LP05 (Sub tramo 2: Cruce Apolo – Azariamas)",
+      "short_name": "Tramo LP05 (Sub tramo 2: Cruce Apolo – Azariamas)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "1496771.16",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 57 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "FRANZ TAMAYO",
+    "provinces": [
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Apolo",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 35,
+    "original": {
+      "A": "ABC-002",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción Carretera Doble Vía Río Seco – Desaguadero (Tramo V: Wilacollo – Desaguadero)",
+      "E": "Construcción Carretera Doble Vía Río Seco – Desaguadero (Tramo V)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Ingavi",
+      "L": "Ingavi",
+      "M": "Guaqui, Desaguadero",
+      "N": "Multimunicipal",
+      "O": "721006044.91999996",
+      "P": "105102921.99999999",
+      "Q": "N/D",
+      "R": "EXIMBANK Corea",
+      "S": "Pendiente aprobación del RFP para licitación de la supervisión",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 6-7 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-002",
+      "name": "Construcción Carretera Doble Vía Río Seco – Desaguadero (Tramo V: Wilacollo – Desaguadero)",
+      "short_name": "Construcción Carretera Doble Vía Río Seco – Desaguadero (Tramo V)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Pendiente aprobación del RFP para licitación de la supervisión",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "721006044.92",
+      "funding_source": "EXIMBANK Corea",
+      "source_reference": "Agenda ABC may-2026, pág. 6-7 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En contratación"
+    },
+    "main_province": "INGAVI",
+    "provinces": [
+      "INGAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Puerto Guaqui",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Desaguadero",
+        "province": "INGAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 36,
+    "original": {
+      "A": "ABC-008",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción Carretera Botijlaca – Charaña (Tramo I: Botijlaca – Caquiaviri)",
+      "E": "Construcción Carretera Botijlaca – Charaña (Tramo I: Botijlaca – Caquiaviri)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Ingavi",
+      "L": "Ingavi, Pacajes",
+      "M": "Viacha, Caquiaviri",
+      "N": "Multiprovincial",
+      "O": "259176606",
+      "P": "37780846.35568513",
+      "Q": "N/D",
+      "R": "BID",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 18-19 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-008",
+      "name": "Construcción Carretera Botijlaca – Charaña (Tramo I: Botijlaca – Caquiaviri)",
+      "short_name": "Construcción Carretera Botijlaca – Charaña (Tramo I: Botijlaca – Caquiaviri)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "259176606.00",
+      "funding_source": "BID",
+      "source_reference": "Agenda ABC may-2026, pág. 18-19 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En ejecución"
+    },
+    "main_province": "INGAVI",
+    "provinces": [
+      "INGAVI",
+      "PACAJES"
+    ],
+    "municipalities": [
+      {
+        "name": "Viacha",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Caquiaviri",
+        "province": "PACAJES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 37,
+    "original": {
+      "A": "ABC-082",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación del Tramo LP11: Viacha – Hito IV, Sector Viacha – Rieles: Prog. 37+780 al 49+100",
+      "E": "Rehabilitación del Tramo LP11: Viacha – Hito IV, Sector Viacha – Rieles",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Ingavi",
+      "L": "Ingavi",
+      "M": "Viacha",
+      "N": "Municipal",
+      "O": "12500000",
+      "P": "1822157.4344023322",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-082",
+      "name": "Rehabilitación del Tramo LP11: Viacha – Hito IV, Sector Viacha – Rieles: Prog. 37+780 al 49+100",
+      "short_name": "Rehabilitación del Tramo LP11: Viacha – Hito IV, Sector Viacha – Rieles",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "12500000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "INGAVI",
+    "provinces": [
+      "INGAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Viacha",
+        "province": "INGAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 38,
+    "original": {
+      "A": "ABC-056",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP11: Viacha – Hito IV (Subtramo Viacha – Santiago de Machaca)",
+      "E": "Conser. Tramo LP11: Viacha – Hito IV (Subtramo Viacha – Santiago de Machaca)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Ingavi",
+      "L": "Ingavi, José Manuel Pando",
+      "M": "Viacha, Jesús de Machaca, Santiago de Machaca",
+      "N": "Multiprovincial",
+      "O": "1666333.78",
+      "P": "242905.79883381922",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 68 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-056",
+      "name": "Conser. Tramo LP11: Viacha – Hito IV (Subtramo Viacha – Santiago de Machaca)",
+      "short_name": "Conser. Tramo LP11: Viacha – Hito IV (Subtramo Viacha – Santiago de Machaca)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "1666333.78",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 68 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "INGAVI",
+    "provinces": [
+      "INGAVI",
+      "JOSÉ MANUEL PANDO"
+    ],
+    "municipalities": [
+      {
+        "name": "Viacha",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Jesús de Machaca",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Santiago de Machaca",
+        "province": "JOSÉ MANUEL PANDO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 39,
+    "original": {
+      "A": "ABC-055",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP10: Viacha – Charaña",
+      "E": "Conser. Tramo LP10: Viacha – Charaña",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Ingavi",
+      "L": "Ingavi, Pacajes",
+      "M": "Viacha, Caquiaviri, Charaña",
+      "N": "Multiprovincial",
+      "O": "1424170.98",
+      "P": "207605.09912536442",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En proceso de entrega provisional",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 67 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-055",
+      "name": "Conser. Tramo LP10: Viacha – Charaña",
+      "short_name": "Conser. Tramo LP10: Viacha – Charaña",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En proceso de entrega provisional",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "1424170.98",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 67 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "INGAVI",
+    "provinces": [
+      "INGAVI",
+      "PACAJES"
+    ],
+    "municipalities": [
+      {
+        "name": "Viacha",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Caquiaviri",
+        "province": "PACAJES"
+      },
+      {
+        "name": "Charaña",
+        "province": "PACAJES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 40,
+    "original": {
+      "A": "ABC-004",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción del Puente Sacambaya y sus Accesos RVF 25",
+      "E": "Construcción del Puente Sacambaya y sus Accesos RVF 25",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Inquisivi",
+      "L": "Inquisivi",
+      "M": "Inquisivi (límite con Cochabamba)",
+      "N": "Municipal",
+      "O": "179183640.84",
+      "P": "26120064.262390669",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución (actividades paralizadas)",
+      "T": "Paralizado / retrasado",
+      "U": "Rojo",
+      "V": "Agenda ABC may-2026, pág. 10-11 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-004",
+      "name": "Construcción del Puente Sacambaya y sus Accesos RVF 25",
+      "short_name": "Construcción del Puente Sacambaya y sus Accesos RVF 25",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución (actividades paralizadas)",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "179183640.84",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 10-11 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Paralizado / retrasado"
+    },
+    "main_province": "INQUISIVI",
+    "provinces": [
+      "INQUISIVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Inquisivi",
+        "province": "INQUISIVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 41,
+    "original": {
+      "A": "ABC-007",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción Carretera Nazacara – Hito IV (Tramo III: Santiago de Machaca – Hito IV)",
+      "E": "Construcción Carretera Nazacara – Hito IV (Tramo III)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "José Manuel Pando",
+      "L": "José Manuel Pando",
+      "M": "Santiago de Machaca",
+      "N": "Municipal",
+      "O": "262141554",
+      "P": "38213054.518950433",
+      "Q": "N/D",
+      "R": "BID",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 16-17 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-007",
+      "name": "Construcción Carretera Nazacara – Hito IV (Tramo III: Santiago de Machaca – Hito IV)",
+      "short_name": "Construcción Carretera Nazacara – Hito IV (Tramo III)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "262141554.00",
+      "funding_source": "BID",
+      "source_reference": "Agenda ABC may-2026, pág. 16-17 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En ejecución"
+    },
+    "main_province": "JOSÉ MANUEL PANDO",
+    "provinces": [
+      "JOSÉ MANUEL PANDO"
+    ],
+    "municipalities": [
+      {
+        "name": "Santiago de Machaca",
+        "province": "JOSÉ MANUEL PANDO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 42,
+    "original": {
+      "A": "ABC-023",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción Carretera Guanay – Chimate",
+      "E": "Construcción Carretera Guanay – Chimate",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Guanay, Tipuani",
+      "N": "Multimunicipal",
+      "O": "1559943030.97",
+      "P": "227396943.29008746",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "Se remitió priorización sectorial",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 41 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-023",
+      "name": "Construcción Carretera Guanay – Chimate",
+      "short_name": "Construcción Carretera Guanay – Chimate",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Se remitió priorización sectorial",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "1559943030.97",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 41 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      },
+      {
+        "name": "Tipuani",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 43,
+    "original": {
+      "A": "ABC-024",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción Carretera Chimate – Mapiri",
+      "E": "Construcción Carretera Chimate – Mapiri",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Tipuani, Mapiri",
+      "N": "Multimunicipal",
+      "O": "599136136.11000001",
+      "P": "87337629.170553938",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "Se remitió priorización sectorial",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 42 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-024",
+      "name": "Construcción Carretera Chimate – Mapiri",
+      "short_name": "Construcción Carretera Chimate – Mapiri",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Se remitió priorización sectorial",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "599136136.11",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 42 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Tipuani",
+        "province": "LARECAJA"
+      },
+      {
+        "name": "Mapiri",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 44,
+    "original": {
+      "A": "ABC-020",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción de Puentes para la Red Vial Fundamental N° 26 (Puentes Charoplaya, Chorondo, Yanamayu, Achiquiri)",
+      "E": "Construcción Puentes Charoplaya, Chorondo, Yanamayu, Achiquiri)",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Guanay, Mapiri",
+      "N": "Multimunicipal",
+      "O": "160501445.55000001",
+      "P": "23396712.179300293",
+      "Q": "N/D",
+      "R": "BID",
+      "S": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37-38 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-020",
+      "name": "Construcción de Puentes para la Red Vial Fundamental N° 26 (Puentes Charoplaya, Chorondo, Yanamayu, Achiquiri)",
+      "short_name": "Construcción Puentes Charoplaya, Chorondo, Yanamayu, Achiquiri)",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "160501445.55",
+      "funding_source": "BID",
+      "source_reference": "Agenda ABC may-2026, pág. 37-38 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      },
+      {
+        "name": "Mapiri",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 45,
+    "original": {
+      "A": "ABC-005",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción Puente Mapiri y sus Accesos",
+      "E": "Construcción Puente Mapiri y sus Accesos",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Mapiri",
+      "N": "Municipal",
+      "O": "45905738.549999997",
+      "P": "6691798.6224489789",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución (paralización temporal desde dic-2025)",
+      "T": "Paralizado / retrasado",
+      "U": "Rojo",
+      "V": "Agenda ABC may-2026, pág. 12-13 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-005",
+      "name": "Construcción Puente Mapiri y sus Accesos",
+      "short_name": "Construcción Puente Mapiri y sus Accesos",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución (paralización temporal desde dic-2025)",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "45905738.55",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 12-13 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Paralizado / retrasado"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Mapiri",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 46,
+    "original": {
+      "A": "ABC-048",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP07 (Sub tramo Mapiri – Cruce Apolo)",
+      "E": "Tramo LP07 (Sub tramo Mapiri – Cruce Apolo)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Larecaja",
+      "L": "Larecaja, Franz Tamayo",
+      "M": "Mapiri, Apolo",
+      "N": "Multiprovincial",
+      "O": "3000000",
+      "P": "437317.78425655974",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En licitación",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 48, 62 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-048",
+      "name": "Tramo LP07 (Sub tramo Mapiri – Cruce Apolo)",
+      "short_name": "Tramo LP07 (Sub tramo Mapiri – Cruce Apolo)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "En licitación",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "3000000.00",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 62 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En contratación"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA",
+      "FRANZ TAMAYO"
+    ],
+    "municipalities": [
+      {
+        "name": "Mapiri",
+        "province": "LARECAJA"
+      },
+      {
+        "name": "Apolo",
+        "province": "FRANZ TAMAYO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 47,
+    "original": {
+      "A": "ABC-072",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Sub tramo Guanay – Mapiri: Prog. 71+500 al 165+000",
+      "E": "Rehabilitación Sub tramo Guanay – Mapiri",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Guanay, Mapiri",
+      "N": "Multimunicipal",
+      "O": "3000000",
+      "P": "437317.78425655974",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-072",
+      "name": "Rehabilitación Sub tramo Guanay – Mapiri: Prog. 71+500 al 165+000",
+      "short_name": "Rehabilitación Sub tramo Guanay – Mapiri",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "3000000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      },
+      {
+        "name": "Mapiri",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 48,
+    "original": {
+      "A": "ABC-073",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Sub tramo Mapiri – Cruce Apolo I: Prog. 250+000 al 250+200",
+      "E": "Rehabilitación Sub tramo Mapiri – Cruce Apolo I",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Mapiri",
+      "N": "Municipal",
+      "O": "3000000",
+      "P": "437317.78425655974",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-073",
+      "name": "Rehabilitación Sub tramo Mapiri – Cruce Apolo I: Prog. 250+000 al 250+200",
+      "short_name": "Rehabilitación Sub tramo Mapiri – Cruce Apolo I",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "3000000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Mapiri",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 49,
+    "original": {
+      "A": "ABC-015",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "EDTP \"Construcción Puente Guanay\"",
+      "E": "EDTP \"Construcción Puente Guanay\"",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Estudio / supervisión",
+      "I": "Preinversión",
+      "J": "Continuidad",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Guanay",
+      "N": "Municipal",
+      "O": "2276993",
+      "P": "331923.17784256558",
+      "Q": "N/D",
+      "R": "BM",
+      "S": "Concluido",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-015",
+      "name": "EDTP \"Construcción Puente Guanay\"",
+      "short_name": "EDTP \"Construcción Puente Guanay\"",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Preinversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Concluido",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "2276993.00",
+      "funding_source": "BM",
+      "source_reference": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Estudio / supervisión",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 50,
+    "original": {
+      "A": "ABC-047",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Atención a sectores puntuales Tramo LP07 Guanay – Mapiri (Sector La Aguada)",
+      "E": "Atención a sectores puntuales Tramo LP07 Guanay – Mapiri (Sector La Aguada)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Guanay",
+      "N": "Municipal",
+      "O": "999751.73",
+      "P": "145736.40379008747",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Con entrega definitiva",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 62 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-047",
+      "name": "Atención a sectores puntuales Tramo LP07 Guanay – Mapiri (Sector La Aguada)",
+      "short_name": "Atención a sectores puntuales Tramo LP07 Guanay – Mapiri (Sector La Aguada)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Con entrega definitiva",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "999751.73",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 62 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 51,
+    "original": {
+      "A": "ABC-046",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP07 (Sub tramo Guanay – Mapiri)",
+      "E": "Tramo LP07 (Sub tramo Guanay – Mapiri)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Larecaja",
+      "L": "Larecaja",
+      "M": "Guanay, Mapiri",
+      "N": "Multimunicipal",
+      "O": "0",
+      "P": "0",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En licitación",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 47, 62 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-046",
+      "name": "Tramo LP07 (Sub tramo Guanay – Mapiri)",
+      "short_name": "Tramo LP07 (Sub tramo Guanay – Mapiri)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "En licitación",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "0.00",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 62 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En contratación"
+    },
+    "main_province": "LARECAJA",
+    "provinces": [
+      "LARECAJA"
+    ],
+    "municipalities": [
+      {
+        "name": "Guanay",
+        "province": "LARECAJA"
+      },
+      {
+        "name": "Mapiri",
+        "province": "LARECAJA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 52,
+    "original": {
+      "A": "ABC-066",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Puente Palcoco – Doble Vía Río Seco Huarina, Prog. 30+311, Ruta F2",
+      "E": "Rehabilitación Puente Palcoco – Doble Vía Río Seco Huarina",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Los Andes",
+      "L": "Los Andes",
+      "M": "Batallas",
+      "N": "Municipal",
+      "O": "3292844.14",
+      "P": "480006.43440233235",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 71, 77 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-066",
+      "name": "Rehabilitación Puente Palcoco – Doble Vía Río Seco Huarina, Prog. 30+311, Ruta F2",
+      "short_name": "Rehabilitación Puente Palcoco – Doble Vía Río Seco Huarina",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "3292844.14",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 77 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "En ejecución"
+    },
+    "main_province": "LOS ANDES",
+    "provinces": [
+      "LOS ANDES"
+    ],
+    "municipalities": [
+      {
+        "name": "Batallas",
+        "province": "LOS ANDES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 53,
+    "original": {
+      "A": "ABC-070",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Tiquina – Kasani, Sub tramo Tiquina – Kasani: Prog. 0+000 al 47+500",
+      "E": "Rehabilitación Tiquina – Kasani, Sub tramo Tiquina – Kasani",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Manco Kapac",
+      "L": "Manco Kapac",
+      "M": "San Pedro de Tiquina, Copacabana",
+      "N": "Multimunicipal",
+      "O": "13000000",
+      "P": "1895043.7317784256",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-070",
+      "name": "Rehabilitación Tiquina – Kasani, Sub tramo Tiquina – Kasani: Prog. 0+000 al 47+500",
+      "short_name": "Rehabilitación Tiquina – Kasani, Sub tramo Tiquina – Kasani",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "13000000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "MANCO KAPAC",
+    "provinces": [
+      "MANCO KAPAC"
+    ],
+    "municipalities": [
+      {
+        "name": "San Pedro de Tiquina",
+        "province": "MANCO KAPAC"
+      },
+      {
+        "name": "Copacabana",
+        "province": "MANCO KAPAC"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 54,
+    "original": {
+      "A": "ABC-016",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "EDTP Construcción Puente Vehicular Tiquina (Estudio de actualización)",
+      "E": "EDTP Construcción Puente Vehicular Tiquina (Estudio de actualización)",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Estudio / supervisión",
+      "I": "Preinversión",
+      "J": "Continuidad",
+      "K": "Manco Kapac",
+      "L": "Manco Kapac",
+      "M": "San Pedro de Tiquina",
+      "N": "Municipal",
+      "O": "8497995",
+      "P": "1238774.7813411078",
+      "Q": "N/D",
+      "R": "TGN",
+      "S": "Paralizado",
+      "T": "Paralizado / retrasado",
+      "U": "Rojo",
+      "V": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-016",
+      "name": "EDTP Construcción Puente Vehicular Tiquina (Estudio de actualización)",
+      "short_name": "EDTP Construcción Puente Vehicular Tiquina (Estudio de actualización)",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Preinversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Paralizado",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "8497995.00",
+      "funding_source": "TGN",
+      "source_reference": "Agenda ABC may-2026, pág. 29 · Estudio en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Estudio / supervisión",
+      "project_status": "Paralizado / retrasado"
+    },
+    "main_province": "MANCO KAPAC",
+    "provinces": [
+      "MANCO KAPAC"
+    ],
+    "municipalities": [
+      {
+        "name": "San Pedro de Tiquina",
+        "province": "MANCO KAPAC"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 55,
+    "original": {
+      "A": "ABC-035",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Tiquina – Kasani)",
+      "E": "Tramo LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Tiquina – Kasani)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Manco Kapac",
+      "L": "Manco Kapac",
+      "M": "San Pedro de Tiquina, Copacabana",
+      "N": "Multimunicipal",
+      "O": "2252368.9500000002",
+      "P": "328333.66618075804",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Provisional",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 52 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-035",
+      "name": "Tramo LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Tiquina – Kasani)",
+      "short_name": "Tramo LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Tiquina – Kasani)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Provisional",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "2252368.95",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 52 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "MANCO KAPAC",
+    "provinces": [
+      "MANCO KAPAC"
+    ],
+    "municipalities": [
+      {
+        "name": "San Pedro de Tiquina",
+        "province": "MANCO KAPAC"
+      },
+      {
+        "name": "Copacabana",
+        "province": "MANCO KAPAC"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 56,
+    "original": {
+      "A": "ABC-010",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Mejoramiento y Ampliación a 8 Carriles Carretera La Paz – Oruro (Tramo Senkata – Apacheta)",
+      "E": "Mejoramiento y Ampliación a 8 Carriles Carretera La Paz – Oruro (Tramo Senkata – Apacheta)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Mejoramiento y ampliación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo",
+      "M": "El Alto",
+      "N": "Municipal",
+      "O": "339999348.35000002",
+      "P": "49562587.223032072",
+      "Q": "N/D",
+      "R": "FONPLATA",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 22-23 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-010",
+      "name": "Mejoramiento y Ampliación a 8 Carriles Carretera La Paz – Oruro (Tramo Senkata – Apacheta)",
+      "short_name": "Mejoramiento y Ampliación a 8 Carriles Carretera La Paz – Oruro (Tramo Senkata – Apacheta)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "339999348.35",
+      "funding_source": "FONPLATA",
+      "source_reference": "Agenda ABC may-2026, pág. 22-23 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Mejoramiento y ampliación",
+      "project_status": "En ejecución"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 57,
+    "original": {
+      "A": "ABC-021",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción Obras Complementarias Tramo Río Seque – La Cumbre",
+      "E": "Construcción Obras Complementarias Tramo Río Seque – La Cumbre",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Murillo",
+      "L": "Murillo",
+      "M": "La Paz",
+      "N": "Municipal",
+      "O": "137946447.02000001",
+      "P": "20108811.518950436",
+      "Q": "N/D",
+      "R": "ABC (administración directa)",
+      "S": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 39 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-021",
+      "name": "Construcción Obras Complementarias Tramo Río Seque – La Cumbre",
+      "short_name": "Construcción Obras Complementarias Tramo Río Seque – La Cumbre",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "137946447.02",
+      "funding_source": "ABC (administración directa)",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 39 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO"
+    ],
+    "municipalities": [
+      {
+        "name": "Nuestra Señora de La Paz",
+        "province": "MURILLO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 58,
+    "original": {
+      "A": "ABC-009",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción del Tramo Segundo Cruce Río Seque – La Cumbre (Fase II: Puentes Río Seque – Río Seco)",
+      "E": "Construcción del Tramo Segundo Cruce Río Seque – La Cumbre (Fase II)",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo",
+      "M": "La Paz",
+      "N": "Municipal",
+      "O": "85177598.640000001",
+      "P": "12416559.56851312",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 20-21 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-009",
+      "name": "Construcción del Tramo Segundo Cruce Río Seque – La Cumbre (Fase II: Puentes Río Seque – Río Seco)",
+      "short_name": "Construcción del Tramo Segundo Cruce Río Seque – La Cumbre (Fase II)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "85177598.64",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 20-21 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En ejecución"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO"
+    ],
+    "municipalities": [
+      {
+        "name": "Nuestra Señora de La Paz",
+        "province": "MURILLO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 59,
+    "original": {
+      "A": "ABC-012",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción de la Doble Vía Río Seco – Huarina; complementación de carril lento izquierdo prog. 2+250 al 6+250",
+      "E": "Construcción de la Doble Vía Río Seco – Huarina; complementación de carril lento izquierdo",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Murillo",
+      "L": "Murillo, Los Andes",
+      "M": "El Alto, Batallas",
+      "N": "Multiprovincial",
+      "O": "21839677.760000002",
+      "P": "3183626.4956268221",
+      "Q": "N/D",
+      "R": "TGN",
+      "S": "Licitación suspendida; solicitud de reanudación en Gerencia General",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 25 · Construcción en licitación"
+    },
+    "project": {
+      "source_code": "ABC-012",
+      "name": "Construcción de la Doble Vía Río Seco – Huarina; complementación de carril lento izquierdo prog. 2+250 al 6+250",
+      "short_name": "Construcción de la Doble Vía Río Seco – Huarina; complementación de carril lento izquierdo",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Licitación suspendida; solicitud de reanudación en Gerencia General",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "21839677.76",
+      "funding_source": "TGN",
+      "source_reference": "Agenda ABC may-2026, pág. 25 · Construcción en licitación",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En contratación"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO",
+      "LOS ANDES"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      },
+      {
+        "name": "Batallas",
+        "province": "LOS ANDES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 60,
+    "original": {
+      "A": "ABC-080",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Tramo LP09: Sub tramo Senkata (Prog. 007+800) – Ayo Ayo (Cr. Rt. a Sapahaqui: Prog. 062+479). Fase 1",
+      "E": "Rehabilitación Tramo LP09: Sub tramo Senkata – Ayo Ayo. Fase 1",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Murillo",
+      "L": "Murillo, Aroma",
+      "M": "El Alto, Calamarca, Ayo Ayo",
+      "N": "Multiprovincial",
+      "O": "12000000",
+      "P": "1749271.137026239",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-080",
+      "name": "Rehabilitación Tramo LP09: Sub tramo Senkata (Prog. 007+800) – Ayo Ayo (Cr. Rt. a Sapahaqui: Prog. 062+479). Fase 1",
+      "short_name": "Rehabilitación Tramo LP09: Sub tramo Senkata – Ayo Ayo. Fase 1",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "12000000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO",
+      "AROMA"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      },
+      {
+        "name": "Calamarca",
+        "province": "AROMA"
+      },
+      {
+        "name": "Ayo Ayo",
+        "province": "AROMA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 61,
+    "original": {
+      "A": "ABC-053",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP09: La Paz – Oruro (Autopista La Paz – El Alto / Senkata – Oruro)",
+      "E": "Conser. Tramo LP09: La Paz – Oruro (Autopista La Paz – El Alto / Senkata – Oruro)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo, Aroma",
+      "M": "El Alto, Calamarca, Patacamaya",
+      "N": "Multiprovincial",
+      "O": "9998093.5099999998",
+      "P": "1457448.0335276967",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Provisional",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 66 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-053",
+      "name": "Conser. Tramo LP09: La Paz – Oruro (Autopista La Paz – El Alto / Senkata – Oruro)",
+      "short_name": "Conser. Tramo LP09: La Paz – Oruro (Autopista La Paz – El Alto / Senkata – Oruro)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Provisional",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "9998093.51",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 66 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO",
+      "AROMA"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      },
+      {
+        "name": "Calamarca",
+        "province": "AROMA"
+      },
+      {
+        "name": "Patacamaya",
+        "province": "AROMA"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 62,
+    "original": {
+      "A": "ABC-017",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "EDTP Construcción Avenida Periférica de la Ciudad de El Alto, Tramos I, II y III",
+      "E": "EDTP Construcción Avenida Periférica de la Ciudad de El Alto, Tramos I, II y III",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Estudio / supervisión",
+      "I": "Preinversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo",
+      "M": "El Alto",
+      "N": "Municipal",
+      "O": "6437436.7400000002",
+      "P": "938401.85714285716",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución – en revisión el Subproducto 4",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 29-32 · Estudio en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-017",
+      "name": "EDTP Construcción Avenida Periférica de la Ciudad de El Alto, Tramos I, II y III",
+      "short_name": "EDTP Construcción Avenida Periférica de la Ciudad de El Alto, Tramos I, II y III",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Preinversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución – en revisión el Subproducto 4",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "6437436.74",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 29-32 · Estudio en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Estudio / supervisión",
+      "project_status": "En ejecución"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 63,
+    "original": {
+      "A": "ABC-032",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "La Paz – Unduavi – Santa Bárbara",
+      "E": "La Paz – Unduavi – Santa Bárbara",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo, Nor Yungas",
+      "M": "La Paz, Coroico",
+      "N": "Multiprovincial",
+      "O": "5441859.6399999997",
+      "P": "793273.99999999988",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 49 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-032",
+      "name": "La Paz – Unduavi – Santa Bárbara",
+      "short_name": "La Paz – Unduavi – Santa Bárbara",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "5441859.64",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 49 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO",
+      "NOR YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Nuestra Señora de La Paz",
+        "province": "MURILLO"
+      },
+      {
+        "name": "Coroico",
+        "province": "NOR YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 64,
+    "original": {
+      "A": "ABC-057",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP13: Río Seco – Desaguadero",
+      "E": "Conser. Tramo LP13: Río Seco – Desaguadero",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo, Ingavi",
+      "M": "El Alto, Laja, Tiahuanacu, Guaqui, Desaguadero",
+      "N": "Multiprovincial",
+      "O": "3657137.49",
+      "P": "533110.42128279887",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Concluido",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 69 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-057",
+      "name": "Conser. Tramo LP13: Río Seco – Desaguadero",
+      "short_name": "Conser. Tramo LP13: Río Seco – Desaguadero",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Concluido",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "3657137.49",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 69 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO",
+      "INGAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      },
+      {
+        "name": "Laja",
+        "province": "LOS ANDES"
+      },
+      {
+        "name": "Tiahuanacu",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Puerto Guaqui",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Desaguadero",
+        "province": "INGAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 65,
+    "original": {
+      "A": "ABC-075",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Reacondicionamiento de la Av. Ramiro Castillo, Sector Kalajahuira: Prog. 6+000 al 7+900",
+      "E": "Reacondicionamiento de la Av. Ramiro Castillo, Sector Kalajahuira",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Murillo",
+      "L": "Murillo",
+      "M": "La Paz",
+      "N": "Municipal",
+      "O": "3500000",
+      "P": "510204.08163265302",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80-81 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-075",
+      "name": "Reacondicionamiento de la Av. Ramiro Castillo, Sector Kalajahuira: Prog. 6+000 al 7+900",
+      "short_name": "Reacondicionamiento de la Av. Ramiro Castillo, Sector Kalajahuira",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "3500000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80-81 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO"
+    ],
+    "municipalities": [
+      {
+        "name": "Nuestra Señora de La Paz",
+        "province": "MURILLO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 66,
+    "original": {
+      "A": "ABC-064",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Autopista La Paz – El Alto (Sector Ciudadela Ferroviaria)",
+      "E": "Rehabilitación Autopista La Paz – El Alto (Sector Ciudadela Ferroviaria)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Murillo",
+      "L": "Murillo",
+      "M": "La Paz, El Alto",
+      "N": "Multimunicipal",
+      "O": "2766578.11",
+      "P": "403291.26967930025",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "Inscripción POA 2026",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 71, 75 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-064",
+      "name": "Rehabilitación Autopista La Paz – El Alto (Sector Ciudadela Ferroviaria)",
+      "short_name": "Rehabilitación Autopista La Paz – El Alto (Sector Ciudadela Ferroviaria)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Inscripción POA 2026",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "2766578.11",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 75 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO"
+    ],
+    "municipalities": [
+      {
+        "name": "Nuestra Señora de La Paz",
+        "province": "MURILLO"
+      },
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 67,
+    "original": {
+      "A": "ABC-037",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP04 (Sub tramo Río Seco – Tiquina)",
+      "E": "Tramo LP04 (Sub tramo Río Seco – Tiquina)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo, Los Andes, Omasuyos",
+      "M": "El Alto, Batallas, Huarina, San Pedro de Tiquina",
+      "N": "Multiprovincial",
+      "O": "2196695.5",
+      "P": "320218.00291545189",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 54 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-037",
+      "name": "Tramo LP04 (Sub tramo Río Seco – Tiquina)",
+      "short_name": "Tramo LP04 (Sub tramo Río Seco – Tiquina)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "2196695.50",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 54 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO",
+      "LOS ANDES",
+      "OMASUYOS"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      },
+      {
+        "name": "Batallas",
+        "province": "LOS ANDES"
+      },
+      {
+        "name": "Huarina",
+        "province": "OMASUYOS"
+      },
+      {
+        "name": "San Pedro de Tiquina",
+        "province": "MANCO KAPAC"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 68,
+    "original": {
+      "A": "ABC-036",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP04: Río Seco – Huarina – Tiquina/Huarina – Achacachi/Río Seque – La Cumbre (Sub tramo Río Seque – La Cumbre)",
+      "E": "Tramo LP04: Río Seco – Huarina – Tiquina/Huarina – Achacachi/Río Seque – La Cumbre (Sub tramo Río Seque – La Cumbre)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Murillo",
+      "L": "Murillo",
+      "M": "La Paz",
+      "N": "Municipal",
+      "O": "799196.59",
+      "P": "116500.9606413994",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 53 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-036",
+      "name": "Tramo LP04: Río Seco – Huarina – Tiquina/Huarina – Achacachi/Río Seque – La Cumbre (Sub tramo Río Seque – La Cumbre)",
+      "short_name": "Tramo LP04: Río Seco – Huarina – Tiquina/Huarina – Achacachi/Río Seque – La Cumbre (Sub tramo Río Seque – La Cumbre)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "799196.59",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 53 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO"
+    ],
+    "municipalities": [
+      {
+        "name": "Nuestra Señora de La Paz",
+        "province": "MURILLO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 69,
+    "original": {
+      "A": "ABC-028",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción de la Carretera Doble Vía Río Seco – Desaguadero: Tramos I, II, III y IV",
+      "E": "Construcción de la Carretera Doble Vía Río Seco – Desaguadero: Tramos I, II, III y IV",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Murillo",
+      "L": "Murillo, Ingavi",
+      "M": "El Alto, Laja, Tiahuanacu, Guaqui",
+      "N": "Multiprovincial",
+      "O": "0",
+      "P": "0",
+      "Q": "N/D",
+      "R": "BID",
+      "S": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 45 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-028",
+      "name": "Construcción de la Carretera Doble Vía Río Seco – Desaguadero: Tramos I, II, III y IV",
+      "short_name": "Construcción de la Carretera Doble Vía Río Seco – Desaguadero: Tramos I, II, III y IV",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "El MPD-VIPFE debe realizar la búsqueda de financiamiento para la construcción",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "0.00",
+      "funding_source": "BID",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 45 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "MURILLO",
+    "provinces": [
+      "MURILLO",
+      "INGAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "El Alto",
+        "province": "MURILLO"
+      },
+      {
+        "name": "Laja",
+        "province": "LOS ANDES"
+      },
+      {
+        "name": "Tiahuanacu",
+        "province": "INGAVI"
+      },
+      {
+        "name": "Puerto Guaqui",
+        "province": "INGAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 70,
+    "original": {
+      "A": "ABC-001",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción Obras Complementarias Carretera Santa Bárbara – Caranavi (Tramo I: Santa Bárbara – Chojña)",
+      "E": "Construcción Obras Complementarias Carretera Santa Bárbara – Caranavi (Tramo I: Santa Bárbara – Chojña)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas, Caranavi",
+      "M": "Coroico, Caranavi",
+      "N": "Multiprovincial",
+      "O": "513814000",
+      "P": "74900000",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "Gestión de financiamiento con la CAF",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 4-5 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-001",
+      "name": "Construcción Obras Complementarias Carretera Santa Bárbara – Caranavi (Tramo I: Santa Bárbara – Chojña)",
+      "short_name": "Construcción Obras Complementarias Carretera Santa Bárbara – Caranavi (Tramo I: Santa Bárbara – Chojña)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Gestión de financiamiento con la CAF",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "513814000.00",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 4-5 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS",
+      "CARANAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Coroico",
+        "province": "NOR YUNGAS"
+      },
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 71,
+    "original": {
+      "A": "ABC-003",
+      "B": "ABC",
+      "C": "ABC – Área de Construcción",
+      "D": "Construcción de la Carretera Unduavi – Chulumani (Ejecución Tramos 2A y 2B)",
+      "E": "Construcción de la Carretera Unduavi – Chulumani (Ejecución Tramos 2A y 2B)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas, Sud Yungas",
+      "M": "Yanacachi, Chulumani",
+      "N": "Multiprovincial",
+      "O": "255529422",
+      "P": "37249186.880466469",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 8-9 · Construcción en ejecución / gestión"
+    },
+    "project": {
+      "source_code": "ABC-003",
+      "name": "Construcción de la Carretera Unduavi – Chulumani (Ejecución Tramos 2A y 2B)",
+      "short_name": "Construcción de la Carretera Unduavi – Chulumani (Ejecución Tramos 2A y 2B)",
+      "executing_unit": "ABC – Área de Construcción",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "255529422.00",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 8-9 · Construcción en ejecución / gestión",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "En ejecución"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Yanacachi",
+        "province": "SUD YUNGAS"
+      },
+      {
+        "name": "Chulumani",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 72,
+    "original": {
+      "A": "ABC-067",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación Viaducto Santa Bárbara (Prog. 99-105) LP01",
+      "E": "Rehabilitación Viaducto Santa Bárbara",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas",
+      "M": "Coroico",
+      "N": "Municipal",
+      "O": "16189667.210000001",
+      "P": "2360009.7973760935",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "Para inicio de proceso de contratación (5ta convocatoria) (SCV-GNT)",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 71, 77 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-067",
+      "name": "Rehabilitación Viaducto Santa Bárbara (Prog. 99-105) LP01",
+      "short_name": "Rehabilitación Viaducto Santa Bárbara",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Para inicio de proceso de contratación (5ta convocatoria) (SCV-GNT)",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "16189667.21",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 77 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "En contratación"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Coroico",
+        "province": "NOR YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 73,
+    "original": {
+      "A": "ABC-078",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Puntos críticos Unduavi – Chulumani: Sector Chaco Prog. 20+100 y 20+200; Sector Las Lomas (Chulumani) Prog. 60+000 y 71+200",
+      "E": "Puntos críticos Unduavi – Chulumani: Sector Chaco; Sector Las Lomas (Chulumani)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas, Sud Yungas",
+      "M": "Yanacachi, Chulumani",
+      "N": "Multiprovincial",
+      "O": "5600000",
+      "P": "816326.53061224485",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-078",
+      "name": "Puntos críticos Unduavi – Chulumani: Sector Chaco Prog. 20+100 y 20+200; Sector Las Lomas (Chulumani) Prog. 60+000 y 71+200",
+      "short_name": "Puntos críticos Unduavi – Chulumani: Sector Chaco; Sector Las Lomas (Chulumani)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "5600000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Yanacachi",
+        "province": "SUD YUNGAS"
+      },
+      {
+        "name": "Chulumani",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 74,
+    "original": {
+      "A": "ABC-049",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP08 Unduavi – Chulumani – Sacambaya/Pte. Villa – Coroico (Sub tramo Unduavi – Chulumani)",
+      "E": "Conser. Tramo LP08 Unduavi – Chulumani – Sacambaya/Pte. Villa – Coroico (Sub tramo Unduavi – Chulumani)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas, Sud Yungas",
+      "M": "Yanacachi, Chulumani",
+      "N": "Multiprovincial",
+      "O": "5062281.34",
+      "P": "737941.88629737601",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 63 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-049",
+      "name": "Conser. Tramo LP08 Unduavi – Chulumani – Sacambaya/Pte. Villa – Coroico (Sub tramo Unduavi – Chulumani)",
+      "short_name": "Conser. Tramo LP08 Unduavi – Chulumani – Sacambaya/Pte. Villa – Coroico (Sub tramo Unduavi – Chulumani)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "5062281.34",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 63 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Yanacachi",
+        "province": "SUD YUNGAS"
+      },
+      {
+        "name": "Chulumani",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 75,
+    "original": {
+      "A": "ABC-071",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación puntos críticos – Tramo LP06 Santa Bárbara – Caranavi – Quiquibey, Prog. 0+000 a 173+000",
+      "E": "Rehabilitación puntos críticos – Tramo LP06 Santa Bárbara – Caranavi – Quiquibey",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas, Caranavi, Sud Yungas",
+      "M": "Coroico, Caranavi, Alto Beni, Palos Blancos",
+      "N": "Multiprovincial",
+      "O": "5000000",
+      "P": "728862.97376093292",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-071",
+      "name": "Rehabilitación puntos críticos – Tramo LP06 Santa Bárbara – Caranavi – Quiquibey, Prog. 0+000 a 173+000",
+      "short_name": "Rehabilitación puntos críticos – Tramo LP06 Santa Bárbara – Caranavi – Quiquibey",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "5000000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS",
+      "CARANAVI",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Coroico",
+        "province": "NOR YUNGAS"
+      },
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Alto Beni",
+        "province": "CARANAVI"
+      },
+      {
+        "name": "Palos Blancos",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 76,
+    "original": {
+      "A": "ABC-077",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Puntos críticos Unduavi – Chulumani: Tres Marías Prog. 15+100 y 15+200; Tres Marías Prog. 17+700 y 17+800",
+      "E": "Puntos críticos Unduavi – Chulumani: Tres Marías Prog. 15+100 y 15+200; Tres Marías Prog. 17+700 y 17+800",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas",
+      "M": "Yanacachi",
+      "N": "Municipal",
+      "O": "4400000",
+      "P": "641399.41690962098",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-077",
+      "name": "Puntos críticos Unduavi – Chulumani: Tres Marías Prog. 15+100 y 15+200; Tres Marías Prog. 17+700 y 17+800",
+      "short_name": "Puntos críticos Unduavi – Chulumani: Tres Marías Prog. 15+100 y 15+200; Tres Marías Prog. 17+700 y 17+800",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "4400000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Yanacachi",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 77,
+    "original": {
+      "A": "ABC-052",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP08 (Sub tramo Puente Villa – Coroico)",
+      "E": "Conser. Tramo LP08 (Sub tramo Puente Villa – Coroico)",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas, Sud Yungas",
+      "M": "Coripata, Coroico",
+      "N": "Multiprovincial",
+      "O": "1955862.75",
+      "P": "285111.18804664724",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 65 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-052",
+      "name": "Conser. Tramo LP08 (Sub tramo Puente Villa – Coroico)",
+      "short_name": "Conser. Tramo LP08 (Sub tramo Puente Villa – Coroico)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "1955862.75",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 65 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS",
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Coripata",
+        "province": "NOR YUNGAS"
+      },
+      {
+        "name": "Coroico",
+        "province": "NOR YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 78,
+    "original": {
+      "A": "ABC-076",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Puntos críticos Unduavi – Chulumani: Sector Unduavi Viejo Prog. 3+500 al 4+000",
+      "E": "Puntos críticos Unduavi – Chulumani: Sector Unduavi Viejo",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas",
+      "M": "Yanacachi",
+      "N": "Municipal",
+      "O": "1500000",
+      "P": "218658.89212827987",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-076",
+      "name": "Puntos críticos Unduavi – Chulumani: Sector Unduavi Viejo Prog. 3+500 al 4+000",
+      "short_name": "Puntos críticos Unduavi – Chulumani: Sector Unduavi Viejo",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "1500000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Yanacachi",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 79,
+    "original": {
+      "A": "ABC-042",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP06 Santa Bárbara – Caranavi – Quiquibey (Sub tramo Santa Bárbara – Caranavi)",
+      "E": "Tramo LP06 Santa Bárbara – Caranavi – Quiquibey (Sub tramo Santa Bárbara – Caranavi)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Nor Yungas",
+      "L": "Nor Yungas, Caranavi",
+      "M": "Coroico, Caranavi",
+      "N": "Multiprovincial",
+      "O": "0",
+      "P": "0",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En licitación",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 47, 58 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-042",
+      "name": "Tramo LP06 Santa Bárbara – Caranavi – Quiquibey (Sub tramo Santa Bárbara – Caranavi)",
+      "short_name": "Tramo LP06 Santa Bárbara – Caranavi – Quiquibey (Sub tramo Santa Bárbara – Caranavi)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "En licitación",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "0.00",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 58 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En contratación"
+    },
+    "main_province": "NOR YUNGAS",
+    "provinces": [
+      "NOR YUNGAS",
+      "CARANAVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Coroico",
+        "province": "NOR YUNGAS"
+      },
+      {
+        "name": "Caranavi",
+        "province": "CARANAVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 80,
+    "original": {
+      "A": "ABC-034",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Achacachi – Escoma)",
+      "E": "LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Achacachi – Escoma)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Omasuyos",
+      "L": "Omasuyos, Camacho",
+      "M": "Achacachi, Ancoraimes, Escoma",
+      "N": "Multiprovincial",
+      "O": "1476664.11",
+      "P": "215257.1588921283",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Definitiva",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 51 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-034",
+      "name": "LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Achacachi – Escoma)",
+      "short_name": "LP03: Achacachi – Escoma/Tiquina – Kasani (Sub tramo Achacachi – Escoma)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Definitiva",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "1476664.11",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 51 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "OMASUYOS",
+    "provinces": [
+      "OMASUYOS",
+      "CAMACHO"
+    ],
+    "municipalities": [
+      {
+        "name": "Achacachi",
+        "province": "OMASUYOS"
+      },
+      {
+        "name": "Ancoraimes",
+        "province": "OMASUYOS"
+      },
+      {
+        "name": "Escoma",
+        "province": "CAMACHO"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 81,
+    "original": {
+      "A": "ABC-038",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Tramo LP04 (Sub tramo Huarina – Achacachi)",
+      "E": "Tramo LP04 (Sub tramo Huarina – Achacachi)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Omasuyos",
+      "L": "Omasuyos",
+      "M": "Huarina, Achacachi",
+      "N": "Multimunicipal",
+      "O": "1193026.1299999999",
+      "P": "173910.51457725946",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 47, 55 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-038",
+      "name": "Tramo LP04 (Sub tramo Huarina – Achacachi)",
+      "short_name": "Tramo LP04 (Sub tramo Huarina – Achacachi)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "1193026.13",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 47, 55 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "OMASUYOS",
+    "provinces": [
+      "OMASUYOS"
+    ],
+    "municipalities": [
+      {
+        "name": "Huarina",
+        "province": "OMASUYOS"
+      },
+      {
+        "name": "Achacachi",
+        "province": "OMASUYOS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 82,
+    "original": {
+      "A": "ABC-027",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción Carretera Corocoro – Nazacara",
+      "E": "Construcción Carretera Corocoro – Nazacara",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Pacajes",
+      "L": "Pacajes",
+      "M": "Corocoro, Calacoto",
+      "N": "Multimunicipal",
+      "O": "856159165.52999997",
+      "P": "124804543.08017492",
+      "Q": "N/D",
+      "R": "TGN",
+      "S": "Se remitió priorización sectorial",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 44 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-027",
+      "name": "Construcción Carretera Corocoro – Nazacara",
+      "short_name": "Construcción Carretera Corocoro – Nazacara",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Se remitió priorización sectorial",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "856159165.53",
+      "funding_source": "TGN",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 44 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "PACAJES",
+    "provinces": [
+      "PACAJES"
+    ],
+    "municipalities": [
+      {
+        "name": "Corocoro",
+        "province": "PACAJES"
+      },
+      {
+        "name": "Calacoto",
+        "province": "PACAJES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 83,
+    "original": {
+      "A": "ABC-025",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Construcción de la Carretera Botijlaca – Charaña, Tramo 2: Caquiaviri – Chocorosi",
+      "E": "Construcción de la Carretera Botijlaca – Charaña, Tramo 2: Caquiaviri – Chocorosi",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Construcción",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Pacajes",
+      "L": "Pacajes",
+      "M": "Caquiaviri",
+      "N": "Municipal",
+      "O": "303174013.10000002",
+      "P": "44194462.551020406",
+      "Q": "N/D",
+      "R": "ABC (administración directa)",
+      "S": "Se remitió priorización sectorial",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 37, 43 · Estudio concluido – búsqueda de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-025",
+      "name": "Construcción de la Carretera Botijlaca – Charaña, Tramo 2: Caquiaviri – Chocorosi",
+      "short_name": "Construcción de la Carretera Botijlaca – Charaña, Tramo 2: Caquiaviri – Chocorosi",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Se remitió priorización sectorial",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "303174013.10",
+      "funding_source": "ABC (administración directa)",
+      "source_reference": "Agenda ABC may-2026, pág. 37, 43 · Estudio concluido – búsqueda de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Construcción",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "PACAJES",
+    "provinces": [
+      "PACAJES"
+    ],
+    "municipalities": [
+      {
+        "name": "Caquiaviri",
+        "province": "PACAJES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 84,
+    "original": {
+      "A": "ABC-054",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Atención obra sectores puntuales \"Reposición de ripio en carpeta de grava\" (Caquiaviri – Charaña), Conser. Tramo LP10: Viacha – Charaña",
+      "E": "Reposición de ripio en carpeta de grava (Caquiaviri – Charaña), Conser. Tramo LP10: Viacha – Charaña",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Pacajes",
+      "L": "Pacajes",
+      "M": "Caquiaviri, Charaña",
+      "N": "Multimunicipal",
+      "O": "647247.62",
+      "P": "94350.965014577261",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Concluido",
+      "T": "Concluido / en cierre",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 67 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-054",
+      "name": "Atención obra sectores puntuales \"Reposición de ripio en carpeta de grava\" (Caquiaviri – Charaña), Conser. Tramo LP10: Viacha – Charaña",
+      "short_name": "Reposición de ripio en carpeta de grava (Caquiaviri – Charaña), Conser. Tramo LP10: Viacha – Charaña",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Concluido",
+      "territorial_scope": "Multimunicipal",
+      "total_cost_bob": "647247.62",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 67 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "Concluido / en cierre"
+    },
+    "main_province": "PACAJES",
+    "provinces": [
+      "PACAJES"
+    ],
+    "municipalities": [
+      {
+        "name": "Caquiaviri",
+        "province": "PACAJES"
+      },
+      {
+        "name": "Charaña",
+        "province": "PACAJES"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 85,
+    "original": {
+      "A": "ABC-029",
+      "B": "ABC",
+      "C": "ABC – Área de Estudios",
+      "D": "Rehabilitación del Tramo Quiquibey – Yucumo (EDTP Tramo I y Tramo II)",
+      "E": "Rehabilitación del Tramo Quiquibey – Yucumo (EDTP Tramo I y Tramo II)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Sud Yungas",
+      "L": "Sud Yungas",
+      "M": "Palos Blancos",
+      "N": "Municipal",
+      "O": "493920000",
+      "P": "72000000",
+      "Q": "N/D",
+      "R": "CAF",
+      "S": "Gestión de financiamiento con la CAF – actualización del presupuesto",
+      "T": "Gestión de financiamiento",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 33-34 · En gestión de financiamiento"
+    },
+    "project": {
+      "source_code": "ABC-029",
+      "name": "Rehabilitación del Tramo Quiquibey – Yucumo (EDTP Tramo I y Tramo II)",
+      "short_name": "Rehabilitación del Tramo Quiquibey – Yucumo (EDTP Tramo I y Tramo II)",
+      "executing_unit": "ABC – Área de Estudios",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Gestión de financiamiento con la CAF – actualización del presupuesto",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "493920000.00",
+      "funding_source": "CAF",
+      "source_reference": "Agenda ABC may-2026, pág. 33-34 · En gestión de financiamiento",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Gestión de financiamiento"
+    },
+    "main_province": "SUD YUNGAS",
+    "provinces": [
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Palos Blancos",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 86,
+    "original": {
+      "A": "ABC-079",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Puntos críticos Chulumani – Sacambaya: Chulumani – Chimasi – Irupana – Plazuela – Licoma Prog. 74+000 al 91+000",
+      "E": "Puntos críticos Chulumani – Sacambaya: Chulumani – Chimasi – Irupana – Plazuela – Licoma",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Sud Yungas",
+      "L": "Sud Yungas, Inquisivi",
+      "M": "Chulumani, Irupana, Licoma",
+      "N": "Multiprovincial",
+      "O": "12000000",
+      "P": "1749271.137026239",
+      "Q": "N/D",
+      "R": "Programa Nacional de Emergencias",
+      "S": "Solicitado",
+      "T": "Sin inicio / cartera",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada"
+    },
+    "project": {
+      "source_code": "ABC-079",
+      "name": "Puntos críticos Chulumani – Sacambaya: Chulumani – Chimasi – Irupana – Plazuela – Licoma Prog. 74+000 al 91+000",
+      "short_name": "Puntos críticos Chulumani – Sacambaya: Chulumani – Chimasi – Irupana – Plazuela – Licoma",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Solicitado",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "12000000.00",
+      "funding_source": "Programa Nacional de Emergencias",
+      "source_reference": "Agenda ABC may-2026, pág. 80 · PNE – Rehabilitación solicitada",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Sin inicio / cartera"
+    },
+    "main_province": "SUD YUNGAS",
+    "provinces": [
+      "SUD YUNGAS",
+      "INQUISIVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Chulumani",
+        "province": "SUD YUNGAS"
+      },
+      {
+        "name": "Irupana",
+        "province": "SUD YUNGAS"
+      },
+      {
+        "name": "Villa Libertad Licoma",
+        "province": "INQUISIVI"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 87,
+    "original": {
+      "A": "ABC-069",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Rehabilitación de Puentes en Ruta F3: Sapecho (Prog. 121+250) LP06",
+      "E": "Rehabilitación de Puentes en Ruta F3: Sapecho LP06",
+      "F": "Integración vial y conectividad",
+      "G": "Puentes",
+      "H": "Rehabilitación",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Sud Yungas",
+      "L": "Sud Yungas",
+      "M": "Palos Blancos",
+      "N": "Municipal",
+      "O": "4514114.43",
+      "P": "658034.17346938769",
+      "Q": "N/D",
+      "R": "No consignado en la fuente",
+      "S": "Suspensión por lluvias",
+      "T": "Paralizado / retrasado",
+      "U": "Rojo",
+      "V": "Agenda ABC may-2026, pág. 71, 79 · Rehabilitación en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-069",
+      "name": "Rehabilitación de Puentes en Ruta F3: Sapecho (Prog. 121+250) LP06",
+      "short_name": "Rehabilitación de Puentes en Ruta F3: Sapecho LP06",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "Suspensión por lluvias",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "4514114.43",
+      "funding_source": "No consignado en la fuente",
+      "source_reference": "Agenda ABC may-2026, pág. 71, 79 · Rehabilitación en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Puentes",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Rehabilitación",
+      "project_status": "Paralizado / retrasado"
+    },
+    "main_province": "SUD YUNGAS",
+    "provinces": [
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Palos Blancos",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 88,
+    "original": {
+      "A": "ABC-051",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP08 (Sub tramo Polea – Sacambaya)",
+      "E": "Conser. Tramo LP08 (Sub tramo Polea – Sacambaya)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Continuidad",
+      "K": "Sud Yungas",
+      "L": "Sud Yungas, Inquisivi",
+      "M": "Chulumani, Irupana",
+      "N": "Multiprovincial",
+      "O": "1495051.25",
+      "P": "217937.5",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "En ejecución",
+      "T": "En ejecución",
+      "U": "Verde",
+      "V": "Agenda ABC may-2026, pág. 48, 64 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-051",
+      "name": "Conser. Tramo LP08 (Sub tramo Polea – Sacambaya)",
+      "short_name": "Conser. Tramo LP08 (Sub tramo Polea – Sacambaya)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "continuing",
+      "condition_origin": "inferred",
+      "original_status": "En ejecución",
+      "territorial_scope": "Multiprovincial",
+      "total_cost_bob": "1495051.25",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 64 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En ejecución"
+    },
+    "main_province": "SUD YUNGAS",
+    "provinces": [
+      "SUD YUNGAS",
+      "INQUISIVI"
+    ],
+    "municipalities": [
+      {
+        "name": "Chulumani",
+        "province": "SUD YUNGAS"
+      },
+      {
+        "name": "Irupana",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  },
+  {
+    "row": 89,
+    "original": {
+      "A": "ABC-050",
+      "B": "ABC",
+      "C": "ABC – Área de Conservación y Rehabilitación",
+      "D": "Conser. Tramo LP08 (Sub tramo Chulumani – Polea)",
+      "E": "Conser. Tramo LP08 (Sub tramo Chulumani – Polea)",
+      "F": "Integración vial y conectividad",
+      "G": "Infraestructura vial",
+      "H": "Conservación vial",
+      "I": "Inversión",
+      "J": "Nuevo",
+      "K": "Sud Yungas",
+      "L": "Sud Yungas",
+      "M": "Chulumani",
+      "N": "Municipal",
+      "O": "0",
+      "P": "0",
+      "Q": "N/D",
+      "R": "CNC",
+      "S": "Licitación iniciada",
+      "T": "En contratación",
+      "U": "Ámbar",
+      "V": "Agenda ABC may-2026, pág. 48, 64 · Conservación vial en ejecución"
+    },
+    "project": {
+      "source_code": "ABC-050",
+      "name": "Conser. Tramo LP08 (Sub tramo Chulumani – Polea)",
+      "short_name": "Conser. Tramo LP08 (Sub tramo Chulumani – Polea)",
+      "executing_unit": "ABC – Área de Conservación y Rehabilitación",
+      "cycle_phase": "Inversión",
+      "project_condition": "new",
+      "condition_origin": "inferred",
+      "original_status": "Licitación iniciada",
+      "territorial_scope": "Municipal",
+      "total_cost_bob": "0.00",
+      "funding_source": "CNC",
+      "source_reference": "Agenda ABC may-2026, pág. 48, 64 · Conservación vial en ejecución",
+      "source_year": 2026
+    },
+    "catalogs": {
+      "sector": "Infraestructura vial",
+      "strategic_axis": "Integración vial y conectividad",
+      "intervention_type": "Conservación vial",
+      "project_status": "En contratación"
+    },
+    "main_province": "SUD YUNGAS",
+    "provinces": [
+      "SUD YUNGAS"
+    ],
+    "municipalities": [
+      {
+        "name": "Chulumani",
+        "province": "SUD YUNGAS"
+      }
+    ],
+    "budget": {
+      "fiscal_year": 2027,
+      "amount_bob": null,
+      "availability_status": "not_available"
+    }
+  }
+]

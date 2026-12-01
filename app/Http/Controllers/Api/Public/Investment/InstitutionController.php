@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Investment\Public\IndexInstitutionRequest;
 use App\Http\Resources\Investment\Public\InstitutionResource;
 use App\Models\Investment\Institution;
-use App\Services\Investment\Public\DashboardService;
+use App\Services\Investment\DashboardService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 

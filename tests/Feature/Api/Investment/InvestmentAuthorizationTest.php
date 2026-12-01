@@ -30,6 +30,8 @@ it('exige autenticación y permiso para cada operación administrativa de invers
     ['GET', 'catalogs/institutions/{institution}'], ['PATCH', 'catalogs/institutions/{institution}'],
     ['PUT', 'catalogs/institutions/{institution}'],
     ['GET', 'projects'], ['POST', 'projects'], ['GET', 'projects/{project}'],
+    ['GET', 'dashboard'], ['GET', 'distributions'],
+    ['GET', 'territories/regions'], ['GET', 'territories/provinces'], ['GET', 'territories/municipalities'],
     ['PATCH', 'projects/{project}'], ['PUT', 'projects/{project}'], ['DELETE', 'projects/{project}'],
     ['GET', 'sources'], ['POST', 'sources'], ['GET', 'sources/{source}'],
     ['PATCH', 'sources/{source}'], ['PUT', 'sources/{source}'],
@@ -54,6 +56,20 @@ it('no confunde permisos de proyectos fuentes y presupuestos', function (): void
     $this->getJson("/api/admin/investment/projects/{$this->project->id}/budgets")->assertForbidden();
     $this->patchJson("/api/admin/investment/projects/{$this->project->id}", ['name' => 'Intento'])->assertForbidden();
 });
+
+it('exige permiso de presupuestos solo cuando se solicita una gestión administrativa', function (string $path): void {
+    $user = User::factory()->create();
+    $user->givePermissionTo(PermissionName::INVESTMENT_PROJECTS_VIEW->value);
+    $path = str_replace('{project}', (string) $this->project->id, $path);
+    $url = '/api/admin/investment/'.$path;
+
+    $this->actingAs($user, 'api')->getJson($url)->assertOk();
+    $this->getJson($url.'?fiscal_year=2027')->assertForbidden();
+    $this->json('GET', $url, ['fiscal_year' => 2027])->assertForbidden();
+
+    $user->givePermissionTo(PermissionName::INVESTMENT_BUDGETS_VIEW->value);
+    $this->getJson($url.'?fiscal_year=2027')->assertOk();
+})->with(['projects', 'projects/{project}', 'dashboard', 'distributions', 'territories/regions']);
 
 it('devuelve 404 para recursos inexistentes a usuarios autorizados', function (string $method, string $path): void {
     $user = User::factory()->create();

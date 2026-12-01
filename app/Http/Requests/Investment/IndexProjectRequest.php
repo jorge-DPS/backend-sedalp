@@ -18,7 +18,11 @@ class IndexProjectRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user('api')?->can(PermissionName::INVESTMENT_PROJECTS_VIEW->value) ?? false;
+        $user = $this->user('api');
+
+        return $user !== null
+            && $user->can(PermissionName::INVESTMENT_PROJECTS_VIEW->value)
+            && (! $this->has('fiscal_year') || $user->can(PermissionName::INVESTMENT_BUDGETS_VIEW->value));
     }
 
     /** @return array<string, array<mixed>> */
@@ -35,6 +39,7 @@ class IndexProjectRequest extends FormRequest
             'region_id' => ['required_with:region_date', 'integer', Rule::exists(Region::class, 'id')->withoutTrashed()],
             'region_date' => ['sometimes', 'date_format:Y-m-d'],
             'source_year' => ['sometimes', 'integer', 'between:1900,2100'],
+            'fiscal_year' => ['sometimes', 'integer', 'between:1900,2100'],
             'search' => ['sometimes', 'nullable', 'string', 'max:150'],
             'page' => ['sometimes', 'integer', 'min:1'],
             'per_page' => ['sometimes', 'integer', 'between:1,100'],
