@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use Database\Seeders\Investment\InvestmentSeeder;
+use Database\Seeders\Territory\TerritoryCatalogSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -10,27 +11,26 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
-    // public function run(): void
-    // {
-    //     // User::factory(10)->create();
-
-    //     User::factory()->create([
-    //         'name' => 'Test User',
-    //         'email' => 'test@example.com',
-    //     ]);
-    // }
-
     public function run(): void
     {
         $this->call([
+            // Seguridad y administración
             RolesAndPermissionsSeeder::class,
             PositionSeeder::class,
             SuperAdminSeeder::class,
+
+            // Contenido institucional
             SiteContentPermissionsSeeder::class,
             SiteContentSeeder::class,
+
+            // Catálogo territorial
+            \Database\Seeders\Territory\TerritoryCatalogSeeder::class,
+
+            // Autoridades municipales
+            \Database\Seeders\Municipal\MunicipalAuthorities2026Seeder::class,
+
+            // Inversiones
+            \Database\Seeders\Investment\InvestmentSeeder::class,
         ]);
     }
 }

@@ -1,0 +1,416 @@
+[
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "César Luis Dockweiler Suárez",
+    "role": "mayor",
+    "source_reference": "https://lapaz.organojudicial.gob.bo/Noticias/LeerNoticia/1451/",
+    "source_date": "2026-05-04",
+    "term_start": "2026-05-04",
+    "notes": null
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Eliser Nemesio Roca Tancara",
+    "role": "mayor",
+    "source_reference": "https://lapaz.organojudicial.gob.bo/Noticias/LeerNoticia/1451/",
+    "source_date": "2026-05-04",
+    "term_start": "2026-05-04",
+    "notes": null
+  },
+  {
+    "municipality": "Viacha",
+    "full_name": "Jenrry Patzi Mercado",
+    "role": "mayor",
+    "source_reference": "https://lapaz.organojudicial.gob.bo/Noticias/LeerNoticia/1451/",
+    "source_date": "2026-05-04",
+    "term_start": "2026-05-04",
+    "notes": null
+  },
+  {
+    "municipality": "Achacachi",
+    "full_name": "Wilson Laura Charca",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Ayata",
+    "full_name": "José Luis Chura Ojeda",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Cairoma",
+    "full_name": "Sabino Patzi Mamani",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Cajuata",
+    "full_name": "José Ángel Pérez Cárdenas",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Chuma",
+    "full_name": "Víctor Villarreal Mayta",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Colquencha",
+    "full_name": "Miguel Mamani Huanca",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Curva",
+    "full_name": "Romer Llaves Quisbert",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Escoma",
+    "full_name": "Bernardo Churata Mamani",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Huarina",
+    "full_name": "Magaly Tania Huanca Chuquimia",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Ichoca",
+    "full_name": "Carlos Manuel Aquino",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Malla",
+    "full_name": "Wilson Pérez Ochoa",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Nazacara de Pacajes",
+    "full_name": "Santos Laura Conde",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Pelechuco",
+    "full_name": "Juan Chipana Kuno",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "San Pedro de Curahuara",
+    "full_name": "Edgar Mamani Mamani",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Teoponte",
+    "full_name": "Genaro Monge Huanco Valencia",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Yanacachi",
+    "full_name": "Juan Wilfredo Cossío Zapana",
+    "role": "mayor",
+    "source_reference": "https://www.ine.gob.bo/index.php/la-paz-fortalece-el-censo-agropecuario-con-el-apoyo-de-18-municipios-y-4-organizaciones/",
+    "source_date": "2026-09-15",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Laja",
+    "full_name": "Vicente Yujra Coronado",
+    "role": "mayor",
+    "source_reference": "https://produccion.gob.bo/nota_prensa/en-el-478-aniversario-de-fundacion-de-nuestra-senora-de-la-paz-el-gobierno-destina-mas-de-bs-122-millones-para-produccion-y-conectividad-en-laja/",
+    "source_date": "2026-10-20",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Tipuani",
+    "full_name": "Francisco Pinto",
+    "role": "mayor",
+    "source_reference": "https://larazon.bo/sociedad/2026/11/27/tipuani-se-declara-en-zona-de-desastre-por-inundaciones-que-afectan-a-unas-180-familias/",
+    "source_date": "2026-11-27",
+    "term_start": null,
+    "notes": "Nombre según publicación; segundo apellido no confirmado. La nota INE de septiembre repite el alcalde de Laja para Tipuani; se usa esta fuente posterior."
+  },
+  {
+    "municipality": "Coroico",
+    "full_name": "Erland Álvarez Pinedo",
+    "role": "mayor",
+    "source_reference": "https://www.sernap.gob.bo/index.php/nota_prensa/sernap-y-el-gobierno-autonomo-municipal-de-coroico-fortalecen-acciones-para-la-conservacion-del-parque-nacional-anmi-cotapata/",
+    "source_date": "2026-09-18",
+    "term_start": null,
+    "notes": null
+  },
+  {
+    "municipality": "Caranavi",
+    "full_name": "Marco Antonio Mamani Ramos",
+    "role": "mayor",
+    "source_reference": "https://www.caranavi.gob.bo/public/noticias/6",
+    "source_date": "2026-05-06",
+    "term_start": null,
+    "notes": "Corroborado por UPRE el 9 de julio de 2026 y por El Día el 25 de noviembre de 2026."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Miryam Virginia Aguilar Rodríguez",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Juan Carlos Machicao Castillo",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Ángela Victoria Calabi Nowotny",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Casimira Alejandra Lema Molina",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Fabián Yaksic Feraudy",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Mario Virgilio Apaza Ávalos",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Alejandra Mabel Delgado Cameo",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Waldy Eduarda Caballero Apahaza",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Adriana Ligia Murillo de la Barra",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Fernando Ruiz Saldías Pericón",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "Nuestra Señora de La Paz",
+    "full_name": "Ximena Carola Antezana Pantoja",
+    "role": "council_member",
+    "source_reference": "https://tinformas.com/autoridades-electas-recibiran-sus-credenciales-este-jueves-y-asi-conformara-el-nuevo-concejo-municipal-de-la-paz/",
+    "source_date": "2026-04-08",
+    "term_start": null,
+    "notes": "Nómina de titulares electos; vigencia individual posterior no comprobada."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Susy Sonia Brañez Apaza",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n069-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 069/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Omar Acarapi Chuquimia",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n069-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 069/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Flora Patricia Alarcon Colque",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n069-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 069/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Aida Mamani Cosme",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n071-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 071/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Brigido Chipana Calderon",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n071-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 071/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Alejandra Cristina Quispe Villavicencio",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n071-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 071/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Angela Layme Mamani",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n071-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 071/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Alicia Avalos Condori",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n071-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 071/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Elizabeth Pastora Aguilar Velez",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n071-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 071/2026."
+  },
+  {
+    "municipality": "El Alto",
+    "full_name": "Martha Apaza Copa",
+    "role": "council_member",
+    "source_reference": "https://elalto.gob.bo/resolucion-municipal-n071-2026/",
+    "source_date": null,
+    "term_start": null,
+    "notes": "Resolución municipal 071/2026."
+  },
+  {
+    "municipality": "Caranavi",
+    "full_name": "Ricardo Vargas",
+    "role": "council_member",
+    "source_reference": "https://radio7voces.opennemas.com/articulo/Caranavi/ricardo-vargas-exige-reglamentacion-inmediata-ley-05-proteger-caranavi-contaminacion/20261007082940002402.html",
+    "source_date": "2026-10-07",
+    "term_start": null,
+    "notes": "Nombre según publicación; segundo apellido no confirmado."
+  },
+  {
+    "municipality": "La Asunta",
+    "full_name": "Alicia Quispe",
+    "role": "council_member",
+    "source_reference": "https://www.vision360.bo/amp/noticias/2026/08/24/64150-tras-toma-el-concejo-de-la-asunta-analizara-dictar-una-pausa-ecologica-o-aprobar-una-ley-para-prohibir-la-mineria-ilegal",
+    "source_date": "2026-08-24",
+    "term_start": null,
+    "notes": "Nombre según publicación; segundo apellido no confirmado."
+  }
+]

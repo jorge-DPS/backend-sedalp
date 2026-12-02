@@ -32,7 +32,7 @@ return new class extends Migration
         });
 
         DB::unprepared(<<<'SQL'
-            CREATE FUNCTION enforce_map_feature_boundary() RETURNS trigger AS $$
+            CREATE OR REPLACE FUNCTION enforce_map_feature_boundary() RETURNS trigger AS $$
             DECLARE level text;
             BEGIN
                 SELECT layer.boundary_level INTO level
@@ -60,7 +60,7 @@ return new class extends Migration
             BEFORE INSERT OR UPDATE OF map_layer_version_id, region_id, province_id, municipality_id, geom ON map_features
             FOR EACH ROW EXECUTE FUNCTION enforce_map_feature_boundary();
 
-            CREATE FUNCTION prevent_map_boundary_parent_change() RETURNS trigger AS $$
+            CREATE OR REPLACE FUNCTION prevent_map_boundary_parent_change() RETURNS trigger AS $$
             BEGIN
                 RAISE EXCEPTION 'a cartographic version cannot change its territorial level or parent layer' USING ERRCODE = '23514';
             END;

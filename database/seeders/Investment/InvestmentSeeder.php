@@ -24,6 +24,6 @@ class InvestmentSeeder extends Seeder
                 AbcProjects2026Seeder::class,
             ]);
         });
-        $this->command?->info('Carga inicial confirmada. Los proyectos nuevos permanecen sin publicar.');
+        $this->command?->info('Carga inicial confirmada. Los proyectos nuevos quedan publicados; los existentes se conservan sin cambios.');
     }
 }

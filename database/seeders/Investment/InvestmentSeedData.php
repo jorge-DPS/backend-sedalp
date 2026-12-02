@@ -151,6 +151,7 @@ final class InvestmentSeedData
                 'intervention_type_id' => self::named(InterventionType::class, $catalogs['intervention_type'])->id,
                 'project_status_id' => self::named(ProjectStatus::class, $catalogs['project_status'])->id,
                 'main_province_id' => self::named(Province::class, $row['main_province'])->id,
+                'published_at' => now(),
             ]);
             // Explicit source coverage is kept separate from municipality-derived coverage.
             $project->provinces()->sync(array_values(array_unique($provinceIds)));
