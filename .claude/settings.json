@@ -1,0 +1,6 @@
+{
+    "env": {
+        "GRAPHIFY_OUT": ".claude/memory/graphify",
+        "MEMPALACE_PALACE_PATH": ".claude/memory/mempalace"
+    }
+}

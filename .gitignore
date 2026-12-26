@@ -5,6 +5,8 @@
 # env.production
 .phpactor.json
 .phpunit.result.cache
+/.claude/memory
+/.claude/settings.local.json
 /.codex
 /.cursor/
 /.idea
@@ -13,6 +15,9 @@
 /.vscode
 /.zed
 /auth.json
+entities.json
+/graphify-out
+mempalace.yaml
 /node_modules
 /public/build
 /public/fonts-manifest.dev.json
