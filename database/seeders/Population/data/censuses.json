@@ -1,0 +1,5 @@
+[
+    {"year": 2001, "reference_date": "2001-09-05", "source": "INE, Censo 2001", "total_population": 2349885},
+    {"year": 2012, "reference_date": "2012-11-21", "source": "INE, Censo 2012", "total_population": 2719344},
+    {"year": 2024, "reference_date": "2024-03-23", "source": "INE, Censo 2024", "total_population": 3030917}
+]

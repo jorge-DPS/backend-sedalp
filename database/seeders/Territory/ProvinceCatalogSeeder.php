@@ -12,13 +12,13 @@ class ProvinceCatalogSeeder extends Seeder
         $existing = Province::withTrashed()->get();
 
         foreach (SimredTerritoryCatalog::provinces() as $name) {
-            $province = SimredCatalogMatch::one($existing, [$name]);
+            $province = SimredCatalogMatch::one($existing, SimredTerritoryCatalog::namesFor($name));
 
             if ($province === null) {
                 $province = Province::create(['name' => $name, 'active' => true]);
                 $existing->push($province);
             } elseif ($province->name !== $name) {
-                // Conserva los códigos ya existentes (el DOCX no incluye códigos).
+                // Conserva los códigos ya existentes (el catálogo oficial no los incluye).
                 $province->update(['name' => $name]);
             }
         }

@@ -241,7 +241,7 @@
     ],
     "municipalities": [
       {
-        "name": "Sica Sica",
+        "name": "Sicasica",
         "province": "AROMA"
       }
     ],
@@ -493,7 +493,7 @@
     ],
     "municipalities": [
       {
-        "name": "Sica Sica",
+        "name": "Sicasica",
         "province": "AROMA"
       },
       {
@@ -968,7 +968,7 @@
     ],
     "municipalities": [
       {
-        "name": "Puerto Carabuco",
+        "name": "Puerto Mayor de Carabuco",
         "province": "CAMACHO"
       }
     ],
@@ -1031,7 +1031,7 @@
     ],
     "municipalities": [
       {
-        "name": "Puerto Carabuco",
+        "name": "Puerto Mayor de Carabuco",
         "province": "CAMACHO"
       },
       {
@@ -2009,7 +2009,7 @@
     ],
     "municipalities": [
       {
-        "name": "San Andrés de Machaca",
+        "name": "La (Marka) San Andrés de Machaca",
         "province": "INGAVI"
       }
     ],
@@ -2072,7 +2072,7 @@
     ],
     "municipalities": [
       {
-        "name": "San Andrés de Machaca",
+        "name": "La (Marka) San Andrés de Machaca",
         "province": "INGAVI"
       }
     ],
@@ -2135,7 +2135,7 @@
     ],
     "municipalities": [
       {
-        "name": "Jesús de Machaca",
+        "name": "Jesús de Machaka",
         "province": "INGAVI"
       }
     ],
@@ -3153,18 +3153,18 @@
       "intervention_type": "Construcción",
       "project_status": "Sin inicio / cartera"
     },
-    "main_province": "JOSÉ MANUEL PANDO",
+    "main_province": "GENERAL JOSÉ MANUEL PANDO",
     "provinces": [
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
         "name": "Santiago de Machaca",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       },
       {
         "name": "Catacora",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -3220,14 +3220,14 @@
       "intervention_type": "Construcción",
       "project_status": "En contratación"
     },
-    "main_province": "JOSÉ MANUEL PANDO",
+    "main_province": "GENERAL JOSÉ MANUEL PANDO",
     "provinces": [
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
         "name": "Catacora",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -3283,14 +3283,14 @@
       "intervention_type": "Construcción",
       "project_status": "Paralizado / retrasado"
     },
-    "main_province": "JOSÉ MANUEL PANDO",
+    "main_province": "GENERAL JOSÉ MANUEL PANDO",
     "provinces": [
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
         "name": "Santiago de Machaca",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -3346,14 +3346,14 @@
       "intervention_type": "Mejoramiento",
       "project_status": "Sin inicio / cartera"
     },
-    "main_province": "JOSÉ MANUEL PANDO",
+    "main_province": "GENERAL JOSÉ MANUEL PANDO",
     "provinces": [
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
         "name": "Santiago de Machaca",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -3409,14 +3409,14 @@
       "intervention_type": "Mejoramiento",
       "project_status": "Sin inicio / cartera"
     },
-    "main_province": "JOSÉ MANUEL PANDO",
+    "main_province": "GENERAL JOSÉ MANUEL PANDO",
     "provinces": [
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
         "name": "Santiago de Machaca",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -3472,14 +3472,14 @@
       "intervention_type": "Mejoramiento",
       "project_status": "Sin inicio / cartera"
     },
-    "main_province": "JOSÉ MANUEL PANDO",
+    "main_province": "GENERAL JOSÉ MANUEL PANDO",
     "provinces": [
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
         "name": "Santiago de Machaca",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -4511,7 +4511,7 @@
         "province": "LOS ANDES"
       },
       {
-        "name": "Puerto Peréz",
+        "name": "Puerto Pérez",
         "province": "LOS ANDES"
       }
     ],
@@ -5772,7 +5772,7 @@
     "main_province": "MURILLO",
     "provinces": [
       "MURILLO",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
@@ -5781,7 +5781,7 @@
       },
       {
         "name": "Irupana",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -6570,7 +6570,7 @@
         "province": "OMASUYOS"
       },
       {
-        "name": "Ancoraimes",
+        "name": "Villa Ancoraimes",
         "province": "OMASUYOS"
       }
     ],
@@ -6823,7 +6823,7 @@
     ],
     "municipalities": [
       {
-        "name": "Ancoraimes",
+        "name": "Villa Ancoraimes",
         "province": "OMASUYOS"
       },
       {
@@ -6890,7 +6890,7 @@
     ],
     "municipalities": [
       {
-        "name": "Ancoraimes",
+        "name": "Villa Ancoraimes",
         "province": "OMASUYOS"
       }
     ],
@@ -7617,14 +7617,14 @@
       "intervention_type": "Mejoramiento",
       "project_status": "Paralizado / retrasado"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -7680,14 +7680,14 @@
       "intervention_type": "Mejoramiento",
       "project_status": "Paralizado / retrasado"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -7743,14 +7743,14 @@
       "intervention_type": "Mejoramiento",
       "project_status": "En contratación"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -7806,22 +7806,22 @@
       "intervention_type": "Construcción",
       "project_status": "En ejecución"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Irupana",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -7877,14 +7877,14 @@
       "intervention_type": "Construcción",
       "project_status": "Paralizado / retrasado"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -7940,14 +7940,14 @@
       "intervention_type": "Construcción",
       "project_status": "Sin inicio / cartera"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {

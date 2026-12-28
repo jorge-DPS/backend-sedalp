@@ -3,12 +3,29 @@
 namespace Database\Seeders\Territory;
 
 /**
- * Catálogo institucional basado en «regiones divididas.docx».
- * Copacabana tiene la corrección autorizada a MANCO KAPAC.
- * Cajuata conserva su región institucional. La excepción cartográfica se aplica mediante el seeder configurado.
+ * Catálogo oficial «mun_reg.xlsx»: provincia, municipio y región de los 87 municipios.
+ * Dos nombres se completan porque el archivo los trae recortados o sin tilde:
+ * GENERAL JOSÉ MANUEL PANDO («General Jose Manuel») y Waldo Ballivián («Waldo Ballivian»).
  */
 final class SimredTerritoryCatalog
 {
+    /**
+     * Nombres anteriores al catálogo oficial. Permiten renombrar la fila existente en lugar de duplicarla.
+     *
+     * @var array<string, string>
+     */
+    private const PREVIOUS_NAMES = [
+        'SUR YUNGAS' => 'SUD YUNGAS',
+        'GENERAL JOSÉ MANUEL PANDO' => 'JOSÉ MANUEL PANDO',
+        'Villa Ancoraimes' => 'Ancoraimes',
+        'Puerto Mayor de Carabuco' => 'Puerto Carabuco',
+        'Sicasica' => 'Sica Sica',
+        'Puerto Mayor de Guaqui' => 'Puerto Guaqui',
+        'La (Marka) San Andrés de Machaca' => 'San Andrés de Machaca',
+        'Jesús de Machaka' => 'Jesús de Machaca',
+        'Puerto Pérez' => 'Puerto Peréz',
+    ];
+
     /** @return array<string, array<string, list<string>>> */
     public static function regions(): array
     {
@@ -38,7 +55,6 @@ final class SimredTerritoryCatalog
                     'Luribay',
                 ],
                 'INQUISIVI' => [
-                    'Cajuata',
                     'Ichoca',
                     'Quime',
                     'Colquiri',
@@ -70,7 +86,10 @@ final class SimredTerritoryCatalog
                 ],
             ],
             'REGIÓN YUNGAS' => [
-                'SUD YUNGAS' => [
+                'INQUISIVI' => [
+                    'Cajuata',
+                ],
+                'SUR YUNGAS' => [
                     'Chulumani',
                     'Irupana',
                     'Yanacachi',
@@ -84,8 +103,8 @@ final class SimredTerritoryCatalog
             ],
             'REGIÓN ALTIPLANO SUR' => [
                 'INGAVI' => [
-                    'San Andrés de Machaca',
-                    'Jesús de Machaca',
+                    'La (Marka) San Andrés de Machaca',
+                    'Jesús de Machaka',
                 ],
                 'GUALBERTO VILLARROEL' => [
                     'San Pedro de Curahuara',
@@ -102,12 +121,12 @@ final class SimredTerritoryCatalog
                     'Nazacara de Pacajes',
                     'Santiago de Callapa',
                 ],
-                'JOSÉ MANUEL PANDO' => [
+                'GENERAL JOSÉ MANUEL PANDO' => [
                     'Santiago de Machaca',
                     'Catacora',
                 ],
                 'AROMA' => [
-                    'Sica Sica',
+                    'Sicasica',
                     'Umala',
                     'Ayo Ayo',
                     'Calamarca',
@@ -119,7 +138,7 @@ final class SimredTerritoryCatalog
             'REGIÓN ALTIPLANO NORTE' => [
                 'OMASUYOS' => [
                     'Achacachi',
-                    'Ancoraimes',
+                    'Villa Ancoraimes',
                     'Chua Cocani',
                     'Huarina',
                     'Huatajata',
@@ -129,17 +148,17 @@ final class SimredTerritoryCatalog
                     'Escoma',
                     'Humanata',
                     'Puerto Acosta',
-                    'Puerto Carabuco',
+                    'Puerto Mayor de Carabuco',
                 ],
                 'INGAVI' => [
                     'Desaguadero',
-                    'Puerto Guaqui',
+                    'Puerto Mayor de Guaqui',
                     'Taraco',
                     'Tiahuanacu',
                 ],
                 'LOS ANDES' => [
                     'Batallas',
-                    'Puerto Peréz',
+                    'Puerto Pérez',
                 ],
                 'MANCO KAPAC' => [
                     'Copacabana',
@@ -167,6 +186,12 @@ final class SimredTerritoryCatalog
                 ],
             ],
         ];
+    }
+
+    /** @return list<string> */
+    public static function namesFor(string $name): array
+    {
+        return array_values(array_filter([$name, self::PREVIOUS_NAMES[$name] ?? null]));
     }
 
     /** @return list<string> */

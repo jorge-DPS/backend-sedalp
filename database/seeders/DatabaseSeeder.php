@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Database\Seeders\Investment\InvestmentSeeder;
+use Database\Seeders\Municipal\MunicipalAuthorities2026Seeder;
+use Database\Seeders\Population\PopulationSeeder;
 use Database\Seeders\Territory\TerritoryCatalogSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -24,13 +26,17 @@ class DatabaseSeeder extends Seeder
             SiteContentSeeder::class,
 
             // Catálogo territorial
-            \Database\Seeders\Territory\TerritoryCatalogSeeder::class,
+            TerritoryCatalogSeeder::class,
 
             // Autoridades municipales
-            \Database\Seeders\Municipal\MunicipalAuthorities2026Seeder::class,
+            MunicipalAuthorities2026Seeder::class,
 
             // Inversiones
-            \Database\Seeders\Investment\InvestmentSeeder::class,
+            InvestmentSeeder::class,
+
+            // Temáticas
+            ThematicAreaSeeder::class,
+            PopulationSeeder::class,
         ]);
     }
 }

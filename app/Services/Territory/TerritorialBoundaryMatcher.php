@@ -12,7 +12,11 @@ use Illuminate\Support\Str;
 class TerritorialBoundaryMatcher
 {
     private const ALIASES = [
-        'province' => ['general jose manuel' => 'jose manuel pando', 'sur yungas' => 'sud yungas'],
+        'province' => [
+            'general jose manuel' => 'jose manuel pando',
+            'general jose manuel pando' => 'jose manuel pando',
+            'sur yungas' => 'sud yungas',
+        ],
         'municipality' => [
             'villa ancoraimes' => 'ancoraimes',
             'sicasica' => 'sica sica',

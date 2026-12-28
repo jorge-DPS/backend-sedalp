@@ -7,6 +7,8 @@ use App\Models\Investment\Project;
 use App\Models\Municipal\MunicipalAuthority;
 use App\Models\Municipal\MunicipalPoa;
 use App\Models\Municipal\MunicipalTerm;
+use App\Models\Population\CensusMedianAge;
+use App\Models\Population\CensusPopulation;
 use Database\Factories\Territory\MunicipalityFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -91,6 +93,18 @@ class Municipality extends Model
     public function municipalTerms(): HasMany
     {
         return $this->hasMany(MunicipalTerm::class);
+    }
+
+    /** @return HasMany<CensusPopulation, $this> */
+    public function censusPopulations(): HasMany
+    {
+        return $this->hasMany(CensusPopulation::class);
+    }
+
+    /** @return HasMany<CensusMedianAge, $this> */
+    public function censusMedianAges(): HasMany
+    {
+        return $this->hasMany(CensusMedianAge::class);
     }
 
     /** @param Builder<Municipality> $query */

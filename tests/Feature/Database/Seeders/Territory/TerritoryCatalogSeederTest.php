@@ -13,9 +13,7 @@ use Database\Seeders\Territory\SimredTerritoryCatalog;
 use Database\Seeders\Territory\TerritoryCatalogSeeder;
 use Illuminate\Console\Command;
 
-it('carga exactamente las 7 regiones, 20 provincias y 87 municipios del catálogo institucional', function (): void {
-    $this->app->instance('env', 'local');
-    config(['maps.cajuata_provisional_yungas' => false]);
+it('carga exactamente las 7 regiones, 20 provincias y 87 municipios del catálogo oficial', function (): void {
     $this->seed(TerritoryCatalogSeeder::class);
 
     expect(Region::count())->toBe(7)
@@ -42,14 +40,12 @@ it('carga exactamente las 7 regiones, 20 provincias y 87 municipios del catálog
     $cajuata = Municipality::where('name', 'Cajuata')->sole();
     $copacabana = Municipality::where('name', 'Copacabana')->sole();
 
-    expect($cajuata->region->name)->toBe('REGIÓN VALLES INTERANDINOS SUR')
+    expect($cajuata->region->name)->toBe('REGIÓN YUNGAS')
         ->and($cajuata->province->name)->toBe('INQUISIVI')
         ->and($copacabana->province->name)->toBe('MANCO KAPAC')
         ->and($copacabana->region->name)->toBe('REGIÓN ALTIPLANO NORTE')
-        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(7)
-        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(11)
-        ->and(Municipality::where('name', 'Puerto Peréz')->exists())->toBeTrue()
-        ->and(Municipality::where('name', 'Puerto Guaqui')->exists())->toBeTrue();
+        ->and(Municipality::where('name', 'Puerto Pérez')->exists())->toBeTrue()
+        ->and(Municipality::where('name', 'Puerto Mayor de Guaqui')->exists())->toBeTrue();
 });
 
 it('es idempotente y no crea periodos históricos con la fecha de ejecución', function (): void {
@@ -75,98 +71,73 @@ it('es idempotente y no crea periodos históricos con la fecha de ejecución', f
         ->and(Municipality::where('name', 'Cajuata')->sole()->region->name)->toBe('REGIÓN YUNGAS');
 });
 
-it('corrige municipios existentes en su misma fila y conserva los vínculos de otros módulos', function (): void {
-    $this->app->instance('env', 'local');
-    config(['maps.cajuata_provisional_yungas' => false]);
+it('lleva una base con el catálogo anterior al oficial en las mismas filas y conserva sus vínculos', function (): void {
     $this->seed(TerritoryCatalogSeeder::class);
+    $ids = Municipality::orderBy('id')->pluck('id')->all();
+    $official = Municipality::orderBy('id')->pluck('name')->all();
+    $provinces = Province::orderBy('id')->pluck('name', 'id')->all();
 
+    $southValleys = Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole();
+    $losAndes = Province::where('name', 'LOS ANDES')->sole();
     $cajuata = Municipality::where('name', 'Cajuata')->sole();
     $copacabana = Municipality::where('name', 'Copacabana')->sole();
-    $losAndes = Province::where('name', 'LOS ANDES')->sole();
     $mancoKapac = $copacabana->province;
+    $cajuata->update(['region_id' => $southValleys->id]);
     $copacabana->update(['province_id' => $losAndes->id, 'official_code' => '021701']);
+
+    foreach ([
+        'Villa Ancoraimes' => 'Ancoraimes',
+        'Puerto Mayor de Carabuco' => 'Puerto Carabuco',
+        'Sicasica' => 'Sica Sica',
+        'Puerto Mayor de Guaqui' => 'Puerto Guaqui',
+        'La (Marka) San Andrés de Machaca' => 'San Andrés de Machaca',
+        'Jesús de Machaka' => 'Jesús de Machaca',
+        'Puerto Pérez' => 'Puerto Peréz',
+    ] as $name => $previous) {
+        Municipality::where('name', $name)->sole()->update(['name' => $previous]);
+    }
+    Province::where('name', 'SUR YUNGAS')->sole()->update(['name' => 'SUD YUNGAS']);
+    Province::where('name', 'GENERAL JOSÉ MANUEL PANDO')->sole()->update(['name' => 'JOSÉ MANUEL PANDO']);
+
     $history = MunicipalityRegionMembership::factory()->for($copacabana)->create()->fresh();
     $project = Project::factory()->create();
     $project->municipalities()->attach([$cajuata->id, $copacabana->id]);
     $poa = MunicipalPoa::factory()->for($copacabana)->create();
     $authority = MunicipalAuthority::factory()->for($cajuata)->create();
+    $total = Municipality::count();
 
-    $this->seed(MunicipalityCatalogSeeder::class);
-    expect($cajuata->fresh()->region_id)->toBe($cajuata->region_id)
-        ->and(Municipality::where('name', 'Copacabana')->sole()->id)->toBe($copacabana->id)
-        ->and($copacabana->fresh()->province_id)->toBe($mancoKapac->id)
-        ->and($copacabana->fresh()->official_code)->toBe('021701');
+    $this->seed(TerritoryCatalogSeeder::class);
 
-    $this->app->instance('env', 'testing');
-    config(['maps.cajuata_provisional_yungas' => true]);
-    $this->seed(MunicipalityCatalogSeeder::class);
-    expect(Municipality::where('name', 'Cajuata')->sole()->id)->toBe($cajuata->id)
+    expect(Municipality::whereKey($ids)->orderBy('id')->pluck('name')->all())->toBe($official)
+        ->and(Municipality::count())->toBe($total)
+        ->and(Province::whereKey(array_keys($provinces))->orderBy('id')->pluck('name', 'id')->all())->toBe($provinces)
         ->and($cajuata->fresh()->region->name)->toBe('REGIÓN YUNGAS')
-        ->and($cajuata->fresh()->province_id)->toBe($cajuata->province_id)
+        ->and($cajuata->fresh()->province->name)->toBe('INQUISIVI')
         ->and($cajuata->regionMemberships()->exists())->toBeFalse()
+        ->and($copacabana->fresh()->province_id)->toBe($mancoKapac->id)
+        ->and($copacabana->fresh()->official_code)->toBe('021701')
         ->and($copacabana->regionMemberships()->sole()->getAttributes())->toBe($history->getAttributes())
-        ->and($project->municipalities()->orderBy('municipalities.id')->pluck('municipalities.id')->all())->toBe([$cajuata->id, $copacabana->id])
-        ->and(Project::inProvince($mancoKapac->id)->find($project->id)?->id)->toBe($project->id)
+        ->and($project->municipalities()->orderBy('municipalities.id')->pluck('municipalities.id')->all())->toEqualCanonicalizing([$cajuata->id, $copacabana->id])
         ->and($poa->fresh()->municipality_id)->toBe($copacabana->id)
-        ->and($authority->fresh()->municipality_id)->toBe($cajuata->id)
-        ->and(Municipality::count())->toBe(87);
+        ->and($authority->fresh()->municipality_id)->toBe($cajuata->id);
 });
 
-it('avisa y conserva Cajuata si ya tiene un periodo regional abierto o cerrado', function (bool $enable, ?string $validTo): void {
-    $this->app->instance('env', 'local');
-    config(['maps.cajuata_provisional_yungas' => ! $enable]);
+it('avisa y conserva Cajuata si ya tiene un periodo regional abierto o cerrado', function (?string $validTo): void {
     $this->seed(TerritoryCatalogSeeder::class);
     $cajuata = Municipality::where('name', 'Cajuata')->sole();
+    $cajuata->update(['region_id' => Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->id]);
     $history = MunicipalityRegionMembership::factory()->for($cajuata)->create(['valid_from' => '2020-01-01', 'valid_to' => $validTo])->fresh();
 
-    config(['maps.cajuata_provisional_yungas' => $enable]);
     $this->artisan('db:seed', ['--class' => MunicipalityCatalogSeeder::class])
         ->expectsOutputToContain('Cajuata tiene historial regional')
         ->assertSuccessful();
 
-    expect($cajuata->fresh()->getAttributes())->toBe($cajuata->getAttributes())
-        ->and($cajuata->regionMemberships()->sole()->getAttributes())->toBe($history->getAttributes())
-        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe($enable ? 7 : 8)
-        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe($enable ? 11 : 10);
+    expect($cajuata->fresh()->region->name)->toBe('REGIÓN VALLES INTERANDINOS SUR')
+        ->and($cajuata->regionMemberships()->sole()->getAttributes())->toBe($history->getAttributes());
 })->with([
-    'activar con periodo abierto' => [true, null],
-    'activar con periodo cerrado' => [true, '2021-01-01'],
-    'retirar con periodo abierto' => [false, null],
-    'retirar con periodo cerrado' => [false, '2021-01-01'],
+    'periodo abierto' => [null],
+    'periodo cerrado' => ['2021-01-01'],
 ]);
-
-it('activa y retira explícitamente la excepción en una demostración sin cambiar IDs ni registrar historial', function (): void {
-    $this->app->instance('env', 'demo');
-    config(['maps.cajuata_provisional_yungas' => false]);
-    $this->seed(TerritoryCatalogSeeder::class);
-    $original = Municipality::where('name', 'Cajuata')->sole();
-
-    config(['maps.cajuata_provisional_yungas' => true]);
-    expect($original->fresh()->region_id)->toBe($original->region_id);
-    $this->seed(TerritoryCatalogSeeder::class);
-    expect($original->fresh()->region->name)->toBe('REGIÓN YUNGAS')
-        ->and(Region::where('name', 'REGIÓN YUNGAS')->sole()->municipalities()->count())->toBe(8)
-        ->and(Region::where('name', 'REGIÓN VALLES INTERANDINOS SUR')->sole()->municipalities()->count())->toBe(10);
-
-    config(['maps.cajuata_provisional_yungas' => false]);
-    $this->seed(TerritoryCatalogSeeder::class);
-    expect($original->fresh()->region_id)->toBe($original->region_id)
-        ->and($original->fresh()->province_id)->toBe($original->province_id)
-        ->and($original->regionMemberships()->exists())->toBeFalse()
-        ->and(Municipality::count())->toBe(87);
-});
-
-it('excluye la excepción en producción aunque se configure como activa', function (): void {
-    config(['maps.cajuata_provisional_yungas' => false]);
-    $this->seed(TerritoryCatalogSeeder::class);
-    $this->app->instance('env', 'production');
-    config(['maps.cajuata_provisional_yungas' => true]);
-
-    app(MunicipalityCatalogSeeder::class)->run();
-
-    expect(Municipality::where('name', 'Cajuata')->sole()->region->name)->toBe('REGIÓN VALLES INTERANDINOS SUR')
-        ->and(Municipality::where('name', 'Copacabana')->sole()->province->name)->toBe('MANCO KAPAC');
-});
 
 it('reutiliza región Metropolitana y provincias en formato título sin duplicarlas', function (): void {
     $this->seed(RegionBoundarySeeder::class);

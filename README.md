@@ -24,18 +24,15 @@ php artisan route:list --path=boundaries --no-interaction
 
 La suite requiere **sedalp_testing** con PostGIS. Para repetir la integración con archivos reales, define **SIMRED_BOUNDARY_ARCHIVE_DIR** con los ZIP de regiones, provincias y el ZIP municipal corregido. **SIMRED_BOUNDARY_MUNICIPAL_ORIGINAL** permite comprobar también el rechazo del RAR5 mal etiquetado cuando está disponible. **SIMRED_BOUNDARY_SPATIAL_REPORT=1** emite un extracto de la verificación. La prueba espera 7, 20 y 87 entidades, 111.831, 133.092 y 215.828 posiciones, respectivamente, y origen EPSG:32719.
 
-### Excepción cartográfica de Cajuata
+### Catálogo territorial oficial
 
-El catálogo institucional conserva a Cajuata en Inquisivi y Región Valles Interandinos Sur. Copacabana está en Manco Kapac y Región Altiplano Norte. La opción **SIMRED_CAJUATA_PROVISIONAL_YUNGAS** tiene valor **false** por defecto. Solo surte efecto cuando **APP_ENV** es **local**, **development**, **demo**, **staging** o **testing**. PHPUnit la activa explícitamente para sus pruebas. Fuera de esos entornos, el seeder aplica el catálogo institucional.
-
-Para activar la excepción en una base de desarrollo o demostración autorizada, indica **SIMRED_CAJUATA_PROVISIONAL_YUNGAS=true**, confirma el destino de la conexión y ejecuta el seeder explícitamente. El arranque de Laravel no escribe estos registros.
+El catálogo oficial asigna Cajuata a la provincia Inquisivi y a la Región Yungas. Copacabana está en Manco Kapac y Región Altiplano Norte. **TerritoryCatalogSeeder** aplica las mismas asignaciones en todos los entornos.
 
 ~~~powershell
-php artisan config:clear --no-interaction
 php artisan db:seed --class='Database\Seeders\Territory\TerritoryCatalogSeeder' --no-interaction
 ~~~
 
-Para retirar la excepción, establece el valor en **false** y repite los mismos comandos. El seeder usa la fila existente y devuelve a Cajuata a Valles Interandinos Sur cuando carece de historial. Si existe un período abierto o cerrado, avisa y conserva la región actual junto con su historial. Ese caso requiere revisión institucional. Los IDs, la provincia y los vínculos con inversiones, POA y autoridades se conservan en ambos sentidos.
+En una base ya cargada, el seeder renombra las filas existentes con el nombre oficial y conserva los IDs y los vínculos con inversiones, POA y autoridades. Si Cajuata está en otra región y tiene historial regional, avisa y conserva su asignación hasta que se revise.
 
 Verifica los conteos con una consulta de lectura sobre la misma conexión.
 
@@ -52,17 +49,17 @@ SELECT (SELECT count(*) FROM regions WHERE deleted_at IS NULL) AS regiones,
        (SELECT count(*) FROM municipalities WHERE deleted_at IS NULL) AS municipios;
 ~~~
 
-| Región | Institucional | Excepción aplicada |
-|---|---:|---:|
-| Metropolitana | 8 | 8 |
-| Valles Interandinos Sur | 11 | 10 |
-| Valles Interandinos Norte | 11 | 11 |
-| Yungas | 7 | 8 |
-| Altiplano Sur | 22 | 22 |
-| Altiplano Norte | 19 | 19 |
-| Amazónica | 9 | 9 |
+| Región | Municipios |
+|---|---:|
+| Metropolitana | 8 |
+| Valles Interandinos Sur | 10 |
+| Valles Interandinos Norte | 11 |
+| Yungas | 8 |
+| Altiplano Sur | 22 |
+| Altiplano Norte | 19 |
+| Amazónica | 9 |
 
-En ambos casos el catálogo reúne 7 regiones, 20 provincias y 87 municipios.
+El catálogo reúne 7 regiones, 20 provincias y 87 municipios.
 
 ### API administrativa
 

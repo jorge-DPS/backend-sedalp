@@ -1,20 +1,100 @@
 {
-  "version": 2,
   "skills": {
+    "council": {
+      "commit": "88e768f5966094ce7ee163d205ce61c0a566ae31",
+      "computedHash": "0f21768b43620a230dbb407203eda352abbb2c64406117d6fbe07e2bd29cf168",
+      "installMode": "copy",
+      "skillPath": "skills/council/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
+      "installMode": "copy",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "mempalace": {
+      "commit": "8815db887bd3c6a078cc9bcdffacecf5f898b408",
+      "computedHash": "a162f749cd121fc4d8b2beff0b9ba6ee6d4ffab9a058e8b782ba429def7aca7f",
+      "installMode": "copy",
+      "skillPath": "skills/mempalace/SKILL.md",
+      "source": "MemPalace/mempalace",
+      "sourceType": "github"
+    },
+    "mempalace-recall": {
+      "commit": "8815db887bd3c6a078cc9bcdffacecf5f898b408",
+      "computedHash": "3390ed3be027b56b5214544eb39fa103ee7ec52e0c75289b51b07485286b8ae4",
+      "installMode": "copy",
+      "skillPath": "skills/mempalace-recall/SKILL.md",
+      "source": "MemPalace/mempalace",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-audit": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-debt": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-debt/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-gain": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "8dc7d5a5314e0720ff2e2b740486314b4607765181ede820f6b7e86a3d5fd814",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-gain/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-help": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "9e9a4a4b9a6f2b10d136e3336f06ed8cbcde047c96e585b010d5e2ca2df15bbd",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-help/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-review": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "d3129d8175cfd80911ffae9c0ee8685688a679dbe5c02428fc2bbce6de8e900d",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
     "postgresql-best-practices": {
-      "source": "microsoft/postgres-skills",
       "commit": "b7908c0b53b2a292fb8286d4d4bdba7ea4690291",
-      "sourceType": "github",
+      "computedHash": "4b4a87152b2ab4cc4d9f7725f14c1d745646d14431971316e9858cfea4c4eb62",
       "skillPath": "plugin/skills/postgresql-best-practices/SKILL.md",
-      "computedHash": "4b4a87152b2ab4cc4d9f7725f14c1d745646d14431971316e9858cfea4c4eb62"
+      "source": "microsoft/postgres-skills",
+      "sourceType": "github"
     },
     "security-threat-model": {
-      "source": "openai/skills",
-      "ref": "main",
       "commit": "49f948faa9258a0c61caceaf225e179651397431",
-      "sourceType": "github",
+      "computedHash": "6d66f27a8e4353f49264547acf4e541efd835f2e3a2d91f5a43e2104be5bd65e",
+      "ref": "main",
       "skillPath": "skills/.curated/security-threat-model/SKILL.md",
-      "computedHash": "6d66f27a8e4353f49264547acf4e541efd835f2e3a2d91f5a43e2104be5bd65e"
+      "source": "openai/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
