@@ -16,9 +16,6 @@ class MunicipalityCatalogSeeder extends Seeder
         $regions = Region::query()->get()->keyBy('name');
         $provinces = Province::query()->get()->keyBy('name');
         $existing = Municipality::withTrashed()->get();
-        $provisionalYungas = app()->environment(['local', 'development', 'demo', 'staging', 'testing'])
-            && config('maps.cajuata_provisional_yungas') === true;
-        $yungas = $regions->get('REGIÓN YUNGAS') ?? throw new RuntimeException('Primero ejecute RegionCatalogSeeder. Región ausente: REGIÓN YUNGAS');
         $total = 0;
 
         foreach (SimredTerritoryCatalog::regions() as $regionName => $provinceGroups) {
@@ -36,32 +33,29 @@ class MunicipalityCatalogSeeder extends Seeder
                 }
 
                 foreach ($municipalities as $name) {
-                    $isCajuata = $name === 'Cajuata';
-                    $targetRegion = $isCajuata && $provisionalYungas ? $yungas : $region;
-                    $previousRegion = $isCajuata ? ($provisionalYungas ? $region : $yungas) : null;
-                    $municipality = SimredCatalogMatch::one($existing, [$name]);
+                    $municipality = SimredCatalogMatch::one($existing, SimredTerritoryCatalog::namesFor($name));
 
                     if ($municipality === null) {
                         // Se crea directamente porque MunicipalityService::create() fijaría
-                        // «hoy» como inicio histórico, fecha no acreditada por el DOCX.
+                        // «hoy» como inicio histórico, fecha no acreditada por el catálogo.
                         $municipality = Municipality::create([
                             'name' => $name,
                             'province_id' => $province->id,
-                            'region_id' => $targetRegion->id,
+                            'region_id' => $region->id,
                             'active' => true,
                         ]);
                         $existing->push($municipality);
-                    } elseif ($isCajuata || $name === 'Copacabana') {
+                    } elseif (in_array($name, ['Cajuata', 'Copacabana'], true)) {
                         DB::transaction(fn () => $this->reconcile(
                             Municipality::query()->lockForUpdate()->findOrFail($municipality->id),
                             $name,
-                            $targetRegion->id,
+                            $region->id,
                             $province->id,
-                            previousRegionId: $previousRegion?->id,
+                            previousRegionId: $name === 'Cajuata' ? $regions->get('REGIÓN VALLES INTERANDINOS SUR')?->id : null,
                             previousProvinceId: $name === 'Copacabana' ? $provinces->get('LOS ANDES')?->id : null,
                         ));
                     } else {
-                        $this->reconcile($municipality, $name, $targetRegion->id, $province->id);
+                        $this->reconcile($municipality, $name, $region->id, $province->id);
                     }
 
                     $total++;

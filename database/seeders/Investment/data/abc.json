@@ -1237,7 +1237,7 @@
     "main_province": "CARANAVI",
     "provinces": [
       "CARANAVI",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
@@ -1250,7 +1250,7 @@
       },
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -1435,7 +1435,7 @@
     "main_province": "CARANAVI",
     "provinces": [
       "CARANAVI",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
@@ -1444,7 +1444,7 @@
       },
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -1638,7 +1638,7 @@
     "main_province": "CARANAVI",
     "provinces": [
       "CARANAVI",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
@@ -1647,7 +1647,7 @@
       },
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -1706,7 +1706,7 @@
     "main_province": "CARANAVI",
     "provinces": [
       "CARANAVI",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
@@ -1715,7 +1715,7 @@
       },
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -1903,7 +1903,7 @@
     ],
     "municipalities": [
       {
-        "name": "Puerto Guaqui",
+        "name": "Puerto Mayor de Guaqui",
         "province": "INGAVI"
       },
       {
@@ -2098,7 +2098,7 @@
     "main_province": "INGAVI",
     "provinces": [
       "INGAVI",
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
@@ -2106,12 +2106,12 @@
         "province": "INGAVI"
       },
       {
-        "name": "Jesús de Machaca",
+        "name": "Jesús de Machaka",
         "province": "INGAVI"
       },
       {
         "name": "Santiago de Machaca",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -2302,14 +2302,14 @@
       "intervention_type": "Construcción",
       "project_status": "En ejecución"
     },
-    "main_province": "JOSÉ MANUEL PANDO",
+    "main_province": "GENERAL JOSÉ MANUEL PANDO",
     "provinces": [
-      "JOSÉ MANUEL PANDO"
+      "GENERAL JOSÉ MANUEL PANDO"
     ],
     "municipalities": [
       {
         "name": "Santiago de Machaca",
-        "province": "JOSÉ MANUEL PANDO"
+        "province": "GENERAL JOSÉ MANUEL PANDO"
       }
     ],
     "budget": {
@@ -3831,7 +3831,7 @@
         "province": "INGAVI"
       },
       {
-        "name": "Puerto Guaqui",
+        "name": "Puerto Mayor de Guaqui",
         "province": "INGAVI"
       },
       {
@@ -4181,7 +4181,7 @@
         "province": "INGAVI"
       },
       {
-        "name": "Puerto Guaqui",
+        "name": "Puerto Mayor de Guaqui",
         "province": "INGAVI"
       }
     ],
@@ -4309,16 +4309,16 @@
     "main_province": "NOR YUNGAS",
     "provinces": [
       "NOR YUNGAS",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Yanacachi",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -4440,16 +4440,16 @@
     "main_province": "NOR YUNGAS",
     "provinces": [
       "NOR YUNGAS",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Yanacachi",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -4508,16 +4508,16 @@
     "main_province": "NOR YUNGAS",
     "provinces": [
       "NOR YUNGAS",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Yanacachi",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -4577,7 +4577,7 @@
     "provinces": [
       "NOR YUNGAS",
       "CARANAVI",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
@@ -4594,7 +4594,7 @@
       },
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -4657,7 +4657,7 @@
     "municipalities": [
       {
         "name": "Yanacachi",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -4716,7 +4716,7 @@
     "main_province": "NOR YUNGAS",
     "provinces": [
       "NOR YUNGAS",
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
@@ -4788,7 +4788,7 @@
     "municipalities": [
       {
         "name": "Yanacachi",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -4923,7 +4923,7 @@
         "province": "OMASUYOS"
       },
       {
-        "name": "Ancoraimes",
+        "name": "Villa Ancoraimes",
         "province": "OMASUYOS"
       },
       {
@@ -5248,14 +5248,14 @@
       "intervention_type": "Rehabilitación",
       "project_status": "Gestión de financiamiento"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -5311,19 +5311,19 @@
       "intervention_type": "Rehabilitación",
       "project_status": "Sin inicio / cartera"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS",
+      "SUR YUNGAS",
       "INQUISIVI"
     ],
     "municipalities": [
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Irupana",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Villa Libertad Licoma",
@@ -5383,14 +5383,14 @@
       "intervention_type": "Rehabilitación",
       "project_status": "Paralizado / retrasado"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Palos Blancos",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -5446,19 +5446,19 @@
       "intervention_type": "Conservación vial",
       "project_status": "En ejecución"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS",
+      "SUR YUNGAS",
       "INQUISIVI"
     ],
     "municipalities": [
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       },
       {
         "name": "Irupana",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {
@@ -5514,14 +5514,14 @@
       "intervention_type": "Conservación vial",
       "project_status": "En contratación"
     },
-    "main_province": "SUD YUNGAS",
+    "main_province": "SUR YUNGAS",
     "provinces": [
-      "SUD YUNGAS"
+      "SUR YUNGAS"
     ],
     "municipalities": [
       {
         "name": "Chulumani",
-        "province": "SUD YUNGAS"
+        "province": "SUR YUNGAS"
       }
     ],
     "budget": {

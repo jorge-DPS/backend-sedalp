@@ -46,13 +46,13 @@ it('asigna los códigos INE a los municipios cuyo nombre se escribe distinto en 
 
     expect(Municipality::where('official_code', $code)->sole()->name)->toBe($name);
 })->with([
-    ['020202', 'Ancoraimes'],
-    ['020403', 'Puerto Carabuco'],
-    ['020802', 'Puerto Guaqui'],
-    ['020805', 'San Andrés de Machaca'],
-    ['020806', 'Jesús de Machaca'],
-    ['021204', 'Puerto Peréz'],
-    ['021301', 'Sica Sica'],
+    ['020202', 'Villa Ancoraimes'],
+    ['020403', 'Puerto Mayor de Carabuco'],
+    ['020802', 'Puerto Mayor de Guaqui'],
+    ['020805', 'La (Marka) San Andrés de Machaca'],
+    ['020806', 'Jesús de Machaka'],
+    ['021204', 'Puerto Pérez'],
+    ['021301', 'Sicasica'],
 ]);
 
 it('se puede repetir sin duplicar y corrige un valor alterado', function (): void {
@@ -70,28 +70,24 @@ it('se puede repetir sin duplicar y corrige un valor alterado', function (): voi
 
 it('reconoce por su código a un municipio renombrado', function (): void {
     $this->seed([TerritoryCatalogSeeder::class, PopulationSeeder::class]);
-    $municipality = Municipality::where('name', 'Puerto Peréz')->sole();
-    $municipality->update(['name' => 'Puerto Pérez']);
+    $municipality = Municipality::where('name', 'Puerto Pérez')->sole();
+    $municipality->update(['name' => 'Pto. Pérez']);
 
     $this->seed(PopulationSeeder::class);
 
-    expect($municipality->fresh()->only(['name', 'official_code']))->toBe(['name' => 'Puerto Pérez', 'official_code' => '021204'])
+    expect($municipality->fresh()->only(['name', 'official_code']))->toBe(['name' => 'Pto. Pérez', 'official_code' => '021204'])
         ->and(CensusPopulation::count())->toBe(14010);
 });
 
-it('suma por región según la asignación vigente de Cajuata', function (bool $provisional, int $yungas, int $southValleys): void {
-    config(['maps.cajuata_provisional_yungas' => $provisional]);
+it('suma Cajuata en Yungas, como indica el catálogo oficial', function (): void {
     $this->seed([TerritoryCatalogSeeder::class, PopulationSeeder::class]);
 
     $region = fn (string $name): int => (int) CensusPopulation::query()->whereRelation('census', 'year', 2024)
         ->whereRelation('municipality.region', 'name', $name)->sum('population');
 
-    expect($region('REGIÓN YUNGAS'))->toBe($yungas)
-        ->and($region('REGIÓN VALLES INTERANDINOS SUR'))->toBe($southValleys);
-})->with([
-    'catálogo institucional' => [false, 173162, 144456],
-    'excepción provisional en Yungas' => [true, 188727, 128891],
-]);
+    expect($region('REGIÓN YUNGAS'))->toBe(188727)
+        ->and($region('REGIÓN VALLES INTERANDINOS SUR'))->toBe(128891);
+});
 
 it('no guarda nada si falta el catálogo o un municipio tiene otro código', function (): void {
     expect(fn () => $this->seed(PopulationSeeder::class))->toThrow(RuntimeException::class, 'Primero ejecute TerritoryCatalogSeeder');
