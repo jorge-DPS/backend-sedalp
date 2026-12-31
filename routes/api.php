@@ -59,6 +59,7 @@ Route::prefix('admin')
         require __DIR__.'/api/content.php';
         require __DIR__.'/api/investment.php';
         require __DIR__.'/api/municipal.php';
+        require __DIR__.'/api/population.php';
 
         // NOTICIAS
 

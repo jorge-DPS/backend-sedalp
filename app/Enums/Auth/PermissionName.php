@@ -95,6 +95,12 @@ enum PermissionName: string
     case MUNICIPALITIES_UPDATE = 'municipalities.update';
     case MUNICIPALITIES_DELETE = 'municipalities.delete';
 
+    // Población
+    case POPULATION_VIEW = 'population.view';
+    case POPULATION_CREATE = 'population.create';
+    case POPULATION_UPDATE = 'population.update';
+    case POPULATION_DELETE = 'population.delete';
+
     // Asignaciones regionales
     case REGION_ASSIGNMENTS_VIEW = 'region_assignments.view';
     case REGION_ASSIGNMENTS_CREATE = 'region_assignments.create';

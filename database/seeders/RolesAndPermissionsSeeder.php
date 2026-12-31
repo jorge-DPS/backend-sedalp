@@ -32,6 +32,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $this->call(InvestmentPermissionsSeeder::class);
         $this->call(MunicipalPermissionsSeeder::class);
+        $this->call(PopulationPermissionsSeeder::class);
 
         // Limpiar nuevamente
         app(PermissionRegistrar::class)->forgetCachedPermissions();
