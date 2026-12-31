@@ -101,3 +101,66 @@ it('responde vacío cuando todavía no se cargaron los censos', function (): voi
         ->assertOk()
         ->assertJsonPath('data', ['censuses' => [], 'regions' => [], 'municipalities' => []]);
 });
+
+it('entrega sexo y edades de los 87 municipios y suman los del departamento', function (): void {
+    $this->seed([TerritoryCatalogSeeder::class, PopulationSeeder::class]);
+
+    $response = $this->getJson('/api/public/population/municipalities')
+        ->assertOk()
+        ->assertHeader('Cache-Control', 'no-store, private')
+        ->assertJsonCount(87, 'data');
+    $municipalities = collect($response->json('data'));
+    $summary = $this->getJson('/api/public/population')->json('data');
+
+    expect(array_keys($municipalities->first()))->toBe(['id', 'official_code', 'censuses']);
+    foreach ($summary['censuses'] as $index => $census) {
+        $rows = $municipalities->pluck('censuses.'.$index);
+
+        expect($rows->pluck('year')->unique()->all())->toBe([$census['year']]);
+        foreach (['urban', 'rural'] as $area) {
+            foreach (['men', 'women'] as $sex) {
+                expect($rows->pluck("{$area}.{$sex}")->flatten()->sum())->toBe($census['profile'][$area][$sex]);
+            }
+        }
+        foreach ($census['age_pyramid'] as $position => $group) {
+            foreach (['men', 'women'] as $sex) {
+                expect($rows->sum("urban.{$sex}.{$position}") + $rows->sum("rural.{$sex}.{$position}"))->toBe($group[$sex]['population']);
+            }
+        }
+    }
+    foreach ($summary['municipalities'] as $municipality) {
+        $own = $municipalities->firstWhere('id', $municipality['id']);
+
+        foreach ($municipality['censuses'] as $index => $census) {
+            foreach (['urban', 'rural'] as $area) {
+                expect(array_sum($own['censuses'][$index][$area]['men']) + array_sum($own['censuses'][$index][$area]['women']))->toBe($census[$area]);
+            }
+        }
+    }
+});
+
+it('entrega con ceros los grupos de edad sin personas y refleja una corrección al instante', function (): void {
+    $census = Census::factory()->create();
+    $municipality = Municipality::factory()->create();
+    $row = CensusPopulation::factory()->for($census)->for($municipality)->create(['area' => 'rural', 'sex' => 'female', 'age_from' => 95, 'population' => 4]);
+    $empty = array_fill(0, 20, 0);
+
+    $this->getJson(route('public.population.municipalities'))
+        ->assertOk()
+        ->assertJsonPath('data', [[
+            'id' => $municipality->id,
+            'official_code' => $municipality->official_code,
+            'censuses' => [[
+                'year' => $census->year,
+                'urban' => ['men' => $empty, 'women' => $empty],
+                'rural' => ['men' => $empty, 'women' => array_replace($empty, [19 => 4])],
+            ]],
+        ]]);
+
+    $row->update(['population' => 9]);
+    $this->getJson(route('public.population.municipalities'))->assertJsonPath('data.0.censuses.0.rural.women.19', 9);
+});
+
+it('entrega una lista vacía de municipios cuando todavía no se cargaron los censos', function (): void {
+    $this->getJson(route('public.population.municipalities'))->assertOk()->assertJsonPath('data', []);
+});

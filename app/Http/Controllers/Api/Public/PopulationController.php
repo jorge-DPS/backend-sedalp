@@ -12,4 +12,10 @@ class PopulationController extends Controller
     {
         return response()->json(['data' => $population->department(), 'meta' => $population->metadata()], 200, ['Cache-Control' => 'no-store']);
     }
+
+    /** Sexo y edades de cada municipio; sumados dan cualquier provincia o región. */
+    public function municipalities(PopulationService $population): JsonResponse
+    {
+        return response()->json(['data' => $population->municipalAges()], 200, ['Cache-Control' => 'no-store']);
+    }
 }

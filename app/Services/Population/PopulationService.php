@@ -44,6 +44,32 @@ class PopulationService
         ];
     }
 
+    /**
+     * Habitantes por área, sexo y grupo de edad de cada municipio en cada censo. Las 20 posiciones van de 0-4 a 95+; un grupo sin filas tiene 0 personas.
+     *
+     * @return list<array{id: int, official_code: string|null, censuses: list<array{year: int, urban: array{men: list<int>, women: list<int>}, rural: array{men: list<int>, women: list<int>}}>}>
+     */
+    public function municipalAges(): array
+    {
+        $empty = array_fill(0, 20, 0);
+        $years = Census::query()->orderBy('year')->pluck('year', 'id')
+            ->map(fn (int $year): array => ['year' => $year, 'urban' => ['men' => $empty, 'women' => $empty], 'rural' => ['men' => $empty, 'women' => $empty]])
+            ->all();
+
+        return CensusPopulation::query()->toBase()
+            ->join('municipalities', 'municipalities.id', '=', 'census_populations.municipality_id')
+            ->orderBy('municipalities.name')->orderBy('municipalities.id')
+            ->get(['municipalities.id', 'municipalities.official_code', 'census_id', 'area', 'sex', 'age_from', 'population'])
+            ->groupBy('id')
+            ->map(function (Collection $rows, int $id) use ($years): array {
+                foreach ($rows as $row) {
+                    $years[$row->census_id][$row->area][$row->sex === CensusSex::MALE->value ? 'men' : 'women'][intdiv($row->age_from, 5)] += $row->population;
+                }
+
+                return ['id' => $id, 'official_code' => $rows->first()->official_code, 'censuses' => array_values($years)];
+            })->values()->all();
+    }
+
     /** @return array{notes: array{areas: string, area_changes: string}} */
     public function metadata(): array
     {
